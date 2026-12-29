@@ -35,7 +35,7 @@ srv() {   # name port [extra args] -> a protected mariadbd on a copy of the init
     --character-sets-dir="$R/usr/share/mysql/charsets" --datadir="$TMPDIR/$n" --port="$p" --bind-address=127.0.0.1 \
     --socket="$TMPDIR/$n.sock" --log-error="$TMPDIR/$n.err" --pid-file="$TMPDIR/$n.pid" --tmpdir="$TMPDIR" --secure-file-priv="$PWD" \
     --skip-name-resolve --default-time-zone=+00:00 --innodb-buffer-pool-size=64M --innodb-log-file-size=16M --performance-schema=OFF "$@"
-  eval "MP_$n=\$!"; cv_wait_port "$p" 600 || tail -5 "$TMPDIR/$n.err"; }
+  eval "MP_$n=\$!"; cv_wait_port "$p" 600 || tail -5 "$TMPDIR/$n.err"; cv_wait_file "$TMPDIR/$n.sock" 600; }   # the clients use the socket, made after the port
 stopd() { local n; for n in "$@"; do $MB/mariadb-admin --character-sets-dir="$R/usr/share/mysql/charsets" -uroot --socket="$TMPDIR/$n.sock" shutdown 2> /dev/null; eval "cv_exit \$MP_$n 60"; done; }
 cl() { local prog=$1 n=$2; shift 2; x "$MB/$prog" --no-defaults -uroot --socket="$TMPDIR/$n.sock" --plugin-dir="$R/usr/lib/x86_64-linux-gnu/libmariadb3/plugin" \
     --character-sets-dir="$R/usr/share/mysql/charsets" "$@"; }   # its own charsets: /usr/share/mysql's are MySQL's

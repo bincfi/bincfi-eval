@@ -7,7 +7,8 @@ _Last updated: 2026-12-28._
 ## Current state (2026-12-28)
 
 - **Latest binCFI evaluated:** variant `fd5d3b9` = main `d5d3b9d` (code identical to v0.3.0).
-- **Cloud group** (`bce cover fd5d3b9 cloud`): 16 apps, all PASS on main d5d3b9d: valkey, redis, memcached, nginx, haproxy, apache (+ php-fpm), postgresql, mysql, mariadb, wordpress (PHP JIT opted in), node (V8 opted in), bind9, unbound, squid, imagemagick, pyapp.
+- **Cloud group** (`bce cover fd5d3b9 cloud`, 2026-12-28): 17 apps, 98 scenarios, all PASS on main d5d3b9d: valkey, redis, memcached, nginx, haproxy, apache (+ php-fpm), postgresql, mysql, mariadb, wordpress (PHP JIT opted in), node (V8 opted in), bind9, unbound, squid, imagemagick, pyapp, ssh.
+  - ssh is in `light` too (an app in two groups runs once). python3 is not in `cloud`: its `perf_trampoline` scenario (`python3 -X perf`) needs `bincfi jit enable` (documented JIT verdict); Python as a service is pyapp.
   - Added in this round (each PASS twice on the original, then on `fd5d3b9`): redis (the valkey scenarios on Redis 7.0), memcached (6 scenarios), nginx (6 scenarios, with its 5 dynamic modules; the protected worker maps only store objects, checked 2026-12-28), postgresql (6 scenarios with `jit=off`, llvmjit.so left out of the prewarm (C02); a protected backend that loaded pgcrypto and hstore maps only store objects).
   - mariadb (5 scenarios) runs from the extracted `root/` (its package conflicts with MySQL's): every compiled-in default path (plugins, charsets, messages: MySQL's on this machine) is given into `root/`; a protected mariadbd with the ed25519 and file_key_management plugins maps only store objects.
   - haproxy (5 scenarios), opted in to PCRE2's JIT as deployed (`CV_JIT`); backends are `cover/srv/echo.py`. After a master-worker reload, the re-executed master and the new worker still run under the loader with only store objects (checked 2026-12-28).
@@ -19,24 +20,18 @@ _Last updated: 2026-12-28._
   - varnish never starts (C14, issue #34);
   - ffmpeg: a false violation in dav1d's AV1 decoder, and libx264 and libx265 silently encode different output (issue #35).
   - Their lines in `expected/cover.known` stay, so a by-name run shows them as known.
-- **Originals' baseline:** `cover-cloud` 57 of 58 scenarios PASS; `unbound/local_zones` once gave a NOERROR reply instead of NXDOMAIN and is recorded in `baseline/cover-cloud.fails`.
+- **Originals' baseline:** `cover-cloud` 98 of 98 scenarios PASS (2026-12-28), adopted: `baseline/cover-cloud.fails` is empty. The run before showed `mysql/tools` failing on the original: the clients used mysqld's Unix socket before it existed (the scenario waited only for the TCP port); mysql.sh and mariadb.sh now wait for the socket too (3 of 3 PASS after).
 - **Valkey flakes fixed** (154bb83): `cluster` now waits until every node agrees on the slots; `acl_tls` keeps the `s_client` lines that are always printed. 5 of 5 runs PASS after the fix.
 - **Open binCFI issues from this evaluation:**
   - #19 (C24, jump tables with `-fipa-ra`), #20 (C25, retpolines), #27 (C09, Go disassembly gap), #28 (C15, numpy AVX-512 FP16), #31 (C23, prewarm of a copy), #34 (C14, Varnish), #35 (FFmpeg).
   - #29 (C16) and #30 (C21) are closed.
-- **In progress:** the cloud coverage round (plan approved 2026-12-28):
-  - done: redis, memcached, nginx, postgresql, mariadb, haproxy, apache + php-fpm, the Python service (pyapp);
-  - to do: ssh and python3 on `fd5d3b9`, the rebaseline, RUNBOOK section 11;
-  - the `cloud` group then holds only software that runs on the latest main.
+- **Done:** the cloud coverage round (plan approved 2026-12-28): 8 new apps, ssh added, varnish and ffmpeg out of every group, rebaselined, RUNBOOK section 11 updated.
 
 ## Next steps
 
-1. Cloud round:
-   - ssh and python3 added to `cloud` after they pass on `fd5d3b9`;
-   - rebaseline `cover-cloud`; RUNBOOK section 11.
-2. Investigate the unbound flake.
-3. With the user's go-ahead: root-cause #35's silent miscomputations (x264 `quant_trellis_cabac` with CABAC + trellis; x265's AVX2 kernels) in the binCFI-pr worktree.
-4. Later, the CI for hardened images (decisions below). Then Docker's official-image tests per build, plus the missing upstream suites (Apache httpd-tests, PostgreSQL TAP tests).
+1. Watch for the unbound `local_zones` flake (once in many runs; not seen in the last 98/98 baseline run).
+2. With the user's go-ahead: root-cause #35's silent miscomputations (x264 `quant_trellis_cabac` with CABAC + trellis; x265's AVX2 kernels) in the binCFI-pr worktree.
+3. Later, the CI for hardened images (decisions below). Then Docker's official-image tests per build, plus the missing upstream suites (Apache httpd-tests, PostgreSQL TAP tests).
 
 ## Decisions
 
@@ -64,6 +59,11 @@ _Last updated: 2026-12-28._
   - License: BSD 2-Clause, as binCFI.
   - `HANDOVER.md` stays local (it holds personal details).
   - README.md, CLAUDE.md and PROGRESS.md were added for co-development with Claude.
+- **Cloud scenarios, choices made within the plan:**
+  - A new app joins `cloud` only after it PASSes twice on the original and once on the latest main, and after its protection is checked in the running processes (store objects only, also after reloads and re-execs).
+  - JIT opt-in (`CV_JIT`) only where the deployed configuration uses a JIT: haproxy's and php-fpm's PCRE2. PostgreSQL runs `jit=off` (C02); python3 is not opted in for `-X perf`, so it stays out of `cloud`.
+  - Production settings where the original itself fails without them: php-fpm's `process_control_timeout`.
+  - The Python service has its own app and venv (`cover/srv/pyapp.py`, `work/pyapp/venv`); the functional suite's `work/py` is untouched.
 
 ### 2026-12-27
 

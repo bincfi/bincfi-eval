@@ -32,7 +32,7 @@ srv() {   # name port [extra args] -> a protected mysqld on a copy of the initia
   xb $MD --no-defaults --datadir="$TMPDIR/$n" --basedir=/usr --port="$p" --bind-address=127.0.0.1 --socket="$TMPDIR/$n.sock" \
     --mysqlx=OFF --log-error="$TMPDIR/$n.err" --pid-file="$TMPDIR/$n.pid" --secure-file-priv="$PWD" --innodb-redo-log-capacity=16M \
     --tmpdir="$TMPDIR" --default-time-zone=+00:00 --performance-schema=OFF --innodb-buffer-pool-size=64M "$@"
-  eval "MP_$n=\$!"; cv_wait_port "$p" 600 || tail -5 "$TMPDIR/$n.err"; }
+  eval "MP_$n=\$!"; cv_wait_port "$p" 600 || tail -5 "$TMPDIR/$n.err"; cv_wait_file "$TMPDIR/$n.sock" 600; }   # the clients use the socket, made after the port
 stopd() { local n; for n in "$@"; do mysqladmin -uroot --socket="$TMPDIR/$n.sock" shutdown 2> /dev/null; eval "cv_exit \$MP_$n 60"; done; }
 m() { x mysql -uroot --socket="$TMPDIR/s.sock" --batch "$@"; }   # protected client on the main server
 
