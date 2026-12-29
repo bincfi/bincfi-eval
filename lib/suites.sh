@@ -14,9 +14,10 @@ wait_http() { for _ in $(seq 1 ${2:-40}); do curl -s -o /dev/null -m 2 "$1" && r
 apache_start() {  # tag http https httpd-bin fpm-bin : Apache event MPM + PHP-FPM, TLS, h2, proxy, cache (conf from work/apache/conf)
   local tag=$1 P=$2 S=$3 HT=$4 FPM=$5 D=$EV/runs/$1/apache
   rm -rf "$D"; mkdir -p "$D/run" "$D/logs"
-  sed -E "s#$W/apache/run/cfi#$D/run#g; s#$W/apache/logs/cfi#$D/logs#g; s#28081#$P#g; s#28444#$S#g" "$W/apache/conf/httpd-cfi.conf" > "$D/httpd.conf"
-  sed -E "s#$W/apache/run/cfi#$D/run#g; s#$W/apache/logs/cfi#$D/logs#g" "$W/apache/conf/fpm-cfi.conf" > "$D/fpm.conf"
-  setsid nohup "$FPM" -n -c "$W/apache/conf/php.ini" -y "$D/fpm.conf" > "$D/logs/fpm.out" 2>&1 < /dev/null & echo $! > "$D/fpm.pgid"
+  sed -E "s#@EV@#$EV#g; s#$W/apache/run/cfi#$D/run#g; s#$W/apache/logs/cfi#$D/logs#g; s#28081#$P#g; s#28444#$S#g" "$W/apache/conf/httpd-cfi.conf" > "$D/httpd.conf"
+  sed -E "s#@EV@#$EV#g; s#$W/apache/run/cfi#$D/run#g; s#$W/apache/logs/cfi#$D/logs#g" "$W/apache/conf/fpm-cfi.conf" > "$D/fpm.conf"
+  sed "s#@EV@#$EV#g" "$W/apache/conf/php.ini" > "$D/php.ini"   # the confs hold @EV@ for the eval root
+  setsid nohup "$FPM" -n -c "$D/php.ini" -y "$D/fpm.conf" > "$D/logs/fpm.out" 2>&1 < /dev/null & echo $! > "$D/fpm.pgid"
   sleep 1; "$HT" -f "$D/httpd.conf" -k start
   wait_http "http://127.0.0.1:$P/small.txt" || { echo "apache $tag did not come up"; tail -3 "$D/logs/error.log" "$D/logs/fpm.out"; return 1; }
 }

@@ -52,7 +52,7 @@ cmd_add() {
   if [ "$ref" = --worktree ]; then        # uncommitted work: copy files, never touch the repo
     sha=$(GIT_OPTIONAL_LOCKS=0 git -C "$SRC" rev-parse --short HEAD)+worktree-$(date +%Y%m%d-%H%M)
     rsync -a --exclude .git --exclude .venv --exclude __pycache__ --exclude '*.egg-info' "$SRC/" "$V/src/" || die "copy failed"
-    desc="working tree of $SRC at $(date -Is)"
+    desc="working tree of ${SRC/#$HOME/\~} at $(date -Is)"   # ~ for $HOME: the header is tracked
   else
     sha=$(GIT_OPTIONAL_LOCKS=0 git -C "$SRC" rev-parse --verify --short "$ref^{commit}") || die "unknown ref $ref"
     GIT_OPTIONAL_LOCKS=0 git clone -q --no-hardlinks --no-checkout "$SRC" "$V/src" && git -C "$V/src" checkout -q "$sha" || die "clone failed"
