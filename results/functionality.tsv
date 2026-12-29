@@ -1,0 +1,2 @@
+# date	pr	merged_at	sha	title	verdict	passed	scenarios	new	groups	run	report
+2026-12-29 19:53	33	2026-12-28T19:05:54Z	d5d3b9d77f32a85112b1cad497aa5ae25af0c79d	Docs: the website (bincfi.dev), built with MkDocs	PASS	228	257	-	light PASS (known failures only) 206/213; heavy PASS 10/10; paper PASS (known failures only) 12/34	https://github.com/bincfi/bincfi-eval/actions/runs/52580225640	results/reports/33-func.md
