@@ -13,6 +13,7 @@ on:
       pr:  {description: "a merged binCFI PR number (empty: the newest untested one)", default: ""}
       sha: {description: "or a binCFI commit", default: ""}
       record: {description: "add the result to results/ (no: a trial run)", type: boolean, default: true}
+      groups: {description: "groups to run (a trial; the record wants all three)", default: "paper light heavy"}
 
 concurrency:
   group: bincfi-eval
@@ -26,6 +27,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     outputs:
+      groups: ${{ steps.groups.outputs.groups }}
       matrix: ${{ steps.pick.outputs.matrix }}
       superseded: ${{ steps.pick.outputs.superseded }}
       count: ${{ steps.pick.outputs.count }}
@@ -38,6 +40,20 @@ jobs:
           PR: ${{ inputs.pr }}
           SHA: ${{ inputs.sha }}
         run: python3 lib/ci/pick.py --results results/functionality.tsv --newest ${PR:+--pr "$PR"} ${SHA:+--sha "$SHA"}
+      - id: groups   # paper first: the longest (GUIs, libLLVM). heavy: 24 GB too (it lost its runner with 8, 2026-12-29)
+        env:
+          EVAL_GROUPS: ${{ inputs.groups || 'paper light heavy' }}
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'PY'
+          import json, os
+          all = [dict(group="paper", swap=24, min_swap=20, free_disk=True, repros="none"),
+                 dict(group="light", swap=8, min_swap=0, free_disk=False, repros="none"),
+                 dict(group="heavy", swap=24, min_swap=20, free_disk=True, repros="default")]
+          want = os.environ["EVAL_GROUPS"].split()
+          bad = [g for g in want if g not in [a["group"] for a in all]]
+          assert not bad, "unknown groups: %s" % bad
+          print("groups=" + json.dumps({"include": [a for a in all if a["group"] in want]}))
+          PY
 
   func:
     name: ${{ matrix.group }}
@@ -46,11 +62,7 @@ jobs:
     strategy:
       max-parallel: 2
       fail-fast: false
-      matrix:
-        include:     # paper first: the longest (GUIs, libLLVM)
-          - {group: paper, swap: 24, min_swap: 20, free_disk: true,  repros: none}
-          - {group: light, swap: 8,  min_swap: 0,  free_disk: false, repros: none}
-          - {group: heavy, swap: 8,  min_swap: 0,  free_disk: false, repros: default}
+      matrix: ${{ fromJSON(needs.pick.outputs.groups) }}
     uses: ./.github/workflows/eval-job.yml
     with:
       group: ${{ matrix.group }}

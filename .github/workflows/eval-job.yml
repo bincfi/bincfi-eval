@@ -71,6 +71,7 @@ jobs:
           export PATH=$HOME/.local/bin:/usr/sbin:/usr/bin:/sbin:/bin
           cd ~/bincfi-eval
           rm -f "variants/$V.conf"   # a variant of the same name may be committed from local runs; this checkout is throwaway
+          echo $$ | sudo tee /sys/fs/cgroup/bce/cgroup.procs > /dev/null   # runner-setup's cgroup: see there
           BCE_SRC=$RUNNER_TEMP/binCFI ./bce add "$V" "$SHA"
           echo "binCFI venv: $(v/$V/src/.venv/bin/python -V)" | tee -a "$RUNNER_TEMP/versions.txt"
           set +e
@@ -83,6 +84,10 @@ jobs:
           kill "$(cat "$RUNNER_TEMP/memwatch.pid")" 2> /dev/null || true
           R=~/bincfi-eval/runs/$V; mkdir -p "$R"
           cp "$RUNNER_TEMP/mem.log" "$RUNNER_TEMP/versions.txt" "$R/" 2> /dev/null || true
+          { echo "# cgroup bce: memory.high $(cat /sys/fs/cgroup/bce/memory.high), peak $(($(cat /sys/fs/cgroup/bce/memory.peak 2> /dev/null || echo 0) / 1048576)) MB"
+            cat /sys/fs/cgroup/bce/memory.events; } > "$R/cgroup.txt" 2> /dev/null || true
+          # screenshots of the scenarios that did not pass (GUI verdicts are read from them)
+          mkdir -p "$R/shots"; ( cd "/tmp/bce-cover-$V/res" 2> /dev/null && find . -name '*.png' -size -3M -print0 | xargs -0r cp --parents -t "$R/shots" ) || true
           OOM=$(sudo dmesg | grep -iE 'killed process|out of memory' | tail -1 | sed -E 's/.*(Killed process [0-9]+ \(([^)]*)\)).*/\2/; s/.*Out of memory.*/kernel OOM/') \
             MEMLOG=$R/mem.log python3 ~/bincfi-eval/lib/ci/result.py "$V" "$GROUP" "${{ steps.eval.outputs.rc || 3 }}"
           { echo "## ${GROUP} on binCFI #${PR} (\`${SHA:0:7}\`)"; echo

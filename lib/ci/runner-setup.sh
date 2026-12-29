@@ -25,6 +25,13 @@ pre() {
     say "removed unused toolchains in $((SECONDS - t0)) s: $(df -h --output=avail / | tail -1 | tr -d ' ') free on /"
   fi
   [ "$swap" -gt 0 ] && bash "$(dirname "$0")/swap.sh" "$swap" "$minswap"
+  # bce runs in its own cgroup whose memory.high leaves 2.5 GB to the runner: above it, bce's processes are pushed to
+  # swap instead of starving the runner agent ("lost communication with the server": heavy, probe 2026-12-29)
+  local total high; total=$(awk '/^MemTotal:/ {print int($2 / 1024)}' /proc/meminfo); high=$((total - 2560))
+  sudo mkdir -p /sys/fs/cgroup/bce; echo "${high}M" | sudo tee /sys/fs/cgroup/bce/memory.high > /dev/null
+  say "cgroup /sys/fs/cgroup/bce: memory.high ${high} MB of ${total} MB"
+  # ld.bfd loads every plugin here; a libLLVM behind one is a 16-18 GB rewrite (the eval machine has LLVMgold-18 only)
+  say "bfd plugins: $(ls /usr/lib/bfd-plugins 2> /dev/null | tr '\n' ' '); libLLVM: $(ls /usr/lib/x86_64-linux-gnu/ /usr/lib/llvm-*/lib 2> /dev/null | grep -oE '^libLLVM[-.0-9a-z]*\.so[.0-9]*$' | sort -u | tr '\n' ' ')"
   # the software under test comes from Ubuntu's archive only, as on the eval machine: drop the image's other apt
   # sources (PPAs, vendor repositories) and its preinstalled copies of the same software from them
   say "apt: Ubuntu archive only"
@@ -43,13 +50,15 @@ pre() {
 }
 
 post() {
-  local p n=0
-  for p in /etc/apparmor.d/usr.sbin.mysqld /etc/apparmor.d/usr.sbin.named /etc/apparmor.d/usr.sbin.squid /etc/apparmor.d/usr.sbin.unbound; do
-    [ -f "$p" ] || continue
-    # apparmor_parser -C loads one profile in complain mode; aa-complain would stop on unrelated image profiles
-    sudo apparmor_parser -r -C "$p" && n=$((n + 1)); done
-  say "AppArmor: $n profiles of programs under test in complain mode (binCFI #36)"
-  sudo aa-status 2> /dev/null | sed -n '/profiles are in complain mode/,/profiles are in/p' | sed '$d' || true
+  # AppArmor is off on the eval machine (WSL2), so its baselines assume no confinement. Profiles attach by path,
+  # which under binCFI is the loader (#36): enforced, they would confine only the original (evince-thumbnailer
+  # failed that way, exit 254, probe 2026-12-29). Every profile goes to complain mode; aa-complain would stop on
+  # the image's conflicting firefox profiles, apparmor_parser -C loads one file at a time.
+  local p n=0 bad=0
+  for p in /etc/apparmor.d/*; do [ -f "$p" ] || continue
+    if sudo apparmor_parser -r -C "$p" 2> /dev/null; then n=$((n + 1)); else bad=$((bad + 1)); fi; done
+  say "AppArmor: $n profiles in complain mode ($bad files not loadable: abstractions or conflicts)"
+  sudo aa-status 2> /dev/null | grep -E 'profiles are in (enforce|complain) mode' || true
 }
 
 case $phase in pre) pre "$@";; post) post;; *) echo "usage: runner-setup.sh pre [--swap GB [--min-swap GB]] [--free-disk] | post" >&2; exit 2;; esac
