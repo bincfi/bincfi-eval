@@ -226,7 +226,7 @@ cv_scenario() {  # app scenario -> prints one verdict line, appends to results
   # log lines it caused (segfault ... in <module>[base+size]); lib/triage.py reads them (bce triage, bce func)
   case $st in VIOLATION|CRASH) [ "$BCV" != orig ] && [ -z "$CV_NOTRIAGE" ] && cv_triage_run "$D" "$R";; esac
   local s; for s in orig prot; do [ -d "$D/$s" ] || continue; mkdir -p "$R/$s"
-    cp "$D/$s"/{out,err,srv.err,syslog,rclog,exit,files,time} "$R/$s/" 2>/dev/null; done
+    cp "$D/$s"/{out,err,srv.err,syslog,syslog.procs,rclog,exit,files,time} "$R/$s/" 2>/dev/null; done
   [ -d "$D/prot" ] && cv_bc_lines "$D/prot" > "$R/binCFI-lines"
   [ -s "$R/diff" ] || rm -f "$R/diff"
   case $st in PASS|SKIP) rm -rf "$D";; esac      # keep the work trees of the others for inspection

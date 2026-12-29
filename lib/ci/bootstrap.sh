@@ -35,6 +35,9 @@ for p in "${want[@]}"; do dpkg-query -W -f '${Status}' "$p" 2> /dev/null | grep 
 if [ ${#missing[@]} -gt 0 ]; then
   echo "== bootstrap: installing ${#missing[@]} packages: ${missing[*]}"
   sudo apt-get update -q > /dev/null
+  # Wireshark as on the eval machine: dumpcap 0754 root:wireshark with capabilities, the group made (the question's
+  # noninteractive answer is no: no group, and wireshark/live_capture skips)
+  echo 'wireshark-common wireshark-common/install-setuid boolean true' | sudo debconf-set-selections
   sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -q -o Dpkg::Options::=--force-confold "${missing[@]}" > /tmp/bce-apt.log 2>&1 \
     || { tail -30 /tmp/bce-apt.log; exit 1; }
   # the scenarios start their own instances: no package's service runs (policy-rc.d kept them from starting in CI)

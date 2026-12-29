@@ -15,6 +15,8 @@ on:
       free_disk:   {type: boolean, default: false}   # remove the image's unused toolchains first
       repros:      {type: string, default: "none"}   # bce func --repro
       artifact:    {type: string, required: true}
+      scenarios:   {type: string, default: ""}       # a diagnosis instead (lib/ci/diag.sh): these APP[/SCENARIO] only
+      rounds:      {type: number, default: 1}        # ... this many rounds, each original-vs-original and -vs-protected
 
 permissions:
   contents: read
@@ -31,6 +33,7 @@ jobs:
       SHA: ${{ inputs.sha }}
       TITLE: ${{ inputs.title }}
       MERGED_AT: ${{ inputs.merged_at }}
+      SCEN: ${{ inputs.scenarios }}
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     steps:
       - name: bincfi-eval into ~/bincfi-eval
@@ -75,6 +78,7 @@ jobs:
           BCE_SRC=$RUNNER_TEMP/binCFI ./bce add "$V" "$SHA"
           echo "binCFI venv: $(v/$V/src/.venv/bin/python -V)" | tee -a "$RUNNER_TEMP/versions.txt"
           set +e
+          if [ -n "$SCEN" ]; then bash lib/ci/diag.sh "$V" "${{ inputs.rounds }}" $SCEN | tee "$RUNNER_TEMP/diag.md"; echo "rc=0" >> "$GITHUB_OUTPUT"; exit 0; fi
           BCE_SRC=$RUNNER_TEMP/binCFI ./bce func "$V" --groups "$GROUP" --repro "${{ inputs.repros }}"
           echo "rc=$?" >> "$GITHUB_OUTPUT"
 
@@ -88,6 +92,9 @@ jobs:
             cat /sys/fs/cgroup/bce/memory.events; } > "$R/cgroup.txt" 2> /dev/null || true
           # screenshots of the scenarios that did not pass (GUI verdicts are read from them)
           mkdir -p "$R/shots"; ( cd "/tmp/bce-cover-$V/res" 2> /dev/null && find . -name '*.png' -size -3M -print0 | xargs -0r cp --parents -t "$R/shots" ) || true
+          if [ -n "$SCEN" ]; then   # a diagnosis: its verdict table, no result for record.py
+            { echo "## diagnosis on binCFI #${PR} (\`${SHA:0:7}\`): $SCEN"; echo; sed -n '/^| round /,$p' "$RUNNER_TEMP/diag.md"; } >> "$GITHUB_STEP_SUMMARY"
+            echo "R=$R" >> "$GITHUB_ENV"; exit 0; fi
           OOM=$(sudo dmesg | grep -iE 'killed process|out of memory' | tail -1 | sed -E 's/.*(Killed process [0-9]+ \(([^)]*)\)).*/\2/; s/.*Out of memory.*/kernel OOM/') \
             MEMLOG=$R/mem.log python3 ~/bincfi-eval/lib/ci/result.py "$V" "$GROUP" "${{ steps.eval.outputs.rc || 3 }}"
           { echo "## ${GROUP} on binCFI #${PR} (\`${SHA:0:7}\`)"; echo
@@ -105,7 +112,7 @@ jobs:
           if-no-files-found: warn
 
       - name: Verdict
-        if: always()
+        if: always() && inputs.scenarios == ''
         run: |
           v=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["verdict"])' "$R/ci-result.json")
           echo "verdict: $v"

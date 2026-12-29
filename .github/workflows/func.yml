@@ -14,6 +14,8 @@ on:
       sha: {description: "or a binCFI commit", default: ""}
       record: {description: "add the result to results/ (no: a trial run)", type: boolean, default: true}
       groups: {description: "groups to run (a trial; the record wants all three)", default: "paper light heavy"}
+      scenarios: {description: "a diagnosis: only these app[/scenario] (on each group's runner; never recorded)", default: ""}
+      rounds: {description: "rounds of the diagnosis", default: "1"}
 
 concurrency:
   group: bincfi-eval
@@ -75,10 +77,12 @@ jobs:
       free_disk: ${{ matrix.free_disk }}
       repros: ${{ matrix.repros }}
       artifact: func-pr${{ fromJSON(needs.pick.outputs.matrix).include[0].pr }}-${{ matrix.group }}
+      scenarios: ${{ inputs.scenarios || '' }}
+      rounds: ${{ fromJSON(inputs.rounds || '1') }}
 
   record:
     needs: [pick, func]
-    if: always() && needs.pick.outputs.count != '0' && inputs.record != false
+    if: always() && needs.pick.outputs.count != '0' && inputs.record != false && !inputs.scenarios
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
