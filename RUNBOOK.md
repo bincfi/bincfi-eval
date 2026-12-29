@@ -420,7 +420,7 @@ runners give no stable numbers.
 
 | Workflow | What | Which PRs | Jobs |
 |---|---|---|---|
-| `cloud` (`cloud.yml`) | the `cloud` group (17 programs, 98 scenarios), `bce func --groups cloud --repro none` | the 2 oldest merged PRs not in `results/cloud.tsv` | one per PR, 2 at once, swap 4 GB |
+| `cloud` (`cloud.yml`) | the `cloud` group (17 programs, 98 scenarios), `bce func --groups cloud --repro none` | the 2 oldest merged PRs not in `results/cloud.tsv` | one per PR, 2 at once, swap 8 GB |
 | `functionality` (`func.yml`) | `bce func` over `paper`, `light`, `heavy` (+ the 10 default repros) | the newest merged PR not in `results/functionality.tsv`; older untested ones are recorded as superseded | one per group, 2 at once; swap paper 24 GB (libLLVM), light and heavy 8 GB |
 
 - **Order.** `cloud` runs hourly (`7 * * * *`); `functionality` starts when a `cloud` run completes. Both share the

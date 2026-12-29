@@ -51,7 +51,7 @@ jobs:
       sha: ${{ matrix.sha }}
       title: ${{ matrix.title }}
       merged_at: ${{ matrix.merged_at }}
-      swap_gb: 4
+      swap_gb: 8   # probe 2026-12-29: peak 14.7 GB used + 3.2 GB swap, one rewrite at 10.3 GB
       artifact: cloud-pr${{ matrix.pr }}
 
   record:

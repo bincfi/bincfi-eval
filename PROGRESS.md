@@ -2,10 +2,15 @@
 
 > The project's decisions and current state. Read it at the start of a session; update it with every commit that changes a decision or a result. Newest state first; decisions are dated and kept.
 
-_Last updated: 2026-12-28._
+_Last updated: 2026-12-29._
 
 ## Current state (2026-12-28)
 
+- **Per-PR evaluation on GitHub Actions** (plan approved 2026-12-28; RUNBOOK section 13). Workflows `cloud` and `functionality` are in the repo; their automatic triggers stay off until the user has seen the probe numbers. Probes at PR #33 (`d5d3b9d`), `record: false`:
+  - Probe 1: `bce add` refused, because `variants/fd5d3b9.conf` is committed. The job now drops it in its throwaway checkout. `aa-complain` stopped on the image's conflicting firefox profiles; the job now uses `apparmor_parser -r -C` per profile.
+  - Probe 2 (88 min; 4 cores, 15.6 GB RAM, 85 GB free on `/`; peak 14.7 GB used and 3.2 GB swap): 81/98 PASS. 16 JIT/VIOLATION verdicts came from `bincfi jit enable --store S PROG` being refused ("unrecognized arguments") on Python 3.12.0-3.12.6 and 3.13.0 (bisected with uv; fixed in 3.12.7 and 3.13.1). Ubuntu 24.04's own Python is 3.12.3, which uv uses on the runner; here uv picks its managed 3.12.16. Measured on fd5d3b9's CLI with `/usr/bin/python3.12`: `jit status --store S PROG` fails, `jit status PROG --store S` works. bincfi's docs show only `jit enable PROG`; binCFI's CI uses setup-python's latest 3.12, so it never sees this. `lib/cover.sh` now puts `--store` last. Not filed yet.
+  - The 17th, `apache/static_mods` BROKEN: `h ... | head -8` raced into "echo: write error: Broken pipe". The Actions runner and Claude Code both start children with SIGPIPE ignored (`SigIgn` bit 0x1000), which bash cannot undo. `bce` now re-runs itself under `env --default-signal=PIPE`, as from a terminal; this machine had been winning the race.
+  - Probe 3 (fixes in): **98/98 PASS**, as locally. Job 57 min (cover 54 min, a fresh store). The runner confirmed both causes: steps inherit SIGPIPE ignored, the variant's venv is Python 3.12.3. Peak 14.7 GB used + 3.2 GB of 4 GB swap (one rewrite at 10.3 GB, 1.5 GB left available), so cloud's swap went to 8 GB.
 - **Latest binCFI evaluated:** variant `fd5d3b9` = main `d5d3b9d` (code identical to v0.3.0).
 - **Cloud group** (`bce cover fd5d3b9 cloud`, 2026-12-28): 17 apps, 98 scenarios, all PASS on main d5d3b9d: valkey, redis, memcached, nginx, haproxy, apache (+ php-fpm), postgresql, mysql, mariadb, wordpress (PHP JIT opted in), node (V8 opted in), bind9, unbound, squid, imagemagick, pyapp, ssh.
   - ssh is in `light` too (an app in two groups runs once). python3 is not in `cloud`: its `perf_trampoline` scenario (`python3 -X perf`) needs `bincfi jit enable` (documented JIT verdict); Python as a service is pyapp.
@@ -37,6 +42,13 @@ _Last updated: 2026-12-28._
 
 ### 2026-12-28
 
+- **Per-PR evaluation on GitHub Actions** (user):
+  - GitHub-hosted `ubuntu-24.04` runners on the Free plan, with the repo public; no self-hosted runner.
+  - Scope: the `cloud` group (Ubuntu 24.04 packages only; official Docker images deferred, for disk) and the functionality test (`bce func`: light, heavy + default repros, paper) as a second workflow over the same job. **No performance evaluation in CI.**
+  - Unit: a merged binCFI PR (its merge commit), checked hourly; never single commits.
+  - Order: `cloud` first with `max-parallel: 2`, then `functionality` with `max-parallel: 2`, never beside each other (shared concurrency group).
+  - Swap sized for libLLVM: paper 24 GB (stops below 20), light and heavy 8 GB, cloud 4 GB (8 GB after the probe), never leaving less than 10 GB of disk. The 14 GB disk GitHub documents is a floor: binCFI's own CI logs showed about 86 GB free on `/`.
+  - Reports stay in the repo: `results/{cloud,functionality}.md` and `results/reports/<PR>-{cloud,func}.md`.
 - **Cloud targets.**
   - Tier 1: nginx, Redis/Valkey, PostgreSQL, MariaDB/MySQL, Apache httpd, PHP-FPM/WordPress, memcached, HAProxy.
   - Tier 2: Node.js, Python services, OpenSSH, BIND 9, Unbound, Squid, ImageMagick, FFmpeg, Varnish.
@@ -58,7 +70,7 @@ _Last updated: 2026-12-28._
   - `.gitignore` is an allowlist.
   - License: BSD 2-Clause, as binCFI.
   - `HANDOVER.md` stays local (it holds personal details).
-  - Remote (2026-12-28, user): `github.com/bincfi/bincfi-eval`, **private** (it was public for about 10 minutes on 2026-12-28 without the user's approval, then made private again; visibility changes only on the user's explicit word). Local absolute paths were scrubbed from every commit (history rewritten): `work/apache/conf/*` hold `@EV@`, which `lib/suites.sh` and `work/apache/start.sh` fill with the eval root at run time; `bce add --worktree` writes `~` for `$HOME` in variant headers. Keep tracked files free of `/home/<user>` paths.
+  - Remote (2026-12-28, user): `github.com/bincfi/bincfi-eval`. It was made public for about 10 minutes on 2026-12-28 without the user's approval and made private again; later that day the user agreed to make it **public**, for free GitHub-hosted runners. Visibility changes only on the user's explicit word. Local absolute paths were scrubbed from every commit (history rewritten): `work/apache/conf/*` hold `@EV@`, which `lib/suites.sh` and `work/apache/start.sh` fill with the eval root at run time; `bce add --worktree` writes `~` for `$HOME` in variant headers. Keep tracked files free of `/home/<user>` paths.
   - PRs: branches in the org repo (no fork needed with write access).
   - README.md, CLAUDE.md and PROGRESS.md were added for co-development with Claude.
 - **Cloud scenarios, choices made within the plan:**
