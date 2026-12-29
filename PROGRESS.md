@@ -7,28 +7,29 @@ _Last updated: 2026-12-28._
 ## Current state (2026-12-28)
 
 - **Latest binCFI evaluated:** variant `fd5d3b9` = main `d5d3b9d` (code identical to v0.3.0).
-- **Cloud group** (`bce cover fd5d3b9 cloud`): 8 apps, 46 scenarios, all PASS on main d5d3b9d: valkey, mysql, wordpress (PHP JIT opted in), node (V8 opted in), bind9, unbound, squid, imagemagick.
+- **Cloud group** (`bce cover fd5d3b9 cloud`): 11 apps, all PASS on main d5d3b9d: valkey, redis, memcached, nginx, mysql, wordpress (PHP JIT opted in), node (V8 opted in), bind9, unbound, squid, imagemagick.
+  - Added in this round (each PASS twice on the original, then on `fd5d3b9`): redis (the valkey scenarios on Redis 7.0), memcached (6 scenarios), nginx (6 scenarios, with its 5 dynamic modules; the protected worker maps only store objects, checked 2026-12-28).
 - **In no group** (they don't run under binCFI; run by name: `bce cover <v> varnish`):
   - varnish never starts (C14, issue #34);
   - ffmpeg: a false violation in dav1d's AV1 decoder, and libx264 and libx265 silently encode different output (issue #35).
   - Their lines in `expected/cover.known` stay, so a by-name run shows them as known.
 - **Originals' baseline:** `cover-cloud` 57 of 58 scenarios PASS; `unbound/local_zones` once gave a NOERROR reply instead of NXDOMAIN and is recorded in `baseline/cover-cloud.fails`.
-- **Known flakes, to fix:** valkey `cluster` (a key read before the cluster agrees on it) and `acl_tls` (the `s_client` "Protocol" line is sometimes missing): 1 run in 6 failed on the original, 2026-12-28.
+- **Valkey flakes fixed** (154bb83): `cluster` now waits until every node agrees on the slots; `acl_tls` keeps the `s_client` lines that are always printed. 5 of 5 runs PASS after the fix.
 - **Open binCFI issues from this evaluation:**
   - #19 (C24, jump tables with `-fipa-ra`), #20 (C25, retpolines), #27 (C09, Go disassembly gap), #28 (C15, numpy AVX-512 FP16), #31 (C23, prewarm of a copy), #34 (C14, Varnish), #35 (FFmpeg).
   - #29 (C16) and #30 (C21) are closed.
 - **In progress:** the cloud coverage round (plan approved 2026-12-28):
-  - cover scenarios for nginx, redis, postgresql, mariadb, memcached, haproxy, apache + php-fpm, and the Python service;
+  - done: redis, memcached, nginx;
+  - to do: postgresql, mariadb, haproxy, apache + php-fpm, the Python service;
   - the `cloud` group then holds only software that runs on the latest main.
 
 ## Next steps
 
 1. Cloud round:
-   - the 8 new scenario files, on Ubuntu packages (mariadb from the extracted `root/`, since its package conflicts with MySQL);
-   - varnish and ffmpeg moved out of every group;
+   - the remaining scenario files: postgresql, mariadb (from the extracted `root/`, since its package conflicts with MySQL), haproxy, apache + php-fpm, the Python service;
    - ssh and python3 added to `cloud` after they pass on `fd5d3b9`;
    - rebaseline `cover-cloud`; RUNBOOK section 11.
-2. Fix the valkey flakes above; investigate the unbound flake.
+2. Investigate the unbound flake.
 3. With the user's go-ahead: root-cause #35's silent miscomputations (x264 `quant_trellis_cabac` with CABAC + trellis; x265's AVX2 kernels) in the binCFI-pr worktree.
 4. Later, the CI for hardened images (decisions below). Then Docker's official-image tests per build, plus the missing upstream suites (Apache httpd-tests, PostgreSQL TAP tests).
 
