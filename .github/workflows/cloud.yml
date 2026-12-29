@@ -69,4 +69,5 @@ jobs:
       - name: Rows and reports
         run: python3 lib/ci/record.py cloud art >> "$GITHUB_STEP_SUMMARY"
       - name: Push
-        run: bash lib/ci/push-results.sh "cloud coverage of binCFI $(cut -f2 results/cloud.tsv | tail -n 2 | sed 's/^/#/' | paste -sd' ')"
+        run: |   # a block: in a plain scalar YAML takes ' #' for a comment
+          bash lib/ci/push-results.sh "cloud coverage of binCFI $(cut -f2 results/cloud.tsv | tail -n 2 | sed 's/^/#/' | paste -sd' ')"
