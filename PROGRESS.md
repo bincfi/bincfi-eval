@@ -7,8 +7,9 @@ _Last updated: 2026-12-28._
 ## Current state (2026-12-28)
 
 - **Latest binCFI evaluated:** variant `fd5d3b9` = main `d5d3b9d` (code identical to v0.3.0).
-- **Cloud group** (`bce cover fd5d3b9 cloud`): 11 apps, all PASS on main d5d3b9d: valkey, redis, memcached, nginx, mysql, wordpress (PHP JIT opted in), node (V8 opted in), bind9, unbound, squid, imagemagick.
-  - Added in this round (each PASS twice on the original, then on `fd5d3b9`): redis (the valkey scenarios on Redis 7.0), memcached (6 scenarios), nginx (6 scenarios, with its 5 dynamic modules; the protected worker maps only store objects, checked 2026-12-28).
+- **Cloud group** (`bce cover fd5d3b9 cloud`): 12 apps, all PASS on main d5d3b9d: valkey, redis, memcached, nginx, postgresql, mysql, wordpress (PHP JIT opted in), node (V8 opted in), bind9, unbound, squid, imagemagick.
+  - Added in this round (each PASS twice on the original, then on `fd5d3b9`): redis (the valkey scenarios on Redis 7.0), memcached (6 scenarios), nginx (6 scenarios, with its 5 dynamic modules; the protected worker maps only store objects, checked 2026-12-28), postgresql (6 scenarios with `jit=off`, llvmjit.so left out of the prewarm (C02); a protected backend that loaded pgcrypto and hstore maps only store objects).
+  - PostgreSQL's `/usr/bin` clients are Debian's Perl `pg_wrapper`: the scenario calls the real ones in `/usr/lib/postgresql/16/bin`, or it would protect Perl instead.
 - **In no group** (they don't run under binCFI; run by name: `bce cover <v> varnish`):
   - varnish never starts (C14, issue #34);
   - ffmpeg: a false violation in dav1d's AV1 decoder, and libx264 and libx265 silently encode different output (issue #35).
@@ -19,14 +20,14 @@ _Last updated: 2026-12-28._
   - #19 (C24, jump tables with `-fipa-ra`), #20 (C25, retpolines), #27 (C09, Go disassembly gap), #28 (C15, numpy AVX-512 FP16), #31 (C23, prewarm of a copy), #34 (C14, Varnish), #35 (FFmpeg).
   - #29 (C16) and #30 (C21) are closed.
 - **In progress:** the cloud coverage round (plan approved 2026-12-28):
-  - done: redis, memcached, nginx;
-  - to do: postgresql, mariadb, haproxy, apache + php-fpm, the Python service;
+  - done: redis, memcached, nginx, postgresql;
+  - to do: mariadb, haproxy, apache + php-fpm, the Python service;
   - the `cloud` group then holds only software that runs on the latest main.
 
 ## Next steps
 
 1. Cloud round:
-   - the remaining scenario files: postgresql, mariadb (from the extracted `root/`, since its package conflicts with MySQL), haproxy, apache + php-fpm, the Python service;
+   - the remaining scenario files: mariadb (from the extracted `root/`, since its package conflicts with MySQL), haproxy, apache + php-fpm, the Python service;
    - ssh and python3 added to `cloud` after they pass on `fd5d3b9`;
    - rebaseline `cover-cloud`; RUNBOOK section 11.
 2. Investigate the unbound flake.
