@@ -1,0 +1,23 @@
+{
+ "group": "heavy",
+ "variant": "fd5d3b9",
+ "exit": 0,
+ "verdict": "PASS",
+ "pr": 33,
+ "sha": "d5d3b9d77f32a85112b1cad497aa5ae25af0c79d",
+ "title": "Docs: the website (bincfi.dev), built with MkDocs",
+ "merged_at": "2026-12-28T19:05:54Z",
+ "run_url": "https://github.com/bincfi/bincfi-eval/actions/runs/52522030779",
+ "counts": {
+  "PASS": 10
+ },
+ "scenarios": 10,
+ "passed": 10,
+ "skipped": 0,
+ "new": [],
+ "known": [],
+ "flaky": [],
+ "peak_mem_used_mb": 14651,
+ "peak_swap_used_mb": 3563,
+ "oom": ""
+}

@@ -47,6 +47,7 @@
 !/repros/checks.tsv
 !/.github/workflows/*.yml
 !/results/*.tsv
+!/lib/ci/test/**/*.json
 
 # 3. shut out third-party trees and generated data again
 __pycache__/
