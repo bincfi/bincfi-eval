@@ -1,0 +1,105 @@
+# Progress
+
+> The project's decisions and current state. Read it at the start of a session; update it with every commit that changes a decision or a result. Newest state first; decisions are dated and kept.
+
+_Last updated: 2026-12-28._
+
+## Current state (2026-12-28)
+
+- **Latest binCFI evaluated:** variant `fd5d3b9` = main `d5d3b9d` (code identical to v0.3.0).
+- **Cloud group** (`bce cover fd5d3b9 cloud`):
+  - all scenarios PASS for valkey, mysql, wordpress (PHP JIT opted in), node (V8 opted in), bind9, unbound, squid and imagemagick;
+  - varnish never starts (C14, issue #34);
+  - ffmpeg: a false violation in dav1d's AV1 decoder, and libx264 and libx265 silently encode different output (issue #35).
+- **Originals' baseline:** `cover-cloud` 57 of 58 scenarios PASS; `unbound/local_zones` once gave a NOERROR reply instead of NXDOMAIN and is recorded in `baseline/cover-cloud.fails`.
+- **Known flakes, to fix:** valkey `cluster` (a key read before the cluster agrees on it) and `acl_tls` (the `s_client` "Protocol" line is sometimes missing): 1 run in 6 failed on the original, 2026-12-28.
+- **Open binCFI issues from this evaluation:**
+  - #19 (C24, jump tables with `-fipa-ra`), #20 (C25, retpolines), #27 (C09, Go disassembly gap), #28 (C15, numpy AVX-512 FP16), #31 (C23, prewarm of a copy), #34 (C14, Varnish), #35 (FFmpeg).
+  - #29 (C16) and #30 (C21) are closed.
+- **In progress:** the cloud coverage round (plan approved 2026-12-28):
+  - cover scenarios for nginx, redis, postgresql, mariadb, memcached, haproxy, apache + php-fpm, and the Python service;
+  - the `cloud` group then holds only software that runs on the latest main.
+
+## Next steps
+
+1. Cloud round:
+   - the 8 new scenario files, on Ubuntu packages (mariadb from the extracted `root/`, since its package conflicts with MySQL);
+   - varnish and ffmpeg moved out of every group;
+   - ssh and python3 added to `cloud` after they pass on `fd5d3b9`;
+   - rebaseline `cover-cloud`; RUNBOOK section 11.
+2. Fix the valkey flakes above; investigate the unbound flake.
+3. With the user's go-ahead: root-cause #35's silent miscomputations (x264 `quant_trellis_cabac` with CABAC + trellis; x265's AVX2 kernels) in the binCFI-pr worktree.
+4. Later, the CI for hardened images (decisions below). Then Docker's official-image tests per build, plus the missing upstream suites (Apache httpd-tests, PostgreSQL TAP tests).
+
+## Decisions
+
+### 2026-12-28
+
+- **Cloud targets.**
+  - Tier 1: nginx, Redis/Valkey, PostgreSQL, MariaDB/MySQL, Apache httpd, PHP-FPM/WordPress, memcached, HAProxy.
+  - Tier 2: Node.js, Python services, OpenSSH, BIND 9, Unbound, Squid, ImageMagick, FFmpeg, Varnish.
+  - Those missing from bce got cover scenarios in the `cloud` group: valkey, mysql, wordpress, node, bind9, unbound, squid, varnish, imagemagick, ffmpeg.
+- **The `cloud` group holds only software that currently runs under binCFI:**
+  - every scenario PASSes protected on the latest main;
+  - software that doesn't run is in no group, its script kept and runnable by name, with an issue filed;
+  - other groups are unchanged.
+- **Varnish and FFmpeg** are filed as #34 and #35 and taken out of `cloud`.
+- **Cloud scenarios use the distribution's packages** (`apt-get`, services disabled). They are deployment-shaped integration tests. Release-grade evidence stays with the upstream test suites (the functional suites).
+- **Release-test alignment, planned for CI:**
+  - every hardened-image build: Docker's official-image tests and our cover scenarios;
+  - nightly: the upstream suites.
+- **Hardened images** (for the later CI work):
+  - they follow the release image's own rootfs (programs, libraries, glibc, `ld.so`), never an assumed Ubuntu;
+  - an image whose own glibc is outside binCFI's supported range (2.28–2.44, x86-64) is refused with a clear message, and nothing is published for it;
+  - musl/Alpine and static images are out of scope.
+- **This directory is a git repository** (local, no remote) holding only the project's own files: docs, scripts including `bce`, and the files `bce` reads.
+  - `.gitignore` is an allowlist.
+  - License: BSD 2-Clause, as binCFI.
+  - `HANDOVER.md` stays local (it holds personal details).
+  - README.md, CLAUDE.md and PROGRESS.md were added for co-development with Claude.
+
+### 2026-12-27
+
+- Re-checked every catalog case on main `abd7f85` (variant `fabd7f8`). Filed #27–#31.
+- C19 (CPython perf trampolines) was not filed: it works with `bincfi jit enable`, and refusing without opt-in is by design.
+
+### 2026-12-26
+
+- `bce func <v>|--ref <ref>`: coverage scenarios, triage of violations and crashes, catalog repros and a report (`runs/<v>/FUNCTIONALITY.md`) in one command, so testing and reporting need no LLM.
+- C24 and C25 filed as #19 and #20.
+
+### 2026-12-25
+
+- **Coverage scenarios** (`bce cover`):
+  - kept apart from the functional suites, one file per app;
+  - groups `light` and `heavy`, and `paper`: the Bin-CFI paper's programs except Firefox, with okular in place of Acrobat Reader and a 1-minute Wireshark capture in place of 20 minutes;
+  - also runnable as suites: `bce test <v> cover|cover-<group>`.
+- **GUI scenarios run with OpenGL on.** Rewriting libLLVM 20 needs about 18 GB, so the machine got a 32 GB swap file.
+
+### 2026-12-24
+
+- **`bce` harness:**
+  - variants from any git ref;
+  - baselines from the originals (`baseline/`, imported once by `lib/legacy-import.sh`) and explained failures (`expected/`);
+  - deny mode;
+  - `bce full` timed on `m5d`: 71 min.
+- **Overhead analysis** of `m5d` with ablation variants (`ov/`, `results/overhead.md`).
+- SPEC CPU 2017 was requested but is blocked: no suite media on the machine.
+
+### 2026-12-23
+
+- The evaluation started on binCFI snapshot `4c74ccc`, re-checked on `8a9fd75` (release 0.2.0). Report: `results/report.md`; catalog: `repros/CATALOG.md`.
+- **Ground rules:** the binCFI repository is only read; everything lives in this directory; runs use deny mode.
+
+## Records
+
+### License audit before the first commit (2026-12-28)
+
+- **237 project files** went into the first commit, plus LICENSE. They were chosen by inventory: docs, scripts and the files `bce` reads, outside data and third-party trees.
+- **Markers:** no copyright or license notice from anyone else. Our own matches: make.sh's `plugin_is_GPL_compatible` symbol in a test plugin, a grep pattern in `work/rust/test.sh`, valkey.sh's description.
+- **Copies:** every file was compared by hash with the upstream trees under `work/`, the extracted packages (`root/`), the binCFI snapshots and variant sources, `/etc`, `/usr/share` and `/usr/include`. The 6 matches are our own run outputs: baselines made from our result files, and C09's `main.go` equal to our `hellocrypto.go.txt`.
+- **By hand:** configs and repro sources are short and hand-written. `ov/patches` holds fragments of binCFI's own BSD-2-Clause code.
+- **Excluded:** `HANDOVER.md` (personal details); PostgreSQL's generated config files under `work/pg/data-*`; all run outputs and third-party trees.
+- **2013 BinCFI:** only citations of the paper's experiments; no code.
+- **SPDX lines:** added to 168 scripts. In `bce` the line goes after the help block, so `bce help` is unchanged.
+- **Checks:** `bash -n`, a Python parse, `gcc -fsyntax-only`, `php -l`; `bce help`, `bce cover list`; `bce cover orig valkey` passed in 3 of 3 runs after a first run hit the flakes above.
