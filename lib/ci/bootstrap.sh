@@ -71,7 +71,7 @@ for g in "${groups[@]}"; do case $g in
 esac; done
 
 if [ -n "$vfile" ]; then
-  { echo "# bootstrap ${groups[*]} $(date -Is) on $(. /etc/os-release; echo "$PRETTY_NAME"), glibc $(ldd --version | head -1 | awk '{print $NF}')"
+  { echo "# bootstrap ${groups[*]} $(date -Is) on $(. /etc/os-release; echo "$PRETTY_NAME"), glibc $(ldd --version | awk 'NR == 1 {print $NF}')"
     echo "# package version origin"
     for p in "${want[@]}"; do
       printf '%s %s %s\n' "$p" "$(dpkg-query -W -f '${Version}' "$p" 2> /dev/null || echo -)" \

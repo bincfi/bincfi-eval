@@ -26,5 +26,5 @@ if [ "$size" -lt "$min" ]; then
 file=${best%/}/bce.swap
 sudo fallocate -l "${size}G" "$file" 2> /dev/null || sudo dd if=/dev/zero of="$file" bs=1M count=$((size * 1024)) status=none
 sudo chmod 600 "$file"; sudo mkswap -q "$file"; sudo swapon "$file"
-note "${size} GB swap file at $file; $(free -g | awk '/Mem:/ {m = $2} /Swap:/ {s = $2} END {print "RAM " m " GB + swap " s " GB"}')"
-swapon --show; free -g
+note "${size} GB swap file at $file; $(free -m | awk '/Mem:/ {m = $2} /Swap:/ {s = $2} END {printf "RAM %.1f GB + swap %.1f GB", m / 1024, s / 1024}')"
+swapon --show; free -m

@@ -15,7 +15,7 @@ say() { echo "== runner-setup: $*"; }
 pre() {
   local swap=0 minswap=0 free=
   while [ $# -gt 0 ]; do case $1 in --swap) swap=$2; shift 2;; --min-swap) minswap=$2; shift 2;; --free-disk) free=1; shift;; *) echo "unknown option $1" >&2; exit 2;; esac; done
-  say "machine: $(nproc) cores; $(free -g | awk '/Mem:/ {print $2 " GB RAM"}'); disk: $(df -h --output=avail / | tail -1 | tr -d ' ') free on /"
+  say "machine: $(nproc) cores; $(free -m | awk '/Mem:/ {printf "%.1f GB RAM", $2 / 1024}'); disk: $(df -h --output=avail / | tail -1 | tr -d ' ') free on /"
   if [ -n "$free" ]; then
     # toolchains the image preinstalls that bce never uses (about 20-30 GB)
     local t0=$SECONDS; sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL \
@@ -43,11 +43,12 @@ pre() {
 
 post() {
   local p n=0
-  sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -q apparmor-utils > /dev/null
   for p in /etc/apparmor.d/usr.sbin.mysqld /etc/apparmor.d/usr.sbin.named /etc/apparmor.d/usr.sbin.squid /etc/apparmor.d/usr.sbin.unbound; do
-    [ -f "$p" ] || continue; sudo aa-complain "$p" > /dev/null && n=$((n + 1)); done
+    [ -f "$p" ] || continue
+    # apparmor_parser -C loads one profile in complain mode; aa-complain would stop on unrelated image profiles
+    sudo apparmor_parser -r -C "$p" && n=$((n + 1)); done
   say "AppArmor: $n profiles of programs under test in complain mode (binCFI #36)"
-  sudo aa-status 2> /dev/null | grep -E 'profiles are in (enforce|complain) mode' || true
+  sudo aa-status 2> /dev/null | sed -n '/profiles are in complain mode/,/profiles are in/p' | sed '$d' || true
 }
 
 case $phase in pre) pre "$@";; post) post;; *) echo "usage: runner-setup.sh pre [--swap GB [--min-swap GB]] [--free-disk] | post" >&2; exit 2;; esac

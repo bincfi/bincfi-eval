@@ -21,7 +21,7 @@ permissions:
 
 jobs:
   eval:
-    name: ${{ inputs.group }} on binCFI #${{ inputs.pr }}
+    name: eval
     runs-on: ubuntu-24.04
     timeout-minutes: 330
     env:
@@ -70,6 +70,7 @@ jobs:
           # Ubuntu's programs, not the image's tools in /usr/local/bin (bce and the scenarios use the system's)
           export PATH=$HOME/.local/bin:/usr/sbin:/usr/bin:/sbin:/bin
           cd ~/bincfi-eval
+          rm -f "variants/$V.conf"   # a variant of the same name may be committed from local runs; this checkout is throwaway
           BCE_SRC=$RUNNER_TEMP/binCFI ./bce add "$V" "$SHA"
           set +e
           BCE_SRC=$RUNNER_TEMP/binCFI ./bce func "$V" --groups "$GROUP" --repro "${{ inputs.repros }}"

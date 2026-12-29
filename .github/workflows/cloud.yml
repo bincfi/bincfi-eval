@@ -37,6 +37,7 @@ jobs:
         run: python3 lib/ci/pick.py --results results/cloud.tsv --oldest --max 2 ${PR:+--pr "$PR"} ${SHA:+--sha "$SHA"}
 
   cloud:
+    name: "cloud #${{ matrix.pr }}"
     needs: pick
     if: needs.pick.outputs.count != '0'
     strategy:

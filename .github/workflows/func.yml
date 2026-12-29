@@ -40,6 +40,7 @@ jobs:
         run: python3 lib/ci/pick.py --results results/functionality.tsv --newest ${PR:+--pr "$PR"} ${SHA:+--sha "$SHA"}
 
   func:
+    name: ${{ matrix.group }}
     needs: pick
     if: needs.pick.outputs.count != '0'
     strategy:
