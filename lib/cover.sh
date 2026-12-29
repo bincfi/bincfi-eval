@@ -34,7 +34,7 @@ CV_APPS_HEAVY="tshark gcc"
 CV_APPS_PAPER="gedit evince okular gimp lyx mplayer wireshark sshclang"
 # cloud software (tier 1 and 2 of the deployment targets, 2026-12-28) that runs under binCFI: every scenario PASSes
 # protected on the latest main. An app that does not run is in no group (CV_APPS_UNGROUPED) until it does.
-CV_APPS_CLOUD="valkey redis memcached nginx postgresql mysql mariadb wordpress node bind9 unbound squid imagemagick"
+CV_APPS_CLOUD="valkey redis memcached nginx haproxy postgresql mysql mariadb wordpress node bind9 unbound squid imagemagick"
 # in no group, so not in 'all' or bce func: run by name (bce cover <v> varnish). Each has an open binCFI issue.
 CV_APPS_UNGROUPED="varnish ffmpeg"
 CV_UNGROUPED_WHY="varnish: #34 (VCL compiled and dlopen'd at run time); ffmpeg: #35 (dav1d false violation; x264/x265 silent diffs)"
