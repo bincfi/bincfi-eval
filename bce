@@ -230,7 +230,7 @@ cmd_report() {
 #                                       variant (name: f + the commit's first 6 hex digits) unless one has that commit
 #   bce func --worktree [--name N] [opts]   the uncommitted working tree of ~/claude-projects/binCFI, copied now
 #                                       into a new variant (name: w + month day hour)
-#   --groups all|light|heavy|paper      which programs (default all: 37 programs, 257 scenarios)
+#   --groups all|light|heavy|paper|cloud   which programs (default all)
 #   --vs <v2>                           compare verdicts with v2 (default: the variant whose scenarios ran last)
 #   --repro none|all|fast|"C24 C25..."  catalog repros to run too (default: the ones that need no `bce build`)
 #   --report-only                       run nothing: triage and the report from the last results

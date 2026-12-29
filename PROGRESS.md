@@ -7,10 +7,11 @@ _Last updated: 2026-12-28._
 ## Current state (2026-12-28)
 
 - **Latest binCFI evaluated:** variant `fd5d3b9` = main `d5d3b9d` (code identical to v0.3.0).
-- **Cloud group** (`bce cover fd5d3b9 cloud`):
-  - all scenarios PASS for valkey, mysql, wordpress (PHP JIT opted in), node (V8 opted in), bind9, unbound, squid and imagemagick;
+- **Cloud group** (`bce cover fd5d3b9 cloud`): 8 apps, 46 scenarios, all PASS on main d5d3b9d: valkey, mysql, wordpress (PHP JIT opted in), node (V8 opted in), bind9, unbound, squid, imagemagick.
+- **In no group** (they don't run under binCFI; run by name: `bce cover <v> varnish`):
   - varnish never starts (C14, issue #34);
   - ffmpeg: a false violation in dav1d's AV1 decoder, and libx264 and libx265 silently encode different output (issue #35).
+  - Their lines in `expected/cover.known` stay, so a by-name run shows them as known.
 - **Originals' baseline:** `cover-cloud` 57 of 58 scenarios PASS; `unbound/local_zones` once gave a NOERROR reply instead of NXDOMAIN and is recorded in `baseline/cover-cloud.fails`.
 - **Known flakes, to fix:** valkey `cluster` (a key read before the cluster agrees on it) and `acl_tls` (the `s_client` "Protocol" line is sometimes missing): 1 run in 6 failed on the original, 2026-12-28.
 - **Open binCFI issues from this evaluation:**

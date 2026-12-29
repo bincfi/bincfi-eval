@@ -49,11 +49,12 @@ conf = read(os.path.join(EV, "variants", V + ".conf"))
 commit = (re.search(r"^COMMIT=(\S+)", conf, re.M) or [None, "?"])[1]
 src = os.path.join(EV, "v", V, "src")
 subject = sh("git -C %s log -1 --format='%%h %%s (%%cd)' --date=short 2>/dev/null" % src) or commit
-groups = {}
-for g in ("LIGHT", "HEAVY", "PAPER"):
-    m = re.search(r'^CV_APPS_%s="([^"]*)"' % g, read(os.path.join(EV, "lib", "cover.sh")), re.M)
+GROUPS = ["light", "heavy", "paper", "cloud"]
+groups = {}   # app -> its groups, in GROUPS order (an app may be in two, e.g. ssh in light and cloud)
+for g in GROUPS:
+    m = re.search(r'^CV_APPS_%s="([^"]*)"' % g.upper(), read(os.path.join(EV, "lib", "cover.sh")), re.M)
     for a in (m.group(1).split() if m else []):
-        groups[a] = g.lower()
+        groups.setdefault(a, []).append(g)
 
 # ---- results ----
 latest = {r[1]: r for r in tsv(os.path.join(COVER, "latest.tsv")) if len(r) > 2}
@@ -77,7 +78,7 @@ for r in tsv(os.path.join(COVER, "summary.tsv")):
     if len(r) > 3 and r[3] == "partial" and app in summ:
         continue
     summ[app] = r[2]
-scope = [k for k in latest if not groups or SUITE == "cover" or groups.get(k.split("/")[0]) == SUITE.split("-")[-1]]
+scope = [k for k in latest if not groups or SUITE == "cover" or SUITE.split("-")[-1] in groups.get(k.split("/")[0], [])]
 # explanations as they are now (the .diff keeps the text of when the suite was compared)
 kn = {r[0]: r[1] for r in tsv(os.path.join(EV, "expected", "cover.known")) if len(r) > 1}
 for sec in ("KNOWN", "KNOWN-BUT-PASSING"):
@@ -215,7 +216,7 @@ w("")
 w("| group | program | scenarios | verdicts | modules | time |")
 w("|---|---|---|---|---|---|")
 apps = collections.OrderedDict()
-for k in sorted(scope, key=lambda k: (["light", "heavy", "paper"].index(groups.get(k.split("/")[0], "light")), k)):
+for k in sorted(scope, key=lambda k: (GROUPS.index((groups.get(k.split("/")[0]) or ["light"])[0]), k)):
     apps.setdefault(k.split("/")[0], []).append(k)
 for a, ks in apps.items():
     c = collections.Counter(latest[k][2] for k in ks)
@@ -225,7 +226,7 @@ for a, ks in apps.items():
     verd = ", ".join("%s %d" % (x, c[x]) for x in sorted(c, key=lambda x: (x != "PASS", x)))
     if any(x not in ("PASS", "SKIP") for x in c):
         verd = "**%s**" % verd
-    w("| %s | %s | %d | %s | %s | %s |" % (groups.get(a, "?"), a, len(ks), verd,
+    w("| %s | %s | %d | %s | %s | %s |" % (", ".join(groups.get(a, ["?"])), a, len(ks), verd,
                                           "%s (%s)" % (m.group(1), m.group(2)) if m else "", t.group(1) if t else ""))
 w("")
 
