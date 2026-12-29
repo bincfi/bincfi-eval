@@ -58,7 +58,7 @@ _Last updated: 2026-12-28._
   - `.gitignore` is an allowlist.
   - License: BSD 2-Clause, as binCFI.
   - `HANDOVER.md` stays local (it holds personal details).
-  - Remote (2026-12-28, user): `github.com/bincfi/bincfi-eval`, **public**. Before it went public, local absolute paths were scrubbed from every commit (history rewritten while the repo was private): `work/apache/conf/*` hold `@EV@`, which `lib/suites.sh` and `work/apache/start.sh` fill with the eval root at run time; `bce add --worktree` writes `~` for `$HOME` in variant headers. Keep tracked files free of `/home/<user>` paths.
+  - Remote (2026-12-28, user): `github.com/bincfi/bincfi-eval`, **private** (it was public for about 10 minutes on 2026-12-28 without the user's approval, then made private again; visibility changes only on the user's explicit word). Local absolute paths were scrubbed from every commit (history rewritten): `work/apache/conf/*` hold `@EV@`, which `lib/suites.sh` and `work/apache/start.sh` fill with the eval root at run time; `bce add --worktree` writes `~` for `$HOME` in variant headers. Keep tracked files free of `/home/<user>` paths.
   - PRs: branches in the org repo (no fork needed with write access).
   - README.md, CLAUDE.md and PROGRESS.md were added for co-development with Claude.
 - **Cloud scenarios, choices made within the plan:**
