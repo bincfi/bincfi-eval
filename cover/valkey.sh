@@ -5,28 +5,33 @@
 # a link to valkey-check-rdb: one binary that acts on argv[0]), primary-replica replication, a three-node cluster created by valkey-cli, ACL users, TLS
 # (OpenSSL), and valkey-benchmark. Servers and valkey-cli run protected; some steps use the original cli against a
 # protected server. Logs go to $TMPDIR (they hold pids and times).
-CV_PROGS=(/usr/bin/valkey-server /usr/bin/valkey-cli /usr/bin/valkey-benchmark /usr/bin/valkey-check-aof)
+K=${K:-valkey}   # the product: cover/redis.sh sets K=redis and reuses these scenarios (same commands, same layout)
+CV_PROGS=(/usr/bin/$K-server /usr/bin/$K-cli /usr/bin/$K-benchmark /usr/bin/$K-check-aof)
 CV_TIMEOUT=600
 
 cv_setup() {
   openssl req -x509 -newkey rsa:2048 -nodes -keyout key.pem -out cert.pem -days 3650 -subj /CN=127.0.0.1 -addext subjectAltName=IP:127.0.0.1 2> /dev/null
   cp cert.pem ca.pem
 }
-V=/usr/bin/valkey-server
+V=/usr/bin/$K-server
 vs() {   # port [extra args...] -> a protected server in the background, in its own directory d<port>
   local p=$1; shift; mkdir -p "d$p"
   xb $V --port "$p" --bind 127.0.0.1 --dir "$PWD/d$p" --save '' --appendonly no --logfile "$TMPDIR/v$p.log" --protected-mode no "$@"
   eval "VS_$p=\$!"; cv_wait_port "$p"; }
-vstop() { local p; for p in "$@"; do valkey-cli -p "$p" shutdown nosave > /dev/null 2>&1; eval "cv_stop \$VS_$p"; done; }
-cli() { local p=$1; shift; x valkey-cli -p "$p" "$@"; }     # protected client
-ocli() { local p=$1; shift; valkey-cli -p "$p" "$@"; }      # original client
+vstop() { local p; for p in "$@"; do $K-cli -p "$p" shutdown nosave > /dev/null 2>&1; eval "cv_stop \$VS_$p"; done; }
+cli() { local p=$1; shift; x $K-cli -p "$p" "$@"; }     # protected client
+ocli() { local p=$1; shift; $K-cli -p "$p" "$@"; }      # original client
+aclsort() {   # ACL LIST with each user's +command rules sorted: Redis 7.0 prints them in hash-table order
+  awk '{ n = 0; o = ""; for (i = 1; i <= NF; i++) if ($i ~ /^\+/) p[++n] = $i; else o = o (o == "" ? "" : " ") $i
+         for (i = 2; i <= n; i++) for (j = i; j > 1 && p[j - 1] > p[j]; j--) { t = p[j]; p[j] = p[j - 1]; p[j - 1] = t }
+         for (i = 1; i <= n; i++) o = o " " p[i]; print o }'; }
 
 sc_datatypes() {
   vs "$CV_PORT"; local P=$CV_PORT
   cli $P set s hello; cli $P append s ' world'; cli $P get s; cli $P incrby n 41; cli $P incrbyfloat f 2.5; cli $P setrange s 0 J; cli $P getrange s 0 4
   cli $P rpush l a b c d e; cli $P lrange l 0 -1; cli $P lmove l l2 left right; cli $P linsert l before c X; cli $P lrange l 0 -1
   cli $P hset h f1 v1 f2 v2 f3 3; cli $P hincrby h f3 4; cli $P hgetall h; cli $P hrandfield h 0
-  cli $P sadd s1 a b c d; cli $P sadd s2 c d e; cli $P sinter s1 s2; cli $P sunion s1 s2 | sort; cli $P sdiff s1 s2 | sort; cli $P smismember s1 a z
+  cli $P sadd s1 a b c d; cli $P sadd s2 c d e; cli $P sinter s1 s2 | sort; cli $P sunion s1 s2 | sort; cli $P sdiff s1 s2 | sort; cli $P smismember s1 a z
   cli $P zadd z 1 one 2 two 3 three 10 ten; cli $P zrange z 0 -1 withscores; cli $P zrangebyscore z 2 '(10'; cli $P zincrby z 5 one; cli $P zrank z one; cli $P zunionstore zu 2 z z weights 1 2; cli $P zrange zu 0 -1 withscores
   cli $P setbit b 7 1; cli $P setbit b 100 1; cli $P bitcount b; cli $P bitpos b 1; cli $P bitfield bf set u8 0 200 incrby u8 0 100 get u8 0
   cli $P pfadd hll $(seq 1 1000); cli $P pfcount hll
@@ -50,7 +55,7 @@ sc_lua_functions() {
 sc_transactions_pubsub_streams() {
   vs "$CV_PORT"; local P=$CV_PORT
   printf 'MULTI\nSET a 1\nINCR a\nLPUSH q x\nEXEC\nWATCH a\nMULTI\nINCR a\nDISCARD\n' | cli $P
-  xb valkey-cli -p $P subscribe news > sub.out; local S=$!; sleep 0.5
+  xb $K-cli -p $P subscribe news > sub.out; local S=$!; sleep 0.5
   cli $P publish news one; cli $P publish news two; cli $P pubsub numsub news; sleep 0.3; cv_stop $S; cat sub.out
   local i; for i in 1 2 3 4 5; do cli $P xadd st "1000-$i" item "$i" > /dev/null; done
   cli $P xlen st; cli $P xrange st - + count 2; cli $P xgroup create st g 0; cli $P xreadgroup group g c1 count 3 streams st '>'
@@ -62,8 +67,8 @@ sc_persistence() {
   local i; for i in $(seq 1 2000); do echo "SET key:$i value-$i"; done | ocli $P > /dev/null
   cli $P hset obj a 1 b 2; cli $P zadd zs 1 a 2 b; cli $P save; cli $P bgrewriteaof; sleep 1; cli $P dbsize; vstop $P
   step "check-rdb and check-aof (the server binary under another argv[0])"
-  x /usr/bin/valkey-check-rdb "d$P/dump.rdb" 2>&1 | grep -oE 'RDB looks OK|Checking RDB file.*|[0-9]+ keys read' | sed 's/[0-9]\+ keys read/N keys read/'
-  local m; m=$(ls d$P/appendonlydir/*.manifest 2> /dev/null | head -1); x /usr/bin/valkey-check-aof "$m" 2>&1 | grep -oE 'is valid|RESP AOF|AOF analyzed' | sort -u
+  x /usr/bin/$K-check-rdb "d$P/dump.rdb" 2>&1 | grep -oE 'RDB looks OK|Checking RDB file.*|[0-9]+ keys read' | sed 's/[0-9]\+ keys read/N keys read/'
+  local m; m=$(ls d$P/appendonlydir/*.manifest 2> /dev/null | head -1); x /usr/bin/$K-check-aof "$m" 2>&1 | grep -oE 'is valid|RESP AOF|AOF analyzed' | sort -u
   step "restart from RDB+AOF"; vs "$CV_PORT" --appendonly yes; cli $P dbsize; cli $P get key:1999; cli $P hgetall obj; cli $P zrange zs 0 -1; vstop $P
   rm -rf "d$P"; }
 sc_replication() {
@@ -79,27 +84,27 @@ sc_cluster() {   # three primaries; ports chosen at run time (nothing printed de
   for i in 1 2 3; do p=$(freeport); ports+=("$p"); mkdir -p "n$i"
     xb $V --port "$p" --bind 127.0.0.1 --dir "$PWD/n$i" --save '' --appendonly no --logfile "$TMPDIR/n$i.log" --protected-mode no \
       --cluster-enabled yes --cluster-config-file "$PWD/n$i/nodes.conf" --cluster-node-timeout 2000; eval "VS_$p=\$!"; cv_wait_port "$p"; done
-  x valkey-cli --cluster create $(for p in "${ports[@]}"; do printf '127.0.0.1:%s ' $p; done) --cluster-replicas 0 --cluster-yes 2>&1 \
+  x $K-cli --cluster create $(for p in "${ports[@]}"; do printf '127.0.0.1:%s ' $p; done) --cluster-replicas 0 --cluster-yes 2>&1 \
     | grep -oE '\[OK\] All [0-9]+ slots covered|>>> Performing hash slots allocation on [0-9]+ nodes|Master\[[0-9]\] -> Slots [0-9]+ - [0-9]+'
   # every node must agree on the slot owners before keys are written: cluster_state:ok on one node is not enough (a
   # key written while another node's view is stale can land on a node that no longer owns its slot)
   for i in $(seq 1 60); do ocli ${ports[0]} --cluster check 127.0.0.1:${ports[0]} 2>/dev/null | grep -q 'All nodes agree about slots configuration' \
     && [ "$(ocli ${ports[2]} cluster info | tr -d '\r' | sed -n 's/cluster_state://p')" = ok ] && break; sleep 0.25; done
   ocli ${ports[0]} cluster info | tr -d '\r' | grep -E 'cluster_state|slots_assigned|known_nodes|cluster_size'
-  for i in a b c d e f g h; do x valkey-cli -c -p ${ports[0]} set "user:$i" "$i" > /dev/null; done
-  for i in a b c d e f g h; do x valkey-cli -c -p ${ports[2]} get "user:$i"; done; x valkey-cli -c -p ${ports[1]} cluster keyslot user:a
+  for i in a b c d e f g h; do x $K-cli -c -p ${ports[0]} set "user:$i" "$i" > /dev/null; done
+  for i in a b c d e f g h; do x $K-cli -c -p ${ports[2]} get "user:$i"; done; x $K-cli -c -p ${ports[1]} cluster keyslot user:a
   vstop "${ports[@]}"; rm -rf n1 n2 n3; }
 sc_acl_tls() {
   vs "$CV_PORT" --tls-port "$CV_PORT2" --tls-cert-file "$PWD/cert.pem" --tls-key-file "$PWD/key.pem" --tls-ca-cert-file "$PWD/ca.pem" --tls-auth-clients no
   local P=$CV_PORT T=$CV_PORT2; cv_wait_port "$T"
-  cli $P acl setuser alice on '>s3cret' '~app:*' '+get' '+set' '+ping'; cli $P acl list | sed 's/#[0-9a-f]\{64\}/#HASH/'
-  x valkey-cli -p $P --user alice --pass s3cret --no-auth-warning set app:1 x; x valkey-cli -p $P --user alice --pass s3cret --no-auth-warning get app:1
-  x valkey-cli -p $P --user alice --pass s3cret --no-auth-warning set other 1 2>&1; x valkey-cli -p $P --user alice --pass wrong --no-auth-warning ping 2>&1
-  step "TLS"; x valkey-cli --tls --cacert ca.pem -p $T ping; x valkey-cli --tls --cacert ca.pem -p $T set tk tlsvalue; valkey-cli --tls --cacert ca.pem -p $T get tk
+  cli $P acl setuser alice on '>s3cret' '~app:*' '+get' '+set' '+ping'; cli $P acl list | sed 's/#[0-9a-f]\{64\}/#HASH/' | aclsort
+  x $K-cli -p $P --user alice --pass s3cret --no-auth-warning set app:1 x; x $K-cli -p $P --user alice --pass s3cret --no-auth-warning get app:1
+  x $K-cli -p $P --user alice --pass s3cret --no-auth-warning set other 1 2>&1; x $K-cli -p $P --user alice --pass wrong --no-auth-warning ping 2>&1
+  step "TLS"; x $K-cli --tls --cacert ca.pem -p $T ping; x $K-cli --tls --cacert ca.pem -p $T set tk tlsvalue; $K-cli --tls --cacert ca.pem -p $T get tk
   echo | openssl s_client -connect "127.0.0.1:$T" -CAfile ca.pem 2>/dev/null | grep -oE '^New, TLSv1\.[0-9]|Verify return code: .*' | sort -u   # not "Protocol :": printed only when a session ticket arrives in time (2 of 40)
   vstop $P; }
 sc_benchmark() {
   vs "$CV_PORT"; local P=$CV_PORT
-  x valkey-benchmark -p $P -n 20000 -c 20 -q -t set,get,incr,lpush,rpop,sadd,hset,zadd,mset,lrange_100 2>&1 | tr '\r' '\n' | grep -oE '^[A-Z_]+[^:]*: ' | sort -u
-  x valkey-benchmark -p $P -n 5000 -P 16 -q -t set,get 2>&1 | tr '\r' '\n' | grep -oE '^[A-Z]+: ' | sort -u
+  x $K-benchmark -p $P -n 20000 -c 20 -q -t set,get,incr,lpush,rpop,sadd,hset,zadd,mset,lrange_100 2>&1 | tr '\r' '\n' | grep -oE '^[A-Z_]+[^:]*: ' | sort -u
+  x $K-benchmark -p $P -n 5000 -P 16 -q -t set,get 2>&1 | tr '\r' '\n' | grep -oE '^[A-Z]+: ' | sort -u
   cli $P dbsize | awk '{print ($1 > 0) ? "keys written" : "no keys"}'; vstop $P; }
