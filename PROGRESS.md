@@ -13,7 +13,7 @@ _Last updated: 2026-12-28._
   - mariadb (5 scenarios) runs from the extracted `root/` (its package conflicts with MySQL's): every compiled-in default path (plugins, charsets, messages: MySQL's on this machine) is given into `root/`; a protected mariadbd with the ed25519 and file_key_management plugins maps only store objects.
   - haproxy (5 scenarios), opted in to PCRE2's JIT as deployed (`CV_JIT`); backends are `cover/srv/echo.py`. After a master-worker reload, the re-executed master and the new worker still run under the loader with only store objects (checked 2026-12-28).
   - apache (4 scenarios): the event MPM through mod_proxy_fcgi to two PHP-FPM pools; php-fpm opted in to PCRE2's JIT as deployed (opcache's JIT is off by default). FPM's USR2 reload re-executes it: the new master and children still run under the loader with only store objects. `process_control_timeout` is set, as in production: without it the original itself fails requests in flight during a reload.
-  - Observation, not filed: under the loader, `/proc/PID/comm` is `ld-bincfi.so` (so `pgrep php-fpm` by name finds nothing) and `ps` shows the loader's arguments before the process title (binCFI's docs/jit-status.md calls the latter cosmetic). After FPM's re-exec the master's title is cut to 18 characters ("php-fpm: master pr"); `pgrep -f 'php-fpm: pool www'` still matches.
+  - Process names under the loader: filed as binCFI issue #36 (2026-12-28). Measured on d5d3b9d: under `bincfi run` and for followed children, `/proc/PID/comm` and `/proc/PID/exe` (read by another process) name the loader, so `pgrep -x`, `pidof`, `ps -C`, `killall` and `start-stop-daemon --name/--exec` miss protected processes. Ubuntu's `/etc/init.d/nginx rotate|reload|status` fail (logrotate's `invoke-rc.d nginx rotate` runs that script even under systemd), and the redis/memcached-style `stop --oknodo --exec` exits 0 without stopping. nginx's master title is lost from `ps` (only the loader path shows); php-fpm's master title is cut after its re-exec; PostgreSQL's titles keep, with the loader path in front. AppArmor profiles attached by path (mysqld, named, squid, unbound) would not attach: reasoned, not measured (AppArmor is off in WSL2). The process's own `readlink /proc/self/exe` is right (M5). The cover scenarios pass because they signal by pid.
   - pyapp (3 scenarios): FastAPI on uvicorn with 2 workers (uvloop, httptools, websockets) on python3.12, its own app `cover/srv/pyapp.py` (the functional suite's `work/py` is untouched). Its venv `work/pyapp/venv` is made by `cover/srv/mkpyvenv.sh` from exact versions (no numpy: C15); without it the app is SKIP. The spawned workers run under the loader with only store objects.
   - PostgreSQL's `/usr/bin` clients are Debian's Perl `pg_wrapper`: the scenario calls the real ones in `/usr/lib/postgresql/16/bin`, or it would protect Perl instead.
 - **In no group** (they don't run under binCFI; run by name: `bce cover <v> varnish`):
@@ -23,7 +23,7 @@ _Last updated: 2026-12-28._
 - **Originals' baseline:** `cover-cloud` 98 of 98 scenarios PASS (2026-12-28), adopted: `baseline/cover-cloud.fails` is empty. The run before showed `mysql/tools` failing on the original: the clients used mysqld's Unix socket before it existed (the scenario waited only for the TCP port); mysql.sh and mariadb.sh now wait for the socket too (3 of 3 PASS after).
 - **Valkey flakes fixed** (154bb83): `cluster` now waits until every node agrees on the slots; `acl_tls` keeps the `s_client` lines that are always printed. 5 of 5 runs PASS after the fix.
 - **Open binCFI issues from this evaluation:**
-  - #19 (C24, jump tables with `-fipa-ra`), #20 (C25, retpolines), #27 (C09, Go disassembly gap), #28 (C15, numpy AVX-512 FP16), #31 (C23, prewarm of a copy), #34 (C14, Varnish), #35 (FFmpeg).
+  - #19 (C24, jump tables with `-fipa-ra`), #20 (C25, retpolines), #27 (C09, Go disassembly gap), #28 (C15, numpy AVX-512 FP16), #31 (C23, prewarm of a copy), #34 (C14, Varnish), #35 (FFmpeg), #36 (process names and `/proc/PID/exe` under the loader).
   - #29 (C16) and #30 (C21) are closed.
 - **Done:** the cloud coverage round (plan approved 2026-12-28): 8 new apps, ssh added, varnish and ffmpeg out of every group, rebaselined, RUNBOOK section 11 updated.
 
@@ -54,10 +54,11 @@ _Last updated: 2026-12-28._
   - they follow the release image's own rootfs (programs, libraries, glibc, `ld.so`), never an assumed Ubuntu;
   - an image whose own glibc is outside binCFI's supported range (2.28–2.44, x86-64) is refused with a clear message, and nothing is published for it;
   - musl/Alpine and static images are out of scope.
-- **This directory is a git repository** (local, no remote) holding only the project's own files: docs, scripts including `bce`, and the files `bce` reads.
+- **This directory is a git repository** holding only the project's own files: docs, scripts including `bce`, and the files `bce` reads.
   - `.gitignore` is an allowlist.
   - License: BSD 2-Clause, as binCFI.
   - `HANDOVER.md` stays local (it holds personal details).
+  - Remote (2026-12-28, user): `github.com/bincfi/bincfi-eval`, created private; making it public is the user's call (tracked configs hold local absolute paths, e.g. `work/apache/conf/*`).
   - README.md, CLAUDE.md and PROGRESS.md were added for co-development with Claude.
 - **Cloud scenarios, choices made within the plan:**
   - A new app joins `cloud` only after it PASSes twice on the original and once on the latest main, and after its protection is checked in the running processes (store objects only, also after reloads and re-execs).

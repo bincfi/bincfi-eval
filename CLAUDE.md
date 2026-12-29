@@ -17,7 +17,7 @@ An independent evaluation of binCFI (github.com/bincfi/binCFI), a static rewrite
 - **Special cases stay apart:** each failure class is one catalog case (`repros/CATALOG.md` + `repros/Cxx-*/repro.sh` + `repros/checks.tsv`). Don't fold app-specific workarounds into the general harness code.
 - **Progress:** any tool or script that can run longer than about 2 s shows progress: the current item and stage.
 - **Provenance:** binCFI is a clean implementation from the Bin-CFI paper (Zhang and Sekar, USENIX Security 2013). Cite the paper; never consult, copy or mention the 2013 BinCFI code (GPLv2).
-- **Git:** this repository is local (no remote). Commit only the project's own files. `.gitignore` is an allowlist; update it when a new kind of project file appears, and check that `git status` shows no output or download. New scripts carry `SPDX-License-Identifier: BSD-2-Clause` (after the shebang). `HANDOVER.md` is local and stays untracked.
+- **Git:** remote `origin` is `github.com/bincfi/bincfi-eval` (private). Push `main` after committing only when the user asks. Commit only the project's own files. `.gitignore` is an allowlist; update it when a new kind of project file appears, and check that `git status` shows no output or download. New scripts carry `SPDX-License-Identifier: BSD-2-Clause` (after the shebang). `HANDOVER.md` is local and stays untracked.
 
 ## Commands
 
