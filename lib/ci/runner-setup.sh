@@ -32,6 +32,7 @@ pre() {
   say "cgroup /sys/fs/cgroup/bce: memory.high ${high} MB of ${total} MB"
   # ld.bfd loads every plugin here; a libLLVM behind one is a 16-18 GB rewrite (the eval machine has LLVMgold-18 only)
   say "bfd plugins: $(ls /usr/lib/bfd-plugins 2> /dev/null | tr '\n' ' '); libLLVM: $(ls /usr/lib/x86_64-linux-gnu/ /usr/lib/llvm-*/lib 2> /dev/null | grep -oE '^libLLVM[-.0-9a-z]*\.so[.0-9]*$' | sort -u | tr '\n' ' ')"
+  say "XDG variables of the runner (lib/cover-rt.sh unsets the *_HOME ones): $(env | grep -E "^XDG_" | sort | tr "\n" " ")"
   # the software under test comes from Ubuntu's archive only, as on the eval machine: drop the image's other apt
   # sources (PPAs, vendor repositories) and its preinstalled copies of the same software from them
   say "apt: Ubuntu archive only"
