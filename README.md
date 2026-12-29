@@ -2,7 +2,6 @@
 
 [![cloud](https://github.com/bincfi/bincfi-eval/actions/workflows/cloud.yml/badge.svg)](results/cloud.md)
 [![functionality](https://github.com/bincfi/bincfi-eval/actions/workflows/func.yml/badge.svg)](results/functionality.md)
-[![check](https://github.com/bincfi/bincfi-eval/actions/workflows/check.yml/badge.svg)](lib/ci/check.sh)
 
 An independent evaluation of [binCFI](https://github.com/bincfi/binCFI), the control-flow integrity rewriter for x86-64 ELF programs. Every test runs a real program twice, once as the original and once protected by binCFI. The two runs must behave the same.
 

@@ -13,7 +13,7 @@ sc_regex_big() { S -n -E 's/^line ([0-9]+) 3 item(4[0-9])$/\2:\1/p' big.txt | md
   S -E 's/([0-9])([0-9])/\2\1/g; s/(item)([0-9]+)/\U\1\E-\2/' big.txt | sed -n '100,103p'; S -n '/^line 1999[0-9]/,+2p' big.txt; S -n '0~2500p' big.txt; S '5000,$d; 1,4990d' big.txt
   S -E ':a; s/^([^0-9]*[0-9]+)([0-9]{3})/\1,\2/; ta' <<< "1234567890 x 987654"; S -n '$=' big.txt; S -n '/line 100\b/{n;n;p;q}' big.txt; S 's/[[:digit:]]\{4,\}/<&>/2' big.txt | sed -n '12345p'; }
 sc_hold_branch() { S -n '1!G;h;$p' s.txt; S -n '$!{h;d};x;G;p' s.txt; S '$!N;s/\n/ + /' s.txt; S -n '/two/,/four/{/four/!{H;d}};${x;s/\n/,/g;p}' s.txt
-  S ':x; N; $!bx; s/\n/|/g' s.txt; S -n '/t/{s/t/T/;:y;s/e/E/;ty;p}' s.txt; S 'n;d' s.txt; S '2q5' s.txt; echo "q rc=$?"; S '3Q7' s.txt; echo "Q rc=$?"; S '=' s.txt | S 'N;s/\n/ /'; }
+  S ':x; N; $!bx; s/\n/|/g' s.txt; S -n '/t/{s/t/T/;:y;s/e/E/;ty;p}' s.txt; S 'n;d' s.txt; S '2q5' s.txt; echo "q rc=$?"; S '3Q7' s.txt; echo "Q rc=$?"; S = s.txt | S 'N;s/\n/ /'; }
 sc_files_inplace() { cp s.txt e.txt; S -i.bak 's/o/0/g; 2i\
 inserted line
 4a appended

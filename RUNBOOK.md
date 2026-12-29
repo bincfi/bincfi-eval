@@ -420,7 +420,6 @@ runners give no stable numbers.
 
 | Workflow | What | Which PRs | Jobs |
 |---|---|---|---|
-| `check` (`check.yml`) | this repository's own checks, `lib/ci/check.sh` (30 s; run it locally before a push): `bash -n` and shellcheck (errors) on every script, py_compile and ruff (errors) on the Python, actionlint with shellcheck on the workflows, every cover app sources and defines scenarios, `record.py` on the real results in `lib/ci/test/`, the Push steps' messages, no personal paths | every push to `main` and every PR (not the record jobs' pushes) | one, outside the `bincfi-eval` group |
 | `cloud` (`cloud.yml`) | the `cloud` group (17 programs, 98 scenarios), `bce func --groups cloud --repro none` | the 2 oldest merged PRs not in `results/cloud.tsv` | one per PR, 2 at once, swap 8 GB |
 | `functionality` (`func.yml`) | `bce func` over `paper`, `light`, `heavy` (+ the 10 default repros) | the newest merged PR not in `results/functionality.tsv`; older untested ones are recorded as superseded | one per group, 2 at once; swap paper 24 GB (libLLVM), light and heavy 8 GB |
 
