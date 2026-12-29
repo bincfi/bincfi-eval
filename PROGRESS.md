@@ -4,7 +4,7 @@
 
 _Last updated: 2026-12-29._
 
-## Current state (2026-12-28)
+## Current state (2026-12-29)
 
 - **Per-PR evaluation on GitHub Actions** (plan approved 2026-12-28; RUNBOOK section 13). Workflows `cloud` and `functionality` are in the repo; their automatic triggers stay off until the user has seen the probe numbers. Probes at PR #33 (`d5d3b9d`), `record: false`:
   - Probe 1: `bce add` refused, because `variants/fd5d3b9.conf` is committed. The job now drops it in its throwaway checkout. `aa-complain` stopped on the image's conflicting firefox profiles; the job now uses `apparmor_parser -r -C` per profile.
@@ -15,6 +15,9 @@ _Last updated: 2026-12-29._
     - `evince/thumbnailer`: the **original** failed (exit 254, no thumbnails) under Ubuntu's enforced AppArmor profile for evince-thumbnailer, while the protected one ran unconfined: the profile attaches by path, which under binCFI is the loader. This measures #36's AppArmor point, which so far was only reasoned (WSL2 has no AppArmor). The CI now puts every profile in complain mode, as the eval machine has none.
     - `lyx/gui_edit_convert`: the edited-screen screenshot differs, with one JIT refusal (engine not named); lyx passed locally with no JIT message. Screenshots of failed scenarios now go in the artifact.
     - heavy: bce now runs in a cgroup with `memory.high` = RAM - 2.5 GB, so it is pushed to swap before the runner agent starves (tested here: a 600 MB allocation under a 200 MB high stayed at 200 MB, no OOM kill); heavy gets 24 GB swap. The runner image has Clang 16-18 and `ld.bfd` loads every plugin in `/usr/lib/bfd-plugins`; the job now logs them.
+  - Functionality probe 2 (paper and heavy, 2026-12-29): **heavy: PASS 10/10** (48 min; peak 17.8 GB used + swap, `memory.high` reached 5323 times, no OOM). **paper:** 1 new (131 min; peak 20.9 GB of 39.6 GB; the cgroup kept 1.5 GB for the runner; no OOM); `evince/thumbnailer` PASS with AppArmor in complain mode. Runner: bfd plugins LLVMgold-16/17/18, libLLVM 16-20.
+    - `wireshark/live_capture` was SKIP on the runner (no `wireshark` group: the noninteractive install answers no to install-setuid). Bootstrap now preseeds yes, as on this machine; it then ran (JIT, same behaviour, as known).
+    - `lyx/gui_edit_convert`: a diagnosis run (`lib/ci/diag.sh`, func.yml's `scenarios` input, 3 rounds) showed the **original against itself** differing too (the text cursor drawn or not, 85 pixels). Cause: the runner sets `XDG_CONFIG_HOME=/home/runner/.config`, so Qt and GTK did not read the no-blink settings `cv_gui` writes under the scenario's HOME. Reproduced here with it set (PASS, NONDET, PASS); `lib/cover-rt.sh` now unsets the `XDG_*_HOME` variables: 4/4 PASS here, 6/6 on the runner (3 original-vs-original, 3 against protected). The PCRE2 JIT request by `/usr/bin/lyx` that appeared only on the runner (identified with the new `syslog.procs`, which names each note's sender) went away with it too.
 - **Latest binCFI evaluated:** variant `fd5d3b9` = main `d5d3b9d` (code identical to v0.3.0).
 - **Cloud group** (`bce cover fd5d3b9 cloud`, 2026-12-28): 17 apps, 98 scenarios, all PASS on main d5d3b9d: valkey, redis, memcached, nginx, haproxy, apache (+ php-fpm), postgresql, mysql, mariadb, wordpress (PHP JIT opted in), node (V8 opted in), bind9, unbound, squid, imagemagick, pyapp, ssh.
   - ssh is in `light` too (an app in two groups runs once). python3 is not in `cloud`: its `perf_trampoline` scenario (`python3 -X perf`) needs `bincfi jit enable` (documented JIT verdict); Python as a service is pyapp.
