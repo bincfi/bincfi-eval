@@ -295,5 +295,5 @@ case $c in
   status) cmd_status;; add) cmd_add "$@";; build) cmd_build "$@";; test) cmd_test "$@";; perf) cmd_perf "$@";;
   repro) cmd_repro "$@";; refresh) cmd_refresh "$@";; report) cmd_report "$@";; full) cmd_full "$@";; baseline) cmd_baseline "$@";;
   cover) cmd_cover "$@";; triage) cmd_triage "$@";; func) cmd_func "$@";;
-  *) sed -n '2,17p' "$0";;
+  *) awk 'NR > 1 && /^#/ && !/SPDX-License-Identifier/ {print; next} NR > 1 {exit}' "$0";;
 esac; exit   # nothing after this is read: editing bce while it runs cannot run stray lines
