@@ -15,6 +15,7 @@ say() { echo "== runner-setup: $*"; }
 pre() {
   local swap=0 minswap=0 free=
   while [ $# -gt 0 ]; do case $1 in --swap) swap=$2; shift 2;; --min-swap) minswap=$2; shift 2;; --free-disk) free=1; shift;; *) echo "unknown option $1" >&2; exit 2;; esac; done
+  say "SIGPIPE inherited by this step: $(awk '/^SigIgn:/ {print (and(strtonum("0x" $2), 4096) ? "ignored (bce restores the default)" : "default")}' /proc/self/status)"
   say "machine: $(nproc) cores; $(free -m | awk '/Mem:/ {printf "%.1f GB RAM", $2 / 1024}'); disk: $(df -h --output=avail / | tail -1 | tr -d ' ') free on /"
   if [ -n "$free" ]; then
     # toolchains the image preinstalls that bce never uses (about 20-30 GB)

@@ -287,7 +287,9 @@ cover_app() {  # app [scenario-glob]
     if [ ${#CV_JIT[@]} -gt 0 ]; then
       if "$B" jit --help > /dev/null 2>&1; then
         for m in "${CV_JIT[@]}"; do cv_log "== jit enable ${m%%:*} ${m#*:}"
-          "$B" jit enable --store "$BINCFI_STORE" "${m%%:*}" ${m#*:} >> "$CV_OUT/cover.log" 2>&1 \
+          # options after the program: Python < 3.12.7 and 3.13.0 (Ubuntu 24.04 has 3.12.3) refuse
+          # `jit enable --store S PROG` ("unrecognized arguments"), as its program and engines are both optional
+          "$B" jit enable "${m%%:*}" ${m#*:} --store "$BINCFI_STORE" >> "$CV_OUT/cover.log" 2>&1 \
             || echo "  ($app: jit enable ${m%%:*} failed: see runs/$BCV/cover/cover.log)"; done
       else cv_log "($app: this variant has no 'bincfi jit': ${CV_JIT[*]} not opted in)"; fi
     fi

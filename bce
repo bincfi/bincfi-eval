@@ -20,6 +20,11 @@
 #   bce func <v>|--ref <git-ref> [opts]  functionality test + report in one command (see RUNBOOK section 12):
 #                                      cover all, triage, catalog repros, runs/<v>/FUNCTIONALITY.md
 # SPDX-License-Identifier: BSD-2-Clause
+# Run with SIGPIPE at its default, as from a terminal. A parent that ignores it (the GitHub Actions runner, an IDE's
+# agent) passes the ignore on and bash cannot undo it; `fn | head` in a scenario then races to print "write error:
+# Broken pipe", which the harness reads as a scenario bug (apache/static_mods BROKEN on the runner, 2026-12-29).
+if [ -z "$BCE_SIGPIPE_RESET" ] && (( 0x$(awk '/^SigIgn:/ {print $2}' /proc/$$/status) & 0x1000 )); then
+  BCE_SIGPIPE_RESET=1 exec env --default-signal=PIPE "$0" "$@"; fi
 set -o pipefail
 export LC_ALL=C
 EV=$HOME/bincfi-eval

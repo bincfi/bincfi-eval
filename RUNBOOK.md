@@ -411,3 +411,46 @@ its own store (`v/<v>/store`), both made from that variant's own tree. The eval 
   If the site should be recognized automatically next time, add a line to `expected/signatures.tsv`.
 - **Rewrite the report.** `NORUN=1 ./bce test <v> cover; ./bce func <v> --report-only`.
 - **A fix.** "Known failures that now pass" lists it, and the catalog repro turns NOT-SEEN.
+
+## 13. Per-PR evaluation on GitHub Actions (`.github/workflows/`)
+
+Every merged binCFI PR is evaluated on GitHub's hosted runners (`ubuntu-24.04`: 4 cores, 16 GB, free for this
+public repo). The unit is the PR's merge commit, never single commits. Performance is not measured there: shared
+runners give no stable numbers.
+
+| Workflow | What | Which PRs | Jobs |
+|---|---|---|---|
+| `cloud` (`cloud.yml`) | the `cloud` group (17 programs, 98 scenarios), `bce func --groups cloud --repro none` | the 2 oldest merged PRs not in `results/cloud.tsv` | one per PR, 2 at once, swap 4 GB |
+| `functionality` (`func.yml`) | `bce func` over `paper`, `light`, `heavy` (+ the 10 default repros) | the newest merged PR not in `results/functionality.tsv`; older untested ones are recorded as superseded | one per group, 2 at once; swap paper 24 GB (libLLVM), light and heavy 8 GB |
+
+- **Order.** `cloud` runs hourly (`7 * * * *`); `functionality` starts when a `cloud` run completes. Both share the
+  concurrency group `bincfi-eval`, so they never run beside each other, and the eval never holds more than 2 of
+  the organization's 20 job slots (binCFI's own CI uses the rest). A tick with no new PR ends in under a minute.
+- **The job** (`eval-job.yml`, reused by both):
+  1. `lib/ci/runner-setup.sh pre`: optional disk clean-up (unused toolchains), swap (`lib/ci/swap.sh`: the
+     filesystem with the most room, never leaving less than 10 GB; it says so in the summary when it has to
+     shrink, and stops if it falls below the job's minimum), Ubuntu's archive as the only apt source, the image's
+     preinstalled copies of the programs under test removed, kernel settings (dmesg, user namespaces), services
+     never started by package installs;
+  2. `lib/ci/memwatch.sh`: memory, swap and the largest process every 5 s, into `mem.log`;
+  3. `lib/ci/bootstrap.sh <group>`: the group's Ubuntu packages, MariaDB's `.deb` files into `root/`, pyapp's venv,
+     sshclang, the repros' Go and numpy; package versions into `versions.txt`. On a machine that has everything,
+     it changes nothing;
+  4. `runner-setup.sh post`: AppArmor complain mode for mysqld, named, squid and unbound (binCFI #36: their
+     profiles attach by the program's path, which is the loader under binCFI);
+  5. `bce add f<sha6> <sha>` from a full clone of binCFI, then `bce func`;
+  6. `lib/ci/result.py`: the job's verdict (`PASS`, `PASS (known failures only)`, `NEW FAILURES n`,
+     `INCOMPLETE (n skipped)`, `OOM (<process>)`, `COULD NOT RUN`), with peak memory and swap; the job turns red
+     on anything but PASS, and GitHub e-mails;
+  7. `runs/f<sha6>/` is uploaded as an artifact, kept 90 days.
+- **Recording** (`lib/ci/record.py`, `lib/ci/push-results.sh`): one row per PR in `results/cloud.tsv` /
+  `results/functionality.tsv`, rendered as `results/cloud.md` / `results/functionality.md` (newest first, linking
+  the report and the run), and the full report `results/reports/<PR>-cloud.md` / `<PR>-func.md`, committed by
+  `github-actions[bot]`. These are the permanent record; the run page and artifacts expire.
+- **By hand:** Actions → cloud or functionality → Run workflow, with a PR number or a commit. `record: false` is a
+  trial run that writes nothing to `results/`. From a shell: `gh workflow run cloud.yml -R bincfi/bincfi-eval -f pr=33`.
+- **Which PR comes next:** `python3 lib/ci/pick.py --results results/cloud.tsv --oldest --max 2 --dry-run`
+  (`--last-pr N` pretends N was the last tested).
+- **What the runner differs in from this machine:** no Docker images or other roots (deferred, for disk); the
+  programs come from Ubuntu 24.04's archive at the run's date, so a package update can change a result. Compare
+  `versions.txt` between two runs before blaming binCFI.

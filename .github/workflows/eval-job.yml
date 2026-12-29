@@ -72,6 +72,7 @@ jobs:
           cd ~/bincfi-eval
           rm -f "variants/$V.conf"   # a variant of the same name may be committed from local runs; this checkout is throwaway
           BCE_SRC=$RUNNER_TEMP/binCFI ./bce add "$V" "$SHA"
+          echo "binCFI venv: $(v/$V/src/.venv/bin/python -V)" | tee -a "$RUNNER_TEMP/versions.txt"
           set +e
           BCE_SRC=$RUNNER_TEMP/binCFI ./bce func "$V" --groups "$GROUP" --repro "${{ inputs.repros }}"
           echo "rc=$?" >> "$GITHUB_OUTPUT"

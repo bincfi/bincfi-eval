@@ -1,5 +1,8 @@
 # bincfi-eval
 
+[![cloud](https://github.com/bincfi/bincfi-eval/actions/workflows/cloud.yml/badge.svg)](results/cloud.md)
+[![functionality](https://github.com/bincfi/bincfi-eval/actions/workflows/func.yml/badge.svg)](results/functionality.md)
+
 An independent evaluation of [binCFI](https://github.com/bincfi/binCFI), the control-flow integrity rewriter for x86-64 ELF programs. Every test runs a real program twice, once as the original and once protected by binCFI. The two runs must behave the same.
 
 - The evaluation never writes to the binCFI repository. It builds each binCFI version it tests from a git ref, as a *variant*.
@@ -49,9 +52,21 @@ cd ~/bincfi-eval
 
 `bce cover` and `bce test` also run as suites: `bce test <v> cover-cloud` runs the `cloud` group.
 
+## Results of every merged binCFI PR
+
+GitHub Actions evaluates each merged binCFI PR (its merge commit) on Ubuntu 24.04 runners:
+
+- **[results/cloud.md](results/cloud.md):** the `cloud` group, 17 programs and 98 scenarios. It runs hourly, on
+  the next untested PRs.
+- **[results/functionality.md](results/functionality.md):** `bce func` over the `light`, `heavy` and `paper`
+  groups, plus the catalog repros. It runs after `cloud`, on the newest untested PR.
+
+Each row links its full report (`results/reports/<PR>-cloud.md`, `<PR>-func.md`) and the run, whose logs are
+kept 90 days. RUNBOOK section 13 explains the workflows. Performance is measured only locally (`bce perf`).
+
 ## Reading results
 
-Results are local, under `runs/<variant>/`, and aren't tracked in git:
+Local runs write under `runs/<variant>/`, which isn't tracked in git:
 
 1. `runs/<v>/SUMMARY.md` or `runs/<v>/FUNCTIONALITY.md` first.
 2. A suite marked NEW: the `## NEW` section of `runs/<v>/<suite>.diff`.
