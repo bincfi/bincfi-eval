@@ -81,7 +81,10 @@ sc_cluster() {   # three primaries; ports chosen at run time (nothing printed de
       --cluster-enabled yes --cluster-config-file "$PWD/n$i/nodes.conf" --cluster-node-timeout 2000; eval "VS_$p=\$!"; cv_wait_port "$p"; done
   x valkey-cli --cluster create $(for p in "${ports[@]}"; do printf '127.0.0.1:%s ' $p; done) --cluster-replicas 0 --cluster-yes 2>&1 \
     | grep -oE '\[OK\] All [0-9]+ slots covered|>>> Performing hash slots allocation on [0-9]+ nodes|Master\[[0-9]\] -> Slots [0-9]+ - [0-9]+'
-  for i in $(seq 1 50); do [ "$(ocli ${ports[0]} cluster info | tr -d '\r' | sed -n 's/cluster_state://p')" = ok ] && break; sleep 0.3; done
+  # every node must agree on the slot owners before keys are written: cluster_state:ok on one node is not enough (a
+  # key written while another node's view is stale can land on a node that no longer owns its slot)
+  for i in $(seq 1 60); do ocli ${ports[0]} --cluster check 127.0.0.1:${ports[0]} 2>/dev/null | grep -q 'All nodes agree about slots configuration' \
+    && [ "$(ocli ${ports[2]} cluster info | tr -d '\r' | sed -n 's/cluster_state://p')" = ok ] && break; sleep 0.25; done
   ocli ${ports[0]} cluster info | tr -d '\r' | grep -E 'cluster_state|slots_assigned|known_nodes|cluster_size'
   for i in a b c d e f g h; do x valkey-cli -c -p ${ports[0]} set "user:$i" "$i" > /dev/null; done
   for i in a b c d e f g h; do x valkey-cli -c -p ${ports[2]} get "user:$i"; done; x valkey-cli -c -p ${ports[1]} cluster keyslot user:a
@@ -93,7 +96,7 @@ sc_acl_tls() {
   x valkey-cli -p $P --user alice --pass s3cret --no-auth-warning set app:1 x; x valkey-cli -p $P --user alice --pass s3cret --no-auth-warning get app:1
   x valkey-cli -p $P --user alice --pass s3cret --no-auth-warning set other 1 2>&1; x valkey-cli -p $P --user alice --pass wrong --no-auth-warning ping 2>&1
   step "TLS"; x valkey-cli --tls --cacert ca.pem -p $T ping; x valkey-cli --tls --cacert ca.pem -p $T set tk tlsvalue; valkey-cli --tls --cacert ca.pem -p $T get tk
-  echo | openssl s_client -connect "127.0.0.1:$T" -CAfile ca.pem 2>/dev/null | grep -E 'Verify return code|Protocol *:' | sed 's/^ *//' | sort -u
+  echo | openssl s_client -connect "127.0.0.1:$T" -CAfile ca.pem 2>/dev/null | grep -oE '^New, TLSv1\.[0-9]|Verify return code: .*' | sort -u   # not "Protocol :": printed only when a session ticket arrives in time (2 of 40)
   vstop $P; }
 sc_benchmark() {
   vs "$CV_PORT"; local P=$CV_PORT

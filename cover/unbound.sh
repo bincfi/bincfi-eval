@@ -99,7 +99,7 @@ remote-control:
   control-cert-file: "$PWD/ctl/unbound_control.pem"
 EOF
   xb $U -d -c "$PWD/unbound.conf"; UB=$!; cv_wait_port "$CV_PORT"; cv_wait_port "$CP"; }
-q() { dig @127.0.0.1 -p "$CV_PORT" +nocmd +nostats +noquestion "$@" | grep -oE 'status: [A-Z]+|flags: [a-z ]+;|^[^;].*' | sed -E 's/\t[0-9]+\t/\tTTL\t/'; }
+q() { dig @127.0.0.1 -p "$CV_PORT" +nocmd +nostats +noquestion "$@" | grep -oE 'status: [A-Z]+|flags: [a-z ]+;|^[^;].*|^;; (communications error|connection timed out|no servers could be reached).*' | sed -E 's/\t[0-9]+\t/\tTTL\t/'; }
 uc() { x unbound-control -c "$PWD/unbound.conf" "$@"; }
 down() { cv_stop "$UB" "${NS:-}"; rm -f unbound.conf; rm -rf ns; }
 
@@ -119,7 +119,7 @@ sc_tls_https() {
   auth; ub
   dig @127.0.0.1 -p "$TP" +tls +short www.good.test A; dig @127.0.0.1 -p "$TP" +tls +short intranet.corp.internal TXT
   dig @127.0.0.1 -p "$HP" +https +short www.good.test AAAA; dig @127.0.0.1 -p "$HP" +https-get +short good.test MX
-  echo | openssl s_client -connect "127.0.0.1:$TP" -CAfile tls.pem -alpn dot 2> /dev/null | grep -E 'Verify return code|Protocol *:|ALPN' | sed 's/^ *//' | sort -u
+  echo | openssl s_client -connect "127.0.0.1:$TP" -CAfile tls.pem -alpn dot 2> /dev/null | grep -oE '^New, TLSv1\.[0-9]|^No ALPN negotiated|^ALPN protocol: .*|Verify return code: .*' | sort -u   # not "Protocol :" (see valkey.sh)
   echo | openssl s_client -connect "127.0.0.1:$HP" -CAfile tls.pem -alpn h2 2> /dev/null | grep -E 'ALPN' | sed 's/^ *//' | sort -u
   down; }
 sc_control() {
