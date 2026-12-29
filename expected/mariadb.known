@@ -1,0 +1,9 @@
+fail main.alter_table_combinations 'aria'	setup artifact on 2026-12-23: symlinked mysql-test files (fixed: bce build makes a real copy); passed on rerun
+fail main.alter_table_combinations 'heap'	setup artifact on 2026-12-23: symlinked mysql-test files (fixed: bce build makes a real copy); passed on rerun
+fail main.innodb_ext_key 'covering,off'	setup artifact on 2026-12-23: symlinked mysql-test files (fixed: bce build makes a real copy); passed on rerun
+fail main.innodb_ext_key 'covering,on'	setup artifact on 2026-12-23: symlinked mysql-test files (fixed: bce build makes a real copy); passed on rerun
+fail main.innodb_ext_key 'off,unoptimized'	setup artifact on 2026-12-23: symlinked mysql-test files (fixed: bce build makes a real copy); passed on rerun
+fail main.innodb_ext_key 'on,unoptimized'	setup artifact on 2026-12-23: symlinked mysql-test files (fixed: bce build makes a real copy); passed on rerun
+skip encryption.innodb-redo-nokeys	timing: test skips itself after an unplanned InnoDB checkpoint (slower execution), not a functional error
+skip innodb.doublewrite	timing: test skips itself after an unplanned InnoDB checkpoint (slower execution), not a functional error
+skip innodb.log_data_file_size	timing: test skips itself after an unplanned InnoDB checkpoint (slower execution), not a functional error

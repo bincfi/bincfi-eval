@@ -1,0 +1,4 @@
+# Violation sites already in the failure catalog (repros/CATALOG.md), for lib/triage.py: a violation that matches a
+# row is attributed to its case. Columns (tab-separated): module basename glob, kind regex, site offset in the
+# original file (hex, or * for any), case id, explanation.
+libXi.so.6*	^ijmp$	0x6504	C24	libXi 1.8.1 switch: GCC -fipa-ra keeps the jump-table base in caller-saved %r9 across a call; the walk assumes the call clobbers it, so the table is not recognized (issue #19, repros/C24)

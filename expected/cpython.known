@@ -1,0 +1,8 @@
+test.test_asyncio.test_events	C12 binCFI warning lines in the child's captured stderr
+test.test_multiprocessing_fork.test_processes	load flake: passed when run alone on 2026-12-23
+test.test_multiprocessing_forkserver.test_processes	load flake: passed when run alone on 2026-12-23
+test.test_multiprocessing_spawn.test_processes	load flake: passed when run alone on 2026-12-23
+test_generators	load flake: passed when run alone on 2026-12-23
+test_pdb	load flake: passed when run alone on 2026-12-23
+test_perf_profiler	C19 perf trampoline needs executable memory
+test_subprocess	C12 binCFI warning lines in the child's captured stderr

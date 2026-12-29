@@ -1,0 +1,26 @@
+# case	ERE that matches the repro output when the failure is STILL PRESENT	what it means
+C01	^cfi: USR2 upgrade FAILED	nginx USR2 binary upgrade: new master loses BINCFI_* env and crashes (fixed on tip 8a9fd75)
+C02	denied: not instrumented: .*llvmjit\.so	PostgreSQL jit=on: llvmjit.so not in store -> backend exit 127 -> crash-restart of the whole cluster
+C03	haproxy exit status: 139|regex jit compilation failed|JIT compil	HAProxy + PCRE2 JIT: deny refuses config with any regex; warn segfaults
+C04	denied: executable memory outside any module	PHP pcre.jit=1: JIT memory denied (falls back, warning on stderr)
+C05	mprotect\(\) failed \[13\]	PHP opcache JIT: mprotect denied -> abort
+C06	FUNC symbols inside \.bincfi\.text: 0 	crash backtraces / profilers cannot name translated code
+C07	exit status 13[34]	Node.js/V8: JIT denied -> fatal; --jitless -> CFI violation
+C08	denied: executable memory outside any module	OpenJDK HotSpot: generated interpreter needs executable memory -> VM init fails
+C09	gap 0x[0-9a-f]+ - 0x[0-9a-f]+ : branch into an instruction	Go binary: disassembly gap (code left without a translation; crypto/* marker) -> false CFI violation
+C10	exit [1-9]	rewriter hits the address-space cap on a large binary (containerd)
+C11	exit status 139	binary started with an empty environment segfaults (no store path)
+C12	protected: 'binCFI: WARNING	binCFI warnings land in a child's captured stderr/stdout
+C13	exit status 127	dlopen of a module missing from the store kills the process (exit 127)
+C14	Running dlopen failed|denied: not instrumented: .*vgc\.so	Varnish: runtime-compiled VCL (vgc.so) is a store miss -> varnishd refuses to start
+C15	denied: not instrumented: .*numpy	numpy core module (AVX-512 FP16) undecodable -> store miss -> import kills python
+C16	^exit 127	LD_PRELOAD agent not in store -> process killed
+C17	cannot map a shadow stack	thread creation fails under ulimit -v with ulimit -s unlimited
+C18	^protected above: \[exit 134	false shadow-stack violation when a signal handler runs on a sigaltstack ranked above the stack
+C19	protected: \[exit 1\]|PermissionError	CPython perf trampoline (-X perf) cannot get executable memory
+C20	^exit status 127	library upgrade (glibc update, any apt upgrade) -> store miss -> protected programs stopped until re-prewarm; apt hook refreshes only the loader
+C21	^exit status 127	program named without a directory (NAME or ./NAME) -> --prewarm silently skips its dependencies -> copy exits 127
+C22	CFI violation: ret \(return address changed; shadow stack\)	stack switch outside glibc/libgcc (PHP fibers, Go runtime) -> false shadow-stack violation (strict shadow stack, M5d)
+C23	^DOUBLE|unsupported return	prewarm given a binCFI copy rewrites it again and files it under the original's build-id (some copies refused with a misleading error)
+C24	CFI violation: ijmp	jump table whose base is kept in a caller-saved register across a call that preserves it (GCC -fipa-ra) -> not recognized -> false CFI violation (libXi: gedit aborts at start-up)
+C25	CFI violation: ret \(return address changed; shadow stack\)	retpolines (clang -mretpoline, the default of a clang-built OpenSSH; GCC -mindirect-branch=thunk) -> the thunk rewrites its return address -> false shadow-stack violation at the first indirect call

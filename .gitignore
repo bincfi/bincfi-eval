@@ -1,0 +1,75 @@
+# bincfi-eval tracks only what belongs to the project: docs, scripts (bce and the test scripts) and the files bce
+# reads. This file is an allowlist: everything is ignored, project directories and file types are admitted, then
+# third-party trees (upstream sources and test suites) and generated data are shut out again. A new script or doc
+# is tracked automatically; run outputs (runs/, *.txt, logs) and downloads never are.
+
+# 1. ignore everything at the top level, then admit the project's entries
+/*
+!/.gitignore
+!/LICENSE
+!/README.md
+!/CLAUDE.md
+!/PROGRESS.md
+!/RUNBOOK.md
+!/bce
+!/env.sh
+!/lib/
+!/cover/
+!/expected/
+!/baseline/
+!/variants/
+!/perf/
+!/ov/
+!/repros/
+!/results/
+!/issues/
+!/experiments/
+!/work/
+
+# 2. inside them, ignore every file, keep descending into directories, and admit the project's file types
+/*/**
+!/*/**/
+!*.md
+!*.sh
+!*.py
+!*.awk
+!*.c
+!*.go
+!*.pl
+!*.php
+!*.vcl
+!*.conf
+!*.ini
+!/expected/*
+!/baseline/*
+!/variants/*
+!/repros/checks.tsv
+
+# 3. shut out third-party trees and generated data again
+__pycache__/
+venv/
+.venv/
+/ov/cache*/
+/ov/runs/
+/work/*/tree-*/
+/work/*/bin-*/
+/work/haproxy/VTest/
+/work/haproxy/haproxy-*/
+/work/memcached/memcached-*/
+/work/nginx/nginx-tests/
+/work/openssh-clang/
+/work/pg/postgresql-*/
+/work/pg/data-*/
+/work/pg/contrib-*/
+/work/pg/iso-*/
+/work/pg/out-*/
+/work/php/php-*/
+/work/redis/redis-*/
+/work/redis/bin/
+/work/varnish/wd-*/
+/work/apache/logs/
+/work/apache/run/
+/work/apache/ssl/
+
+# 4. local only (a session handover with personal details)
+/HANDOVER.md

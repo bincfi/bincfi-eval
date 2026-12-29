@@ -1,0 +1,17 @@
+reg-tests/checks/4be_1srv_smtpchk_httpchk_layer47errors.vtc	C03 PCRE2 JIT denied -> HAProxy refuses any config with a regex
+reg-tests/checks/http-check-expect.vtc	C03 PCRE2 JIT denied -> HAProxy refuses any config with a regex
+reg-tests/checks/http-check.vtc	C03 PCRE2 JIT denied -> HAProxy refuses any config with a regex
+reg-tests/checks/ldap-check.vtc	C03 PCRE2 JIT denied -> HAProxy refuses any config with a regex
+reg-tests/checks/pgsql-check.vtc	C03 PCRE2 JIT denied -> HAProxy refuses any config with a regex
+reg-tests/checks/smtp-check.vtc	C03 PCRE2 JIT denied -> HAProxy refuses any config with a regex
+reg-tests/checks/ssl-hello-check.vtc	C03 PCRE2 JIT denied -> HAProxy refuses any config with a regex
+reg-tests/checks/tcp-check_min-recv.vtc	C03 PCRE2 JIT denied -> HAProxy refuses any config with a regex
+reg-tests/http-rules/converters_ipmask_concat_strcmp_field_word.vtc	C03 PCRE2 JIT denied -> HAProxy refuses any config with a regex
+reg-tests/http-rules/del_header.vtc	C03 PCRE2 JIT denied -> HAProxy refuses any config with a regex
+reg-tests/http-rules/map_redirect.vtc	C03 PCRE2 JIT denied -> HAProxy refuses any config with a regex
+reg-tests/http-rules/map_regm_in_acl.vtc	C03 PCRE2 JIT denied -> HAProxy refuses any config with a regex
+reg-tests/http-rules/map_regm_with_backref.vtc	C03 PCRE2 JIT denied -> HAProxy refuses any config with a regex
+reg-tests/http-rules/path_and_pathq.vtc	C03 PCRE2 JIT denied -> HAProxy refuses any config with a regex
+reg-tests/http-rules/replace_header_host_authority.vtc	C03 PCRE2 JIT denied -> HAProxy refuses any config with a regex
+reg-tests/http-rules/replace_header_limits.vtc	C03 PCRE2 JIT denied -> HAProxy refuses any config with a regex
+reg-tests/sample_fetches/vars.vtc	C03 PCRE2 JIT denied -> HAProxy refuses any config with a regex

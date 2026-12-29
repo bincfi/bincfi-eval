@@ -1,0 +1,840 @@
+Zend/tests/assert/expect_007.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+Zend/tests/closure_008.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+Zend/tests/closure_047.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+Zend/tests/closure_048.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+Zend/tests/fibers/gh9735-004.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/filter/tests/016.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/filter/tests/017.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/filter/tests/033.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/filter/tests/058.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/filter/tests/PMOPB45.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/filter/tests/bug44445.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/filter/tests/bug50158.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/filter/tests/bug52929.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/filter/tests/bug55478.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/filter/tests/filter_null_on_failure.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/iconv/tests/bug52211.phpt	C13 gconv module not in store -> exit 127 (bce build prewarms --manifest gconv; should not recur)
+ext/iconv/tests/bug66828.phpt	C13 gconv module not in store -> exit 127 (bce build prewarms --manifest gconv; should not recur)
+ext/iconv/tests/bug69840.phpt	C13 gconv module not in store -> exit 127 (bce build prewarms --manifest gconv; should not recur)
+ext/iconv/tests/bug79200.phpt	C13 gconv module not in store -> exit 127 (bce build prewarms --manifest gconv; should not recur)
+ext/iconv/tests/eucjp2iso2022jp.phpt	C13 gconv module not in store -> exit 127 (bce build prewarms --manifest gconv; should not recur)
+ext/iconv/tests/eucjp2sjis.phpt	C13 gconv module not in store -> exit 127 (bce build prewarms --manifest gconv; should not recur)
+ext/iconv/tests/eucjp2utf8.phpt	C13 gconv module not in store -> exit 127 (bce build prewarms --manifest gconv; should not recur)
+ext/iconv/tests/gh7980.phpt	C13 gconv module not in store -> exit 127 (bce build prewarms --manifest gconv; should not recur)
+ext/iconv/tests/iconv001.phpt	C13 gconv module not in store -> exit 127 (bce build prewarms --manifest gconv; should not recur)
+ext/iconv/tests/iconv004.phpt	C13 gconv module not in store -> exit 127 (bce build prewarms --manifest gconv; should not recur)
+ext/iconv/tests/iconv_basic.phpt	C13 gconv module not in store -> exit 127 (bce build prewarms --manifest gconv; should not recur)
+ext/iconv/tests/iconv_mime_decode.phpt	C13 gconv module not in store -> exit 127 (bce build prewarms --manifest gconv; should not recur)
+ext/iconv/tests/iconv_mime_encode.phpt	C13 gconv module not in store -> exit 127 (bce build prewarms --manifest gconv; should not recur)
+ext/iconv/tests/iconv_stream_filter.phpt	C13 gconv module not in store -> exit 127 (bce build prewarms --manifest gconv; should not recur)
+ext/iconv/tests/iconv_stream_filter_delimiter.phpt	C13 gconv module not in store -> exit 127 (bce build prewarms --manifest gconv; should not recur)
+ext/iconv/tests/iconv_strlen.phpt	C13 gconv module not in store -> exit 127 (bce build prewarms --manifest gconv; should not recur)
+ext/iconv/tests/iconv_strpos.phpt	C13 gconv module not in store -> exit 127 (bce build prewarms --manifest gconv; should not recur)
+ext/iconv/tests/iconv_strpos_basic.phpt	C13 gconv module not in store -> exit 127 (bce build prewarms --manifest gconv; should not recur)
+ext/iconv/tests/iconv_strrpos.phpt	C13 gconv module not in store -> exit 127 (bce build prewarms --manifest gconv; should not recur)
+ext/iconv/tests/iconv_strrpos_basic.phpt	C13 gconv module not in store -> exit 127 (bce build prewarms --manifest gconv; should not recur)
+ext/iconv/tests/iconv_substr.phpt	C13 gconv module not in store -> exit 127 (bce build prewarms --manifest gconv; should not recur)
+ext/iconv/tests/iconv_substr_basic.phpt	C13 gconv module not in store -> exit 127 (bce build prewarms --manifest gconv; should not recur)
+ext/iconv/tests/ob_iconv_handler.phpt	C13 gconv module not in store -> exit 127 (bce build prewarms --manifest gconv; should not recur)
+ext/opcache/tests/blacklist.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/bug66338.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/bug78106.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/bug81272.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/gh8846.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/add_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/add_002.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/add_003.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/add_004.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/add_005.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/add_006.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/add_007.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/add_008.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/add_009.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/add_010.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/add_011.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/add_012.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/add_013.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/add_014.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/and_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/and_002.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/array_elem_002.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_002.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_003.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_004.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_005.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_006.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_007.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_008.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_009.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_010.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_011.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_012.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_013.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_014.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_015.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_016.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_017.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_018.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_019.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_020.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_021.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_022.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_023.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_024.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_025.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_026.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_027.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_028.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_029.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_030.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_031.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_032.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_033.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_034.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_035.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_036.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_037.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_038.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_039.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_040.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_041.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_042.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_043.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_044.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_045.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_046.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_047.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_048.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_049.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_050.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_051.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_052.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_053.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_054.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_055.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_056.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_dim_002.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_dim_003.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_dim_004.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_dim_005.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_dim_006.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_dim_007.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_dim_008.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_dim_009.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_dim_010.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_dim_011.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_dim_012.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_dim_013.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_dim_014.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_dim_015.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_dim_017.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_dim_op_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_dim_op_002.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_dim_op_003.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_dim_op_004.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_dim_op_005.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_dim_op_006.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_dim_op_007.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_dim_undef_exception.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_obj_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_obj_002.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_obj_003.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_obj_on_null.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_obj_op_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_obj_op_002.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_obj_op_003.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_obj_ref_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_op_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_op_002.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_op_003.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_op_004.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_op_005.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_op_006.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_op_007.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_op_008.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_op_009.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_static_prop_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/assign_static_prop_op_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/bind_global_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/bind_static.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/bind_static_002.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/bool_not_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/bool_not_002.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/bug77857.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/bug79888.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/bug80447.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/bug80634.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/bug80745.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/bug80782.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/bug80786.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/bug80802.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/bug80839.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/bug80861.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/bug80959.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/bug81051.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/bug81225.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/bug81225_2.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/bug81226.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/bug81249.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/bug81255.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/bug81256.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/bug81409.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/bug81512.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/bw_not_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/bw_not_002.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/call_chain_exit.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/cast_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/cast_002.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/closure_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/cmp_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/cmp_002.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/cmp_003.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/cmp_004.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/cmp_005.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/cmp_006.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/cmp_007.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/cmp_008.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/concat_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/const_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/copy_tmp_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/copy_tmp_002.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/count_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/defined_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/fe_reset_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/fe_reset_undef.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/fetch_dim_func_arg_002.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/fetch_dim_func_args_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/fetch_dim_r_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/fetch_dim_r_002.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/fetch_dim_r_003.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/fetch_dim_r_004.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/fetch_dim_r_005.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/fetch_dim_r_006.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/fetch_dim_r_007.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/fetch_dim_r_008.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/fetch_dim_r_009.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/fetch_dim_r_010.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/fetch_dim_r_011.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/fetch_dim_r_012.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/fetch_dim_r_013.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/fetch_dim_r_014.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/fetch_dim_rw_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/fetch_dim_rw_002.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/fetch_dim_rw_004.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/fetch_dim_w_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/fetch_dim_w_002.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/fetch_dim_w_003.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/fetch_list_r_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/fetch_obj_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/fetch_obj_002.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/fetch_obj_003.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/fetch_obj_004.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/fetch_obj_005.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/fetch_obj_006.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/fetch_obj_007.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/fetch_obj_008.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/fetch_obj_009.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/fetch_obj_010.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/fetch_obj_is_typed_prop.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/fetch_r_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/fetch_static_prop_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/gh10271.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/gh10635.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/gh12380.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/gh8030-001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/gh8030-002.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/gh8461-001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/gh8461-002.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/gh8461-003.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/gh8461-004.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/gh8461-005.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/gh8461-006.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/gh8461-007.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/gh8461-008.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/gh8591-001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/gh8591-002.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/gh8591-003.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/gh8591-004.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/gh8591-005.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/gh8591-006.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/gh8847.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/gh8863.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/hot_func_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/hot_func_002.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/icall_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/identical_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/identical_002.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/identical_003.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/inc_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/inc_002.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/inc_003.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/inc_004.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/inc_005.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/inc_006.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/inc_007.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/inc_008.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/inc_009.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/inc_010.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/inc_011.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/inc_012.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/inc_013.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/inc_014.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/inc_015.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/inc_016.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/inc_017.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/inc_018.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/inc_019.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/inc_020.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/inc_021.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/inc_022.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/inc_023.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/inc_024.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/inc_obj_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/inc_obj_002.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/inc_obj_003.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/inc_obj_004.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/inc_obj_005.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/init_fcall_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/init_fcall_002.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/init_fcall_003.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/isset_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/jmpz_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/jmpz_002.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/jmpz_ex_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/loop_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/loop_002.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/method_call_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/mod_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/mod_002.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/mod_003.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/mod_004.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/mod_005.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/mod_006.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/mod_007.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/mul_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/mul_002.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/mul_003.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/mul_004.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/mul_005.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/mul_006.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/mul_007.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/mul_008.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/mul_009.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/nan_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/nan_002.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/not_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/not_002.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/noval_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/oss-fuzz-64727.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/qm_assign_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/qm_assign_002.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/qm_assign_003.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/qm_assign_004.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/qm_assign_undef_exception.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/readonly_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/readonly_002.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/readonly_003.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/readonly_004.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/readonly_005.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/readonly_006.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/readonly_007.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/readonly_008.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/recursive_wrong_args.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/recv_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/recv_002.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/recv_003.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/recv_004.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/recv_005.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/reg_alloc_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/reg_alloc_002.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/reg_alloc_003.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/reg_alloc_004.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/reg_alloc_005.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/reg_alloc_006.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/reg_alloc_007.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/reg_alloc_008.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/reg_alloc_009.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/reg_alloc_010.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/reg_alloc_011.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/reg_alloc_012.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/reg_alloc_013.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/reg_alloc_014.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/reg_alloc_015.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/reg_alloc_016.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/reg_alloc_017.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/ret_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/ret_002.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/ret_003.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/ret_004.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/rope_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/rope_002.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/send_ref_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/send_val_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/send_val_002.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/send_var_ex_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/send_var_ex_002.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/shift_left_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/shift_left_002.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/shift_right_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/shift_right_002.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/shift_right_003.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/shift_right_004.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/sub_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/switch_jumptable.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/trampoline_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/trampoline_002.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/type_check_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/ucall_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/ucall_002.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/ucall_003.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/ucall_004.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/undef_to_typed_ref.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/unreachable_block.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/verify_return_undef.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/xor_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/xor_002.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/jit/xor_003.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/opcache/tests/revalidate_path_01.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/openssl/tests/bug46127.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/openssl/tests/bug48182.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/openssl/tests/bug54992.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/openssl/tests/bug62890.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/openssl/tests/bug65538_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/openssl/tests/bug65538_003.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/openssl/tests/bug65729.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/openssl/tests/bug68265.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/openssl/tests/bug68879.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/openssl/tests/bug68920.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/openssl/tests/bug69215.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/openssl/tests/bug72333.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/openssl/tests/bug73072.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/openssl/tests/bug74159.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/openssl/tests/bug76705.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/openssl/tests/bug77390.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/openssl/tests/capture_peer_cert_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/openssl/tests/gh9310.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/openssl/tests/openssl_peer_fingerprint_basic.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/openssl/tests/openssl_spki_export_basic.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/openssl/tests/openssl_spki_export_challenge_basic.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/openssl/tests/openssl_spki_verify_basic.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/openssl/tests/peer_verification.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/openssl/tests/san_ipv6_peer_matching.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/openssl/tests/session_meta_capture.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/openssl/tests/session_meta_capture_tlsv13.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/openssl/tests/stream_crypto_flags_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/openssl/tests/stream_crypto_flags_002.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/openssl/tests/stream_crypto_flags_003.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/openssl/tests/stream_crypto_flags_004.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/openssl/tests/stream_security_level.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/openssl/tests/stream_server_reneg_limit.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/openssl/tests/stream_verify_peer_name_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/openssl/tests/stream_verify_peer_name_002.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/openssl/tests/stream_verify_peer_name_003.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/openssl/tests/streams_crypto_method.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/openssl/tests/tls_min_v1.0_max_v1.1_wrapper.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/openssl/tests/tls_wrapper.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/openssl/tests/tls_wrapper_with_tls_v1.3.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/openssl/tests/tlsv1.0_wrapper.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/openssl/tests/tlsv1.1_wrapper.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/openssl/tests/tlsv1.2_wrapper.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/openssl/tests/tlsv1.3_wrapper.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/002.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/003.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/004.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/005.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/007.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/bug20528.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/bug21732.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/bug21758.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/bug26927.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/bug27011.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/bug27103.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/bug34790.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/bug37800.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/bug37911.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/bug38600.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/bug40195.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/bug40909.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/bug41050.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/bug41148.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/bug41638.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/bug42298.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/bug42737.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/bug42945.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/bug44191.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/bug44214.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/bug44214_2.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/bug44925.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/bug47229.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/bug47662.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/bug52732.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/bug52971.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/bug53823.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/bug61780.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/bug61780_1.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/bug61780_2.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/bug63055.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/bug66121.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/bug67238.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/bug70232.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/bug70345.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/bug71537.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/bug72685.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/bug72688.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/bug73392.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/bug73483.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/bug73612.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/bug74873.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/bug75089.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/bug75355.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/bug75539.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/bug76127.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/bug76512.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/bug76514.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/bug76850.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/bug76909.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/bug77193.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/bug77827.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/bug78272.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/bug78338.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/bug78853.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/bug79188.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/bug79241.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/bug79257.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/bug79363.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/bug79846.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/bug80118.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/bug80866.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/bug81101.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/bug81243.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/bug81424a.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/check_jit_enabled.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/delimiters.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/dollar_endonly.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/errors01.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/errors02.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/errors05.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/errors06.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/gh11956.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/grep.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/grep2.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/invalid_utf8.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/invalid_utf8_offset.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/marks.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/match_flags.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/match_flags2.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/match_flags3.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/multiline.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/null_bytes.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/pcre_anchored.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/pcre_count.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/pcre_extended.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/preg_filter.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/preg_grep_basic.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/preg_grep_error1.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/preg_match_all_basic.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/preg_match_all_edit_basic.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/preg_match_all_error1.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/preg_match_all_error2.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/preg_match_basic.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/preg_match_basic_002.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/preg_match_basic_edit.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/preg_match_error1.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/preg_match_error2.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/preg_match_error3.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/preg_match_error4.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/preg_match_latin.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/preg_match_non_capture.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/preg_match_variation1.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/preg_quote_basic.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/preg_replace.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/preg_replace2.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/preg_replace_basic.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/preg_replace_callback.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/preg_replace_callback2.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/preg_replace_callback_array.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/preg_replace_callback_array2.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/preg_replace_callback_array_error.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/preg_replace_callback_array_fatal_error.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/preg_replace_callback_basic.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/preg_replace_callback_error1.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/preg_replace_callback_fatal_error_leak.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/preg_replace_callback_flags.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/preg_replace_edit_basic.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/preg_replace_error1.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/preg_replace_error2.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/preg_replace_variation1.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/preg_split_basic.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/preg_split_error1.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/request47456.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/split.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/study.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/pcre/tests/ungreedy.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/phar/tests/bug52013.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/phar/tests/phar_buildfromdirectory5.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/phar/tests/phar_buildfromdirectory6.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/phar/tests/phar_buildfromiterator10.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/phar/tests/phar_buildfromiterator8.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/phar/tests/tar/phar_buildfromiterator8.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/phar/tests/zip/phar_buildfromiterator8.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/posix/tests/posix_isatty_no_warning_on_stream_cast.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/posix/tests/posix_ttyname_no_warning_on_cast.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/spl/tests/RegexIterator_with_reference_replacement.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/spl/tests/SplFileInfo_getInode_basic.phpt	C12/C11 binCFI warnings in captured child output; proc_open with explicit env (child without store path)
+ext/spl/tests/bug46088.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/spl/tests/bug50579.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/spl/tests/bug54304.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/spl/tests/bug61418.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/spl/tests/bug66702.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/spl/tests/bug68128-USE_KEY.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/spl/tests/bug68128.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/spl/tests/bug68175.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/spl/tests/bug70868.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/spl/tests/dit_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/spl/tests/iterator_029.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/spl/tests/iterator_048.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/spl/tests/iterator_050.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/spl/tests/iterator_051.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/spl/tests/iterator_052.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/spl/tests/iterator_053.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/spl/tests/iterator_054.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/spl/tests/iterator_055.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/spl/tests/regexIterator_flags_basic.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/spl/tests/regexIterator_mode_basic.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/spl/tests/regexIterator_setMode_error.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/spl/tests/regexiterator_getpregflags.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/spl/tests/regexiterator_getregex.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/spl/tests/regexiterator_setpregflags.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/standard/tests/array/bug34066.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/standard/tests/file/bug26615.phpt	C12/C11 binCFI warnings in captured child output; proc_open with explicit env (child without store path)
+ext/standard/tests/file/bug60120.phpt	C12/C11 binCFI warnings in captured child output; proc_open with explicit env (child without store path)
+ext/standard/tests/file/clearstatcache_001.phpt	C12/C11 binCFI warnings in captured child output; proc_open with explicit env (child without store path)
+ext/standard/tests/file/flock_basic.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/standard/tests/file/flock_error.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/standard/tests/file/flock_variation.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/standard/tests/file/mkdir-002.phpt	C12/C11 binCFI warnings in captured child output; proc_open with explicit env (child without store path)
+ext/standard/tests/file/popen_pclose_basic.phpt	C12/C11 binCFI warnings in captured child output; proc_open with explicit env (child without store path)
+ext/standard/tests/file/proc_open01.phpt	C12/C11 binCFI warnings in captured child output; proc_open with explicit env (child without store path)
+ext/standard/tests/general_functions/bug34794.phpt	C12/C11 binCFI warnings in captured child output; proc_open with explicit env (child without store path)
+ext/standard/tests/general_functions/bug44667.phpt	C12/C11 binCFI warnings in captured child output; proc_open with explicit env (child without store path)
+ext/standard/tests/general_functions/getservbyport_basic.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/standard/tests/general_functions/proc_nice_basic.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/standard/tests/general_functions/proc_open_array.phpt	C12/C11 binCFI warnings in captured child output; proc_open with explicit env (child without store path)
+ext/standard/tests/http/bug38802.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/standard/tests/http/bug43510.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/standard/tests/http/bug48929.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/standard/tests/http/bug53198.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/standard/tests/http/bug60570.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/standard/tests/http/bug65634.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/standard/tests/http/bug67430.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/standard/tests/http/bug69337.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/standard/tests/http/bug73297.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/standard/tests/http/bug75981.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/standard/tests/http/bug78719.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/standard/tests/http/bug79265.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/standard/tests/http/bug79265_2.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/standard/tests/http/bug80256.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/standard/tests/http/bug80838.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/standard/tests/http/gh11274.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/standard/tests/http/gh8641.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/standard/tests/http/gh9316.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/standard/tests/http/http_response_header_01.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/standard/tests/http/http_response_header_02.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/standard/tests/http/http_response_header_03.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/standard/tests/http/http_response_header_04.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/standard/tests/http/ignore_errors.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/standard/tests/image/getimagesize.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/standard/tests/image/getimagesize_246x247.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/standard/tests/image/getimagesize_384x385.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/standard/tests/image/image_type_to_mime_type.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/standard/tests/mail/bug47983.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/standard/tests/mail/bug51604.phpt	C12/C11 binCFI warnings in captured child output; proc_open with explicit env (child without store path)
+ext/standard/tests/mail/bug54298.phpt	C12/C11 binCFI warnings in captured child output; proc_open with explicit env (child without store path)
+ext/standard/tests/mail/bug66535.phpt	C12/C11 binCFI warnings in captured child output; proc_open with explicit env (child without store path)
+ext/standard/tests/mail/bug69874.phpt	C12/C11 binCFI warnings in captured child output; proc_open with explicit env (child without store path)
+ext/standard/tests/mail/bug69874_2.phpt	C12/C11 binCFI warnings in captured child output; proc_open with explicit env (child without store path)
+ext/standard/tests/mail/bug73203.phpt	C12/C11 binCFI warnings in captured child output; proc_open with explicit env (child without store path)
+ext/standard/tests/mail/gh8086.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/standard/tests/mail/mail_basic.phpt	C12/C11 binCFI warnings in captured child output; proc_open with explicit env (child without store path)
+ext/standard/tests/mail/mail_basic2.phpt	C12/C11 binCFI warnings in captured child output; proc_open with explicit env (child without store path)
+ext/standard/tests/mail/mail_basic6.phpt	C12/C11 binCFI warnings in captured child output; proc_open with explicit env (child without store path)
+ext/standard/tests/mail/mail_basic7.phpt	C12/C11 binCFI warnings in captured child output; proc_open with explicit env (child without store path)
+ext/standard/tests/mail/mail_log.phpt	C12/C11 binCFI warnings in captured child output; proc_open with explicit env (child without store path)
+ext/standard/tests/mail/mail_variation2.phpt	C12/C11 binCFI warnings in captured child output; proc_open with explicit env (child without store path)
+ext/standard/tests/misc/bug65550.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/standard/tests/misc/bug69983.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/standard/tests/misc/bug77338.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/standard/tests/misc/get_browser_basic.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/standard/tests/misc/get_browser_error.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/standard/tests/misc/get_browser_variation1.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/standard/tests/misc/get_browser_variation2.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/standard/tests/misc/get_browser_variation3.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/standard/tests/streams/bug46024.phpt	C12/C11 binCFI warnings in captured child output; proc_open with explicit env (child without store path)
+ext/standard/tests/streams/bug51056.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/standard/tests/streams/bug60106.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/standard/tests/streams/bug60602.phpt	C12/C11 binCFI warnings in captured child output; proc_open with explicit env (child without store path)
+ext/standard/tests/streams/bug64433.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/standard/tests/streams/bug64770.phpt	C12/C11 binCFI warnings in captured child output; proc_open with explicit env (child without store path)
+ext/standard/tests/streams/bug72853.phpt	C12/C11 binCFI warnings in captured child output; proc_open with explicit env (child without store path)
+ext/standard/tests/streams/bug73457.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/standard/tests/streams/bug77069.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/standard/tests/streams/bug77680.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/standard/tests/streams/bug77765.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/standard/tests/streams/gh11418.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/standard/tests/streams/opendir-001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/standard/tests/streams/opendir-002.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/standard/tests/streams/proc_open_bug60120.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/standard/tests/streams/proc_open_bug64438.phpt	C12/C11 binCFI warnings in captured child output; proc_open with explicit env (child without store path)
+ext/standard/tests/streams/stream_cast_loses_data.phpt	C12/C11 binCFI warnings in captured child output; proc_open with explicit env (child without store path)
+ext/standard/tests/streams/stream_context_tcp_nodelay_server.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/standard/tests/strings/bug55871.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/standard/tests/strings/setlocale_variation2.phpt	C12/C11 binCFI warnings in captured child output; proc_open with explicit env (child without store path)
+ext/standard/tests/url/get_headers_error_003.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+sapi/cli/tests/010-2.phpt	C12/C11 binCFI warnings in captured child output; proc_open with explicit env (child without store path)
+sapi/cli/tests/010.phpt	C12/C11 binCFI warnings in captured child output; proc_open with explicit env (child without store path)
+sapi/cli/tests/013.phpt	C12/C11 binCFI warnings in captured child output; proc_open with explicit env (child without store path)
+sapi/cli/tests/015.phpt	C12/C11 binCFI warnings in captured child output; proc_open with explicit env (child without store path)
+sapi/cli/tests/bug43177.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+sapi/cli/tests/bug61679.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+sapi/cli/tests/bug61977.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+sapi/cli/tests/bug64878.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+sapi/cli/tests/bug65066_100.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+sapi/cli/tests/bug65066_422.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+sapi/cli/tests/bug65066_511.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+sapi/cli/tests/bug65633.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+sapi/cli/tests/bug66606_1.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+sapi/cli/tests/bug66606_2.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+sapi/cli/tests/bug66830.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+sapi/cli/tests/bug67429_1.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+sapi/cli/tests/bug67429_2.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+sapi/cli/tests/bug68291.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+sapi/cli/tests/bug68745.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+sapi/cli/tests/bug69655.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+sapi/cli/tests/bug69953.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+sapi/cli/tests/bug70264.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+sapi/cli/tests/bug70470.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+sapi/cli/tests/bug71005.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+sapi/cli/tests/bug71624.phpt	C12/C11 binCFI warnings in captured child output; proc_open with explicit env (child without store path)
+sapi/cli/tests/bug73630.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+sapi/cli/tests/bug73630a.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+sapi/cli/tests/bug78323.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+sapi/cli/tests/bug81305.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+sapi/cli/tests/cli_process_title_unix.phpt	C12/C11 binCFI warnings in captured child output; proc_open with explicit env (child without store path)
+sapi/cli/tests/cli_server_persistent_string001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+sapi/cli/tests/cli_server_persistent_string002.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+sapi/cli/tests/emptyheader.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+sapi/cli/tests/gh12363.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+sapi/cli/tests/php_cli_server_001.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+sapi/cli/tests/php_cli_server_002.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+sapi/cli/tests/php_cli_server_003.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+sapi/cli/tests/php_cli_server_004.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+sapi/cli/tests/php_cli_server_005.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+sapi/cli/tests/php_cli_server_006.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+sapi/cli/tests/php_cli_server_007.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+sapi/cli/tests/php_cli_server_008.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+sapi/cli/tests/php_cli_server_009.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+sapi/cli/tests/php_cli_server_010.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+sapi/cli/tests/php_cli_server_012.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+sapi/cli/tests/php_cli_server_013.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+sapi/cli/tests/php_cli_server_014.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+sapi/cli/tests/php_cli_server_015.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+sapi/cli/tests/php_cli_server_016.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+sapi/cli/tests/php_cli_server_017.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+sapi/cli/tests/php_cli_server_018.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+sapi/cli/tests/php_cli_server_019.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+sapi/cli/tests/php_cli_server_020.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+sapi/cli/tests/php_cli_server_021.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+sapi/cli/tests/php_cli_server_022.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+sapi/cli/tests/php_cli_server_pdeathsig.phpt	C04/C05 JIT memory denied: pcre.jit warning on stderr (falls back) or opcache JIT abort
+ext/standard/tests/file/bug43008.phpt	other: see results/findings.md PHP section
+Zend/tests/fibers/backtrace-deep-nesting.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/backtrace-nested.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/backtrace-object.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/call-to-ctor-of-terminated-fiber.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/catch-then-suspend.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/catch.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/debug-backtrace.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/double-start.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/error-reporting.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/exit-in-fiber.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/failing-fiber.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/failing-nested-fiber.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/fast-finish-fiber.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/fatal-error-in-fiber.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/fatal-error-in-nested-fiber.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/fatal-error-with-multiple-fibers.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/fiber-get-current.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/fiber-in-shutdown-function.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/fiber-status.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/gc-cycle-result.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/get-return-after-throwing.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/get-return-in-unfinished-fiber.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/get-return.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/gh10340-001.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/gh10340-002.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/gh10340-003.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/gh10437.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/gh10496-001.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/gh10496-002.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/gh9735-001.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/gh9735-002.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/gh9735-003.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/gh9735-005.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/gh9735-006.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/gh9735-007.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/gh9735-008.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/gh9735-009.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/invocable-class.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/negative_stack_size.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/no-switch-dtor-resume.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/no-switch-dtor-suspend.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/no-switch-dtor-throw.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/no-switch-force-close-finally.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/no-switch-gc.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/out-of-memory-in-fiber.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/out-of-memory-in-nested-fiber.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/out-of-memory-in-recursive-fiber.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/resume-previous-fiber.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/resume-running-fiber.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/resume-terminated-fiber.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/resume.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/return-by-ref.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/signal-async.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/signal-dispatch.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/silence-operator-inside-fiber.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/silence-operator-outside-fiber.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/start-arguments.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/suspend-in-force-close-fiber-after-shutdown.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/suspend-in-force-close-fiber-catching-exception.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/suspend-in-force-close-fiber.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/suspend-in-nested-function.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/throw-during-fiber-destruct.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/throw-in-multiple-destroyed-fibers-after-shutdown.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/throw.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/ticks.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/unfinished-fiber-with-finally.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/unfinished-fiber-with-nested-try-catch.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/unfinished-fiber-with-suspend-in-finally.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/unfinished-fiber-with-throw-in-finally.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/fibers/unfinished-fiber.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/gh9916-001.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/gh9916-002.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/gh9916-003.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/gh9916-004.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/gh9916-005.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/gh9916-006.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/gh9916-007.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/gh9916-008.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/gh9916-009.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/gh9916-010.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/gh9916-011.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+Zend/tests/gh9916-012.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+ext/reflection/tests/ReflectionFiber_backtrace.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+ext/reflection/tests/ReflectionFiber_basic.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+ext/reflection/tests/ReflectionFiber_bug_gh11121_1.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+ext/reflection/tests/ReflectionFiber_bug_gh11121_2.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+ext/reflection/tests/ReflectionFiber_errors.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+ext/reflection/tests/ReflectionFiber_notrace_1.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later
+ext/reflection/tests/ReflectionFiber_notrace_2.phpt	C22: PHP fiber switch (jump_fcontext) not followed by the strict M5d shadow stack; m5d and later

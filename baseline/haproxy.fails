@@ -1,0 +1,7 @@
+reg-tests/http-messaging/websocket.vtc
+reg-tests/peers/basic_sync.vtc
+reg-tests/peers/basic_sync_wo_stkt_backend.vtc
+reg-tests/peers/tls_basic_sync.vtc
+reg-tests/peers/tls_basic_sync_wo_stkt_backend.vtc
+reg-tests/stickiness/lb-services.vtc
+reg-tests/stickiness/srvkey-addr.vtc

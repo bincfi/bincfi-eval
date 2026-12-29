@@ -1,0 +1,2 @@
+contrib/dblink:dblink
+contrib/postgres_fdw:postgres_fdw

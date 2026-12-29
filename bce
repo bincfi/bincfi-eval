@@ -1,0 +1,299 @@
+#!/bin/bash
+# bce -- binCFI evaluation driver. Read RUNBOOK.md first. Never writes to ~/claude-projects/binCFI.
+#   bce status                         variants, what is built, last results
+#   bce add <name> [<git-ref>|--worktree]   new variant from the binCFI repo (clone or copy of the working tree)
+#   bce build <v> [light|heavy|all|<component>...]   protected binaries + store for variant v
+#   bce test <v> [quick|all|<suite>...]  functional suites vs baselines (prints one line per suite); all includes
+#                                      cover (the bce cover scenarios as a suite; cover-light|-heavy|-paper|-cloud: one group)
+#   bce perf <v> [all|<bench>...]       benchmarks, original vs v, alternating
+#   bce repro <v> [all|fast|Cxx...]     failure catalog repros; reports which failures are still present
+#   bce report <v>                      writes runs/<v>/SUMMARY.md from the latest results
+#   bce refresh <v>                     after a glibc update: reinstall the loader, re-prewarm everything built
+#   bce full <v>                        build all, test all, perf all, repro all, report; times each phase
+#   bce baseline <suite>...             adopt runs/orig/<suite>.fails as the baseline (after `bce test orig <suite>`)
+#   NORUN=1 bce test <v> <suite>...     re-compare the last logs with baseline/ and expected/ without re-running
+#   bce cover <v> [light|heavy|all|<app>[/<scenario-glob>]...]   coverage scenarios for real-world programs (cover/):
+#                                      each run as the original and protected, outputs compared; known gaps: expected/cover.known
+#   bce cover list                     the apps, their scenario counts, whether they are installed
+#   bce triage <v> [--rerun] [app/scenario...]   explain each VIOLATION/CRASH scenario: module+offset of the site and
+#                                      target, binCFI's label, the code, a likely cause (lib/triage.py; --rerun: run again)
+#   bce func <v>|--ref <git-ref> [opts]  functionality test + report in one command (see RUNBOOK section 12):
+#                                      cover all, triage, catalog repros, runs/<v>/FUNCTIONALITY.md
+# SPDX-License-Identifier: BSD-2-Clause
+set -o pipefail
+export LC_ALL=C
+EV=$HOME/bincfi-eval
+SRC=${BCE_SRC:-$HOME/claude-projects/binCFI}   # read-only (BCE_SRC: another worktree of the repo)
+die() { echo "bce: $*" >&2; exit 2; }
+fmt_t() { printf '%dm%02ds' $(($1 / 60)) $(($1 % 60)); }
+load() { BCV=$1; [ -n "$BCV" ] || die "variant name required"; source "$EV/lib/variant.sh" || exit 2
+         source "$EV/lib/suites.sh"; mkdir -p "$RUNS"; }
+
+cmd_status() {
+  printf '%-6s %-12s %-44s %s\n' VARIANT COMMIT "MISSING BINARIES (bce build fixes)" "LAST TEST RUN"
+  for f in "$EV"/variants/*.conf; do
+    local v; v=$(basename "$f" .conf)
+    ( BCV=$v; source "$EV/lib/variant.sh" 2>/dev/null
+      local miss=""
+      for x in NGINX_CFI PHP_CFI FPM_CFI APACHE_CFI MDB_CFI MEMCACHED_CFI REDIS_CFI REDIS_CLI_CFI REDIS_BENCH_CFI HAPROXY_CFI VARNISH_CFI NODE_CFI RG_CFI FD_CFI REDIS_TREE MEMC_TREE MDB_TEST; do
+        [ -e "${!x}" ] || miss="$miss ${x%_CFI}"; done
+      [ -e "$PG_CFI_BIN/postgres" ] || miss="$miss PG"
+      local last=""; [ -f "$EV/runs/$v/summary.tsv" ] && last=$(tail -1 "$EV/runs/$v/summary.tsv" | cut -f1)
+      printf '%-6s %-12s %-44s %s\n' "$v" "${COMMIT:--}" "${miss:- none}" "${last:--}" )
+  done
+}
+
+cmd_add() {
+  local name=$1 ref=${2:-HEAD}; [[ $name =~ ^[a-z0-9]{1,7}$ ]] || die "name must be 1-7 chars [a-z0-9]"
+  [ -e "$EV/variants/$name.conf" ] && die "variant $name exists"
+  local L=$HOME/bce-$name; [ -e "$L" ] && die "$L exists"
+  [ ${#L} -le 27 ] || die "loader path $L longer than 27 bytes (PT_INTERP limit of bincfi rewrite)"
+  local V=$EV/v/$name sha desc; mkdir -p "$V"
+  if [ "$ref" = --worktree ]; then        # uncommitted work: copy files, never touch the repo
+    sha=$(GIT_OPTIONAL_LOCKS=0 git -C "$SRC" rev-parse --short HEAD)+worktree-$(date +%Y%m%d-%H%M)
+    rsync -a --exclude .git --exclude .venv --exclude __pycache__ --exclude '*.egg-info' "$SRC/" "$V/src/" || die "copy failed"
+    desc="working tree of $SRC at $(date -Is)"
+  else
+    sha=$(GIT_OPTIONAL_LOCKS=0 git -C "$SRC" rev-parse --verify --short "$ref^{commit}") || die "unknown ref $ref"
+    GIT_OPTIONAL_LOCKS=0 git clone -q --no-hardlinks --no-checkout "$SRC" "$V/src" && git -C "$V/src" checkout -q "$sha" || die "clone failed"
+    desc=$(git -C "$V/src" log --oneline -1)
+  fi
+  echo "== $name: $desc"
+  local UV; UV=$(command -v uv || echo "$HOME/.local/bin/uv")
+  ( cd "$V/src" && "$UV" sync -q ) || die "uv sync failed"
+  mkdir -p "$V/loader" "$V/store" "$V/cfi"
+  "$V/src/.venv/bin/bincfi" install-loader --dest "$V/loader/ld-bincfi.so" 2>&1 | tail -2 || die "install-loader failed"
+  ln -sfn "$V/loader/ld-bincfi.so" "$L"
+  cat > "$EV/variants/$name.conf" <<EOF
+# $desc  (made by: bce add $name $ref, $(date -Is))
+COMMIT=$sha
+B=\$EV/v/$name/src/.venv/bin/bincfi LDR=\$HOME/bce-$name BINCFI_STORE=\$EV/v/$name/store C=\$EV/v/$name/cfi
+# Extra flags for every 'bincfi rewrite/prewarm' (e.g. a shadow-stack mode), and extra env for every run
+# (e.g. RUN_ENV="BINCFI_FOO=1"). Changing REWRITE_FLAGS needs a rebuild: FORCE=1 bce build $name; and a fresh store.
+REWRITE_FLAGS=""
+RUN_ENV=""
+EOF
+  echo "== variant $name ready: edit variants/$name.conf if the feature needs flags, then: bce build $name"
+}
+
+cmd_build() { load "$1"; shift; source "$EV/lib/build.sh"; build_variant "$@"; }
+
+preflight() {      # stop early if protected binaries cannot start at all (stale loader after a glibc update, store miss)
+  [ "$BCV" = orig ] && return 0
+  local x out; for x in "$REDIS_CFI" "$HAPROXY_CFI" "$NGINX_CFI" "$PHP_CFI"; do [ -x "$x" ] && break; done
+  [ -x "$x" ] || return 0
+  out=$("$x" -v 2>&1 | head -3)
+  if echo "$out" | grep -qE "loader is stale|denied: not instrumented: /(usr/)?lib"; then
+    echo "bce: protected binaries of $BCV cannot start: $(echo "$out" | grep -m1 binCFI)" >&2
+    echo "bce: the system glibc probably changed since the build; run: ./bce refresh $BCV" >&2; exit 3
+  fi
+}
+
+cmd_refresh() {    # a glibc update makes the loader stale (exit 127) and the new libc/libm/... store misses (exit 127)
+  load "$1"; [ "$BCV" = orig ] && die "nothing to refresh for orig"
+  local real; real=$(readlink -f "$LDR")
+  cp -p "$real" "$real.before-$(date +%Y%m%d%H%M)" 2>/dev/null   # keep the stale loader for reference
+  "$B" install-loader --dest "$real" 2>&1 | tail -1
+  source "$EV/lib/build.sh"; mkdir -p "$C"
+  local have=() x
+  for x in "$NGINX_CFI" "$PHP_CFI" "$FPM_CFI" "$APACHE_CFI" "$MDB_CFI" "$MEMCACHED_CFI" "$REDIS_CFI" "$REDIS_CLI_CFI" \
+           "$REDIS_BENCH_CFI" "$HAPROXY_CFI" "$VARNISH_CFI" "$NODE_CFI" "$RG_CFI" "$FD_CFI" "$PG_CFI_BIN"/*; do [ -x "$x" ] && have+=("$x"); done
+  echo "== re-prewarm ${#have[@]} protected binaries"; pw "${have[@]}"
+  echo "== re-run the plugin prewarms (and build anything missing)"; build_variant light
+}
+
+compare_suite() {  # suite -> prints the verdict fields; writes $RUNS/<suite>.diff
+  local s=$1 F=$RUNS/$1.fails BL=$EV/baseline/$1.fails K=$EV/expected/$1.known D=$RUNS/$1.diff t; t=$(mktemp -d)
+  sort -u "$BL" 2>/dev/null > "$t/b"; grep -v "^#" "$K" 2>/dev/null | cut -f1 | sort -u > "$t/k"
+  comm -13 "$t/b" "$F" > "$t/extra"; comm -23 "$t/extra" "$t/k" > "$t/new"
+  comm -12 "$t/extra" "$t/k" > "$t/known"; comm -13 "$t/extra" "$t/k" > "$t/gone"; comm -23 "$t/b" "$F" > "$t/bonly"
+  : > "$t/flaky"
+  if declare -F "isolate_$s" > /dev/null && [ -s "$t/new" ] && [ "$(wc -l < "$t/new")" -le 25 ]; then
+    while read -r x; do if "isolate_$s" "$x"; then echo "$x" >> "$t/flaky"; fi; done < "$t/new"
+    comm -23 "$t/new" <(sort -u "$t/flaky") > "$t/new2"; mv "$t/new2" "$t/new"
+  fi
+  { echo "# $s on $BCV ($(date -Is)); baseline: baseline/$s.fails; known: expected/$s.known"
+    echo "## NEW: failing on $BCV, not on the original, not explained yet ($(wc -l < "$t/new"))"; cat "$t/new"
+    echo "## FLAKY: new, but passed when re-run alone ($(wc -l < "$t/flaky"))"; cat "$t/flaky"
+    echo "## KNOWN: failing as already explained ($(wc -l < "$t/known"))"
+    [ -s "$t/known" ] && awk -F'\t' 'NR==FNR{k[$1]=$2; next} {print $0 "\t" k[$0]}' "$K" "$t/known"
+    echo "## KNOWN-BUT-PASSING: explained failures that no longer fail (fixed? or not reached) ($(wc -l < "$t/gone"))"
+    [ -s "$t/gone" ] && awk -F'\t' 'NR==FNR{k[$1]=$2; next} {print $0 "\t" k[$0]}' "$K" "$t/gone"
+    echo "## BASELINE-ONLY: failing on the original, passing here ($(wc -l < "$t/bonly"))"; cat "$t/bonly"; } > "$D"
+  echo "new=$(wc -l < "$t/new") flaky=$(wc -l < "$t/flaky") known=$(wc -l < "$t/known") known-passing=$(wc -l < "$t/gone") baseline=$(wc -l < "$t/b")"
+  local n; n=$(wc -l < "$t/new"); rm -rf "$t"; return $((n > 0))
+}
+
+cmd_test() {
+  load "$1"; shift; preflight; local list="$*"; [ -z "$list" ] && list=quick
+  list=${list//quick/$SUITES_QUICK}; list=${list//all/$SUITES_ALL}
+  for s in $list; do
+    declare -F "run_$s" > /dev/null || { echo "unknown suite $s (have: $SUITES_ALL)"; continue; }
+    local miss="" b; for b in $("bins_$s"); do [ -e "$b" ] || miss="$miss ${b/#$EV\//}"; done
+    if [ -n "$miss" ]; then printf '%-9s %-4s not built:%s  (bce build %s)\n' "$s" SKIP "$miss" "$BCV"; continue; fi
+    local L=$RUNS/$s.log t0=$SECONDS
+    if [ -n "$NORUN" ]; then [ -f "$L" ] || { echo "$s: no log to re-check"; continue; }   # re-check the last log (after editing expected/)
+    else "run_$s"; fi; local dt=$((SECONDS - t0))
+    "parse_$s" "$L" | sort -u > "$RUNS/$s.fails"
+    local verdict st=OK; verdict=$(compare_suite "$s") || st=NEW
+    [ "$BCV" = orig ] && { st=BASE; verdict="fails=$(wc -l < "$RUNS/$s.fails") (adopt with: bce baseline $s)"; }
+    local line; line=$(printf '%-9s %-4s %s | %s | %s' "$s" "$st" "$verdict" "$("totals_$s" "$L" 2>/dev/null | tr -s ' \n' ' ')" "$([ -n "$NORUN" ] && echo "re-checked $(date -r "$L" +%m-%dT%H:%M) log" || fmt_t $dt)")
+    echo "$line"; printf '%s\t%s\t%s\n' "$(date -Is)" "${COMMIT:-orig}" "$line" >> "$RUNS/summary.tsv"
+  done
+  [ "$BCV" = orig ] || echo "details: runs/$BCV/<suite>.diff (NEW section first); raw logs: runs/$BCV/<suite>.log"
+}
+
+cmd_baseline() { for s in "$@"; do [ -f "$EV/runs/orig/$s.fails" ] || die "run 'bce test orig $s' first"
+                   cp "$EV/runs/orig/$s.fails" "$EV/baseline/$s.fails"; echo "baseline/$s.fails <- runs/orig/$s.fails ($(wc -l < "$EV/baseline/$s.fails"))"; done; }
+
+cmd_perf() {
+  load "$1"; shift; [ "$BCV" = orig ] && die "perf compares orig with a variant; give the variant"
+  preflight; source "$EV/lib/perf.sh"; local list="$*"; [ -z "$list" ] && list=all; list=${list//all/$PERF_ALL}
+  for p in $list; do
+    declare -F "perf_$p" > /dev/null || { echo "unknown benchmark $p (have: $PERF_ALL)"; continue; }
+    local O=$RUNS/perf-$p.txt t0=$SECONDS; echo "# perf $p on $BCV (${COMMIT}) $(date -Is)" > "$O"
+    "perf_$p" >> "$O" 2>&1
+    echo "== $p ($(fmt_t $((SECONDS - t0))))"; python3 -I "$EV/perf/summ.py" "$O" | tee "$RUNS/perf-$p.summary"; grep '^#' "$O" | tail -n +2
+  done
+  cat "$RUNS"/perf-*.summary > "$RUNS/perf-summary.txt" 2>/dev/null
+  echo "(ratio = $BCV / original, median of ${ROUNDS:-3} rounds; < 1 is slower for rps/tps, > 1 is slower for seconds/ms)"
+}
+
+cmd_repro() {
+  load "$1"; shift; [ "$BCV" = orig ] && die "repros need a protected variant"
+  preflight; local ids="$*" D=$RUNS/repro; mkdir -p "$D"
+  [ -z "$ids" ] || [ "$ids" = all ] && ids=$(cd "$EV/repros" && ls -d C[0-9]* | cut -c1-3)
+  [ "$ids" = fast ] && ids=$(cd "$EV/repros" && ls -d C[0-9]* | cut -c1-3 | grep -v C10)
+  for id in $ids; do
+    local dir; dir=$(ls -d "$EV/repros/$id"-* 2>/dev/null | head -1); [ -n "$dir" ] || { echo "$id: no such repro"; continue; }
+    local t0=$SECONDS; ( cd "$dir" && BCV=$BCV timeout "${REPRO_TIMEOUT:-1800}" bash ./repro.sh ) > "$D/$id.txt" 2>&1
+    local re what st; re=$(awk -F'\t' -v c="$id" '$1==c{print $2}' "$EV/repros/checks.tsv"); what=$(awk -F'\t' -v c="$id" '$1==c{print $3}' "$EV/repros/checks.tsv")
+    if grep -qE "$re" "$D/$id.txt"; then st=PRESENT; else st="NOT-SEEN"; fi
+    printf '%-4s %-8s %s  (%s)\n' "$id" "$st" "$what" "$(fmt_t $((SECONDS - t0)))" | tee -a "$D/status.txt"
+  done
+  echo "NOT-SEEN = the failure signature is absent: read runs/$BCV/repro/<id>.txt to confirm a fix (or a broken repro)."
+}
+
+cmd_cover() {
+  if [ "${1:-list}" = list ]; then source "$EV/lib/cover.sh"; cover_list; return; fi
+  load "$1"; shift; preflight; source "$EV/lib/cover.sh"; cover_main "$@"; }
+
+cmd_triage() {   # <v> [--rerun] [app/scenario...]: explain violations and crashes (lib/triage.py)
+  load "$1"; shift; [ "$BCV" = orig ] && die "triage needs a protected variant"
+  local rerun=; [ "$1" = --rerun ] && { rerun=1; shift; }
+  # --rerun: run the named scenarios again (each VIOLATION/CRASH gets its triage run); without names, every
+  # VIOLATION/CRASH scenario that has no triage data yet (results from before triage existed)
+  if [ -n "$rerun" ]; then preflight; local list="$*"
+    [ -z "$list" ] && list=$(awk -F'\t' '$3 == "VIOLATION" || $3 == "CRASH" {print $2}' "$RUNS/cover/latest.tsv" 2> /dev/null \
+                             | while read -r k; do [ -d "$RUNS/cover/$k/triage" ] || echo "$k"; done)
+    [ -n "$list" ] && ( source "$EV/lib/cover.sh"; cover_main $list ) | grep -vE '^(details|  +work trees)'; fi
+  echo "== triage of $BCV (runs/$BCV/cover/<app>/<scenario>/triage.md)"
+  python3 -I "$EV/lib/triage.py" "$RUNS/cover" "$B" "$BINCFI_STORE" $([ -z "$rerun" ] && echo "$@")
+}
+
+cmd_report() {
+  load "$1"; local S=$RUNS/SUMMARY.md
+  { echo "# binCFI evaluation: $BCV (${COMMIT:-?}), $(date -Is)"
+    echo; echo "## Functional suites (latest run of each; details in runs/$BCV/<suite>.diff)"; echo '```'
+    [ -f "$RUNS/summary.tsv" ] && awk -F'\t' '{split($3,a," "); last[a[1]]=$3; if(!(a[1] in seen)){order[++n]=a[1]; seen[a[1]]=1}} END{for(i=1;i<=n;i++) print last[order[i]]}' "$RUNS/summary.tsv"
+    echo '```'; echo; echo "## Performance ($BCV / original; rounds per benchmark in runs/$BCV/perf-<b>.txt)"; echo '```'; cat "$RUNS"/perf-*.summary 2>/dev/null; echo '```'
+    echo; echo "## Failure catalog repros (signature present = failure still reproduces)"; echo '```'
+    [ -f "$RUNS/repro/status.txt" ] && awk '{last[$1]=$0} END{for(k in last) print last[k]}' "$RUNS/repro/status.txt" | sort
+    echo '```'
+    if [ -f "$RUNS/cover/summary.tsv" ]; then
+      echo; echo "## Coverage scenarios (bce cover: original vs $BCV; details in runs/$BCV/cover/latest.tsv)"; echo '```'
+      # per app: census and time from its last full run; verdict counts from latest.tsv (each scenario's latest run)
+      awk -F'\t' 'FNR == NR {if (NF > 2) {split($2, a, "/"); n[a[1]]++; c[a[1] SUBSEP $3]++}; next}
+        {split($3, a, " "); if (!(a[1] in seen)) {order[++k] = a[1]; seen[a[1]] = 1}; if ($4 != "partial" || !(a[1] in last)) last[a[1]] = $3}
+        END {m = split("PASS WARN DIFF NONDET CRASH TIMEOUT MISS JIT VIOLATION BROKEN SKIP", st, " ")
+          for (i = 1; i <= k; i++) {app = order[i]; l = last[app]
+            if (app in n) {s = ""; for (j = 1; j <= m; j++) if ((app SUBSEP st[j]) in c) s = s " " st[j] "=" c[app SUBSEP st[j]]
+              sub(/^[^|]*\|/, sprintf("%-10s %3d scenarios:%s |", app, n[app], s), l)}
+            print l}}' "$RUNS/cover/latest.tsv" "$RUNS/cover/summary.tsv"
+      echo '```'; [ -f "$RUNS/cover/latest.tsv" ] && awk -F'\t' 'FNR == NR {if ($0 !~ /^#/ && NF > 1) k[$1] = ($2 ~ /^GAP/) ? "[known gap]" : "[known]"; next}
+        $3 != "PASS" && $3 != "SKIP" {printf "  %-9s %-34s %s %s\n", $3, $2, ($2 in k) ? k[$2] : "[NEW]", substr($7, 1, 120)}' "$EV/expected/cover.known" "$RUNS/cover/latest.tsv"
+      # modules prewarming the programs and their manifests missed: each is a module a user would have to prewarm by
+      # hand (a library missing from the store stops its program: deny exits, binCFI's default warn faults later)
+      [ -s "$RUNS/cover/auto-prewarm.tsv" ] && { echo; echo "Modules the scenarios needed but prewarming programs + manifests missed (auto-prewarmed):"
+        awk -F'\t' '!($3 in s) {s[$3] = $2; o[++n] = $3} END {for (i = 1; i <= n; i++) {m = o[i]
+          printf "  %-8s %-34s %s\n", (m ~ /\.so(\.[0-9.]+)?$/) ? "library" : "program", s[m], m}}' "$RUNS/cover/auto-prewarm.tsv"; }
+    fi
+    [ -f "$RUNS/full-timing.txt" ] && { echo; echo "## Wall time of the last bce full"; echo '```'; cat "$RUNS/full-timing.txt"; echo '```'; }
+    echo; echo "NEW suite failures to investigate:"
+    for f in "$RUNS"/*.diff; do [ -f "$f" ] || continue; awk -v s="$(basename "$f" .diff)" '/^## NEW/{p=1; next} /^## /{p=0} p && NF{print "  " s ": " $0}' "$f"; done | head -60
+  } > "$S"; cat "$S"
+}
+
+# bce func: the functionality test and its report in one command, unattended (RUNBOOK section 12).
+#   bce func <v> [opts]                 an existing variant
+#   bce func --ref <git-ref> [--name N] [opts]   a binCFI commit (of ~/claude-projects/binCFI, read only): makes the
+#                                       variant (name: f + the commit's first 6 hex digits) unless one has that commit
+#   bce func --worktree [--name N] [opts]   the uncommitted working tree of ~/claude-projects/binCFI, copied now
+#                                       into a new variant (name: w + month day hour)
+#   --groups all|light|heavy|paper      which programs (default all: 37 programs, 257 scenarios)
+#   --vs <v2>                           compare verdicts with v2 (default: the variant whose scenarios ran last)
+#   --repro none|all|fast|"C24 C25..."  catalog repros to run too (default: the ones that need no `bce build`)
+#   --report-only                       run nothing: triage and the report from the last results
+# Writes runs/<v>/FUNCTIONALITY.md and prints its verdict. Exit 0: no new failure; 1: new failures; 2/3: could not run.
+FUNC_REPROS="C09 C15 C16 C17 C18 C19 C21 C23 C24 C25"
+cmd_func() {
+  local v= ref= name= grp=all vs= rp=default only=
+  while [ $# -gt 0 ]; do case $1 in
+    --ref) ref=$2; shift 2;; --worktree) ref=--worktree; shift;; --name) name=$2; shift 2;; --groups) grp=$2; shift 2;; --vs) vs=$2; shift 2;;
+    --repro) rp=$2; shift 2;; --report-only) only=1; shift;; -*) die "func: unknown option $1";; *) v=$1; shift;; esac; done
+  if [ "$ref" = --worktree ]; then   # the uncommitted tree of ~/claude-projects/binCFI, copied (rsync from it)
+    [ -n "$only" ] && die "func --worktree --report-only: give the variant name instead"
+    v=${name:-w$(date +%m%d%H)}; ( cmd_add "$v" --worktree ) || die "func: could not make variant $v"
+  elif [ -n "$ref" ]; then
+    local sha; sha=$(GIT_OPTIONAL_LOCKS=0 git -C "$SRC" rev-parse --verify --short=7 "$ref^{commit}") || die "unknown ref $ref"
+    v=$(grep -lE "^COMMIT=$sha" "$EV"/variants/*.conf 2> /dev/null | head -1 | xargs -r basename -s .conf)
+    if [ -n "$v" ] && [ -z "$name" ]; then echo "== func: variant $v already has $sha"
+    elif [ -n "$only" ]; then die "func --report-only: no variant has $sha yet"
+    else v=${name:-f${sha:0:6}}; ( cmd_add "$v" "$sha" ) || die "func: could not make variant $v"; fi
+  fi
+  [ -n "$v" ] || die "usage: bce func <variant> | --ref <git-ref> | --worktree [--name N] [--groups G] [--vs V] [--repro R] [--report-only]"
+  local suite=cover; [ "$grp" = all ] || suite=cover-$grp
+  local T=$EV/runs/$v/func-timing.txt t0=$SECONDS; mkdir -p "$EV/runs/$v"
+  # default comparison: the other variant with the most scenario results, the most recent of those
+  [ -z "$vs" ] && vs=$(for f in "$EV"/runs/*/cover/latest.tsv; do [ -f "$f" ] || continue; local n=${f%/cover/latest.tsv}; n=${n##*/}
+                         [ "$n" = orig ] || [ "$n" = "$v" ] || printf '%s %s %s\n' "$(wc -l < "$f")" "$(stat -c %Y "$f")" "$n"; done | sort -k1,1nr -k2,2nr | awk 'NR == 1 {print $3}')
+  [ "$rp" = default ] && rp=$FUNC_REPROS; [ "$rp" = fast ] && rp=$(cd "$EV/repros" && ls -d C[0-9]* | cut -c1-3 | grep -v C10 | tr '\n' ' ')
+  [ "$rp" = all ] && rp=$(cd "$EV/repros" && ls -d C[0-9]* | cut -c1-3 | tr '\n' ' '); [ "$rp" = none ] && rp=
+  if [ -z "$only" ]; then
+    echo "# bce func $v ($suite) started $(date -Is); phase, wall time, exit status" > "$T"
+    fph() { local n=$1 s=$SECONDS r; shift; echo "=== bce func: $n  $(date +%T)"; ( "$@" ); r=$?
+      printf '%-8s %9s  exit %s\n' "$n" "$(fmt_t $((SECONDS - s)))" "$r" | tee -a "$T"; return $r; }
+    ( load "$v"; preflight ) > /dev/null 2>&1 || fph refresh cmd_refresh "$v"
+    # the scenarios: prewarm every program, run each original vs protected, compare with baseline/ and expected/;
+    # a VIOLATION or CRASH gets a triage run (LD_DEBUG) as it happens
+    fph cover cmd_test "$v" "$suite" || { echo "bce func: the scenarios did not run (runs/$v/$suite.log)"; return 2; }
+    [ -n "$rp" ] && fph repro cmd_repro "$v" $rp
+    printf '%-8s %9s  finished %s\n' total "$(fmt_t $((SECONDS - t0)))" "$(date -Is)" | tee -a "$T"
+  fi
+  ( cmd_triage "$v" ) > "$EV/runs/$v/triage.out" 2>&1
+  local R=$EV/runs/$v/FUNCTIONALITY.md
+  python3 -I "$EV/lib/funcreport.py" "$v" "$suite" ${vs:+--vs "$vs"} --timing "$T" --repros "$rp" > "$R" || die "func: report failed"
+  echo "== report: runs/$v/FUNCTIONALITY.md"
+  sed -n '/^## Verdict/,/^## [^V]/p' "$R" | sed '$d' | sed '1,2d'
+  grep -q '^## New failures' "$R" && return 1; return 0
+}
+
+cmd_full() { local v=$1 t0=$SECONDS T=$EV/runs/$1/full-timing.txt
+  ( load "$v" ) || return 1; mkdir -p "$EV/runs/$v"
+  echo "# bce full $v started $(date -Is); phase, wall time, exit status, load average when the phase started" > "$T"
+  ph() { local n=$1 s=$SECONDS la r; la=$(cut -d' ' -f1-3 /proc/loadavg); shift
+    echo "=== bce full: $n  $(date +%T)  (load $la)"; ( "$@" ); r=$?
+    printf '%-8s %9s  exit %s  load %s\n' "$n" "$(fmt_t $((SECONDS - s)))" "$r" "$la" | tee -a "$T"; return $r; }
+  ( load "$v"; preflight ) || ph refresh cmd_refresh "$v"     # unattended runs survive a glibc update (C20)
+  ph build cmd_build "$v" all; ph test cmd_test "$v" all        # all = light + heavy (node, java for repros C07, C08); test SKIPs what did not build
+  ph perf cmd_perf "$v" all; ph repro cmd_repro "$v" all
+  printf '%-8s %9s  finished %s\n' total "$(fmt_t $((SECONDS - t0)))" "$(date -Is)" | tee -a "$T"
+  cmd_report "$v" > /dev/null; echo "== report: runs/$v/SUMMARY.md"; }
+
+c=${1:-status}; shift
+case $c in
+  status) cmd_status;; add) cmd_add "$@";; build) cmd_build "$@";; test) cmd_test "$@";; perf) cmd_perf "$@";;
+  repro) cmd_repro "$@";; refresh) cmd_refresh "$@";; report) cmd_report "$@";; full) cmd_full "$@";; baseline) cmd_baseline "$@";;
+  cover) cmd_cover "$@";; triage) cmd_triage "$@";; func) cmd_func "$@";;
+  *) sed -n '2,17p' "$0";;
+esac; exit   # nothing after this is read: editing bce while it runs cannot run stray lines
