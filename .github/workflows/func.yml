@@ -1,0 +1,83 @@
+# SPDX-License-Identifier: BSD-2-Clause
+# Baseline functionality of binCFI (bce func over the light, heavy and paper groups, and the catalog repros with
+# heavy), after each cloud run (cloud.yml), never beside it: the newest merged PR this workflow has not tested; the
+# PRs merged between are recorded as superseded (a run takes hours). 2 jobs at once; paper gets 24 GB of swap for
+# libLLVM's rewrite. Results: results/functionality.md, results/reports/<PR>-func.md, each run's summary page.
+name: functionality
+on:
+  # (on after the probe) workflow_run:
+  #   workflows: [cloud]
+  #   types: [completed]
+  workflow_dispatch:
+    inputs:
+      pr:  {description: "a merged binCFI PR number (empty: the newest untested one)", default: ""}
+      sha: {description: "or a binCFI commit", default: ""}
+      record: {description: "add the result to results/ (no: a trial run)", type: boolean, default: true}
+
+concurrency:
+  group: bincfi-eval
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  pick:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      matrix: ${{ steps.pick.outputs.matrix }}
+      superseded: ${{ steps.pick.outputs.superseded }}
+      count: ${{ steps.pick.outputs.count }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - id: pick
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ inputs.pr }}
+          SHA: ${{ inputs.sha }}
+        run: python3 lib/ci/pick.py --results results/functionality.tsv --newest ${PR:+--pr "$PR"} ${SHA:+--sha "$SHA"}
+
+  func:
+    needs: pick
+    if: needs.pick.outputs.count != '0'
+    strategy:
+      max-parallel: 2
+      fail-fast: false
+      matrix:
+        include:     # paper first: the longest (GUIs, libLLVM)
+          - {group: paper, swap: 24, min_swap: 20, free_disk: true,  repros: none}
+          - {group: light, swap: 8,  min_swap: 0,  free_disk: false, repros: none}
+          - {group: heavy, swap: 8,  min_swap: 0,  free_disk: false, repros: default}
+    uses: ./.github/workflows/eval-job.yml
+    with:
+      group: ${{ matrix.group }}
+      pr: ${{ fromJSON(needs.pick.outputs.matrix).include[0].pr }}
+      sha: ${{ fromJSON(needs.pick.outputs.matrix).include[0].sha }}
+      title: ${{ fromJSON(needs.pick.outputs.matrix).include[0].title }}
+      merged_at: ${{ fromJSON(needs.pick.outputs.matrix).include[0].merged_at }}
+      swap_gb: ${{ matrix.swap }}
+      min_swap_gb: ${{ matrix.min_swap }}
+      free_disk: ${{ matrix.free_disk }}
+      repros: ${{ matrix.repros }}
+      artifact: func-pr${{ fromJSON(needs.pick.outputs.matrix).include[0].pr }}-${{ matrix.group }}
+
+  record:
+    needs: [pick, func]
+    if: always() && needs.pick.outputs.count != '0' && inputs.record != false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - uses: actions/download-artifact@v4
+        with: {path: art, pattern: func-pr*}
+      - name: Rows and reports
+        env:
+          SUPERSEDED: ${{ needs.pick.outputs.superseded }}
+        run: python3 lib/ci/record.py func art --superseded "${SUPERSEDED:-[]}" >> "$GITHUB_STEP_SUMMARY"
+      - name: Push
+        run: bash lib/ci/push-results.sh "functionality of binCFI #$(grep -v '^#' results/functionality.tsv | grep -v superseded | tail -1 | cut -f2)"

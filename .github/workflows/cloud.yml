@@ -1,0 +1,71 @@
+# SPDX-License-Identifier: BSD-2-Clause
+# Cloud software coverage of every merged binCFI PR (bce's `cloud` group: 17 programs, 98 scenarios, each run as the
+# original and protected, compared). Hourly: the 2 oldest merged PRs not tested yet, 2 jobs at once. The
+# functionality workflow (func.yml) runs after this one, never beside it (shared concurrency group). Results:
+# results/cloud.md, results/reports/<PR>-cloud.md, and each run's summary page. RUNBOOK section 13.
+name: cloud
+on:
+  # (on after the probe) schedule:
+  #   - cron: "7 * * * *"
+  workflow_dispatch:
+    inputs:
+      pr:  {description: "a merged binCFI PR number (empty: the next untested ones)", default: ""}
+      sha: {description: "or a binCFI commit", default: ""}
+      record: {description: "add the result to results/ (no: a trial run)", type: boolean, default: true}
+
+concurrency:
+  group: bincfi-eval
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  pick:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      matrix: ${{ steps.pick.outputs.matrix }}
+      count: ${{ steps.pick.outputs.count }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: pick
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ inputs.pr }}
+          SHA: ${{ inputs.sha }}
+        run: python3 lib/ci/pick.py --results results/cloud.tsv --oldest --max 2 ${PR:+--pr "$PR"} ${SHA:+--sha "$SHA"}
+
+  cloud:
+    needs: pick
+    if: needs.pick.outputs.count != '0'
+    strategy:
+      matrix: ${{ fromJSON(needs.pick.outputs.matrix) }}
+      max-parallel: 2
+      fail-fast: false
+    uses: ./.github/workflows/eval-job.yml
+    with:
+      group: cloud
+      pr: ${{ matrix.pr }}
+      sha: ${{ matrix.sha }}
+      title: ${{ matrix.title }}
+      merged_at: ${{ matrix.merged_at }}
+      swap_gb: 4
+      artifact: cloud-pr${{ matrix.pr }}
+
+  record:
+    needs: [pick, cloud]
+    if: always() && needs.pick.outputs.count != '0' && inputs.record != false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - uses: actions/download-artifact@v4
+        with: {path: art, pattern: cloud-pr*}
+      - name: Rows and reports
+        run: python3 lib/ci/record.py cloud art >> "$GITHUB_STEP_SUMMARY"
+      - name: Push
+        run: bash lib/ci/push-results.sh "cloud coverage of binCFI $(cut -f2 results/cloud.tsv | tail -n 2 | sed 's/^/#/' | paste -sd' ')"

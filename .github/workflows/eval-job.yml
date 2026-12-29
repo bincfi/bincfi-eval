@@ -1,0 +1,105 @@
+# SPDX-License-Identifier: BSD-2-Clause
+# The CI job both evaluation workflows share (cloud.yml, func.yml): one coverage group of bce, on one merged binCFI
+# PR's merge commit, on a fresh GitHub-hosted ubuntu-24.04 runner with Ubuntu 24.04's packages. RUNBOOK section 13.
+name: eval-job
+on:
+  workflow_call:
+    inputs:
+      group:       {type: string, required: true}    # cloud | light | heavy | paper
+      pr:          {type: string, required: true}    # binCFI PR number (0: a commit given by hand)
+      sha:         {type: string, required: true}    # its merge commit
+      title:       {type: string, default: ""}
+      merged_at:   {type: string, default: ""}
+      swap_gb:     {type: number, default: 4}        # swap file size (lib/ci/swap.sh)
+      min_swap_gb: {type: number, default: 0}        # stop if the disk cannot hold this much
+      free_disk:   {type: boolean, default: false}   # remove the image's unused toolchains first
+      repros:      {type: string, default: "none"}   # bce func --repro
+      artifact:    {type: string, required: true}
+
+permissions:
+  contents: read
+
+jobs:
+  eval:
+    name: ${{ inputs.group }} on binCFI #${{ inputs.pr }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GROUP: ${{ inputs.group }}
+      PR: ${{ inputs.pr }}
+      SHA: ${{ inputs.sha }}
+      TITLE: ${{ inputs.title }}
+      MERGED_AT: ${{ inputs.merged_at }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - name: bincfi-eval into ~/bincfi-eval
+        run: |
+          git clone -q "${{ github.server_url }}/${{ github.repository }}" ~/bincfi-eval
+          git -C ~/bincfi-eval checkout -q "${{ github.sha }}"
+          echo "V=f${SHA:0:6}" >> "$GITHUB_ENV"
+
+      - name: uv
+        run: |
+          curl -LsSf https://astral.sh/uv/install.sh | env UV_NO_MODIFY_PATH=1 sh
+          ~/.local/bin/uv --version
+
+      - name: Runner setup (disk, swap, apt, kernel settings)
+        run: bash ~/bincfi-eval/lib/ci/runner-setup.sh pre --swap ${{ inputs.swap_gb }} --min-swap ${{ inputs.min_swap_gb }} ${{ inputs.free_disk && '--free-disk' || '' }}
+
+      - name: Memory watch
+        run: |
+          nohup bash ~/bincfi-eval/lib/ci/memwatch.sh "$RUNNER_TEMP/mem.log" > /dev/null 2>&1 &
+          echo $! > "$RUNNER_TEMP/memwatch.pid"
+
+      - name: Bootstrap (Ubuntu packages and inputs of ${{ inputs.group }})
+        run: |
+          export PATH=$HOME/.local/bin:$PATH
+          extra=; [ "$GROUP" = heavy ] && extra=repro    # the catalog repros run with the heavy group
+          bash ~/bincfi-eval/lib/ci/bootstrap.sh "$GROUP" $extra --versions "$RUNNER_TEMP/versions.txt"
+          bash ~/bincfi-eval/lib/ci/runner-setup.sh post
+
+      - name: binCFI at the merge commit (${{ inputs.sha }})
+        run: |
+          git clone -q https://github.com/bincfi/binCFI "$RUNNER_TEMP/binCFI"   # full: bce add clones from it
+          git -C "$RUNNER_TEMP/binCFI" log -1 --format='%h %s (%ad)' "$SHA"
+
+      - name: Evaluate (bce func --groups ${{ inputs.group }})
+        id: eval
+        run: |
+          # Ubuntu's programs, not the image's tools in /usr/local/bin (bce and the scenarios use the system's)
+          export PATH=$HOME/.local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+          cd ~/bincfi-eval
+          BCE_SRC=$RUNNER_TEMP/binCFI ./bce add "$V" "$SHA"
+          set +e
+          BCE_SRC=$RUNNER_TEMP/binCFI ./bce func "$V" --groups "$GROUP" --repro "${{ inputs.repros }}"
+          echo "rc=$?" >> "$GITHUB_OUTPUT"
+
+      - name: Result
+        if: always()
+        run: |
+          kill "$(cat "$RUNNER_TEMP/memwatch.pid")" 2> /dev/null || true
+          R=~/bincfi-eval/runs/$V; mkdir -p "$R"
+          cp "$RUNNER_TEMP/mem.log" "$RUNNER_TEMP/versions.txt" "$R/" 2> /dev/null || true
+          OOM=$(sudo dmesg | grep -iE 'killed process|out of memory' | tail -1 | sed -E 's/.*(Killed process [0-9]+ \(([^)]*)\)).*/\2/; s/.*Out of memory.*/kernel OOM/') \
+            MEMLOG=$R/mem.log python3 ~/bincfi-eval/lib/ci/result.py "$V" "$GROUP" "${{ steps.eval.outputs.rc || 3 }}"
+          { echo "## ${GROUP} on binCFI #${PR} (\`${SHA:0:7}\`)"; echo
+            python3 -c 'import json,sys; r=json.load(open(sys.argv[1])); print("**%s**: %d of %d scenarios PASS; peak memory %d MB, peak swap %d MB" % (r["verdict"], r["passed"], r["scenarios"], r["peak_mem_used_mb"], r["peak_swap_used_mb"]))' "$R/ci-result.json"
+            echo; [ -f "$R/FUNCTIONALITY.md" ] && cat "$R/FUNCTIONALITY.md"; } >> "$GITHUB_STEP_SUMMARY"
+          echo "R=$R" >> "$GITHUB_ENV"
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.artifact }}
+          path: ${{ env.R }}
+          retention-days: 90
+          if-no-files-found: warn
+
+      - name: Verdict
+        if: always()
+        run: |
+          v=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["verdict"])' "$R/ci-result.json")
+          echo "verdict: $v"
+          case $v in PASS*) exit 0;; *) echo "::error::${GROUP} on binCFI #${PR}: $v"; exit 1;; esac

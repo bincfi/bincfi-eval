@@ -6,6 +6,7 @@
 # 1. ignore everything at the top level, then admit the project's entries
 /*
 !/.gitignore
+!/.github/
 !/LICENSE
 !/README.md
 !/CLAUDE.md
@@ -44,6 +45,8 @@
 !/baseline/*
 !/variants/*
 !/repros/checks.tsv
+!/.github/workflows/*.yml
+!/results/*.tsv
 
 # 3. shut out third-party trees and generated data again
 __pycache__/
