@@ -1,13 +1,12 @@
 # SPDX-License-Identifier: BSD-2-Clause
 # Baseline functionality of binCFI (bce func over the light, heavy and paper groups, and the catalog repros with
-# heavy), after each cloud run (cloud.yml), never beside it: the newest merged PR this workflow has not tested; the
-# PRs merged between are recorded as superseded (a run takes hours). 2 jobs at once; paper gets 24 GB of swap for
+# heavy), weekly (Saturday 10:00 UTC; a run takes about 3 h), never beside cloud.yml (shared concurrency group): the
+# newest merged PR this workflow has not tested; the PRs merged between are recorded as superseded. 2 jobs at once; paper gets 24 GB of swap for
 # libLLVM's rewrite. Results: results/functionality.md, results/reports/<PR>-func.md, each run's summary page.
 name: functionality
 on:
-  workflow_run:
-    workflows: [cloud]
-    types: [completed]
+  schedule:
+    - cron: "0 10 * * 6"
   workflow_dispatch:
     inputs:
       pr:  {description: "a merged binCFI PR number (empty: the newest untested one)", default: ""}
@@ -82,7 +81,7 @@ jobs:
 
   record:
     needs: [pick, func]
-    # inputs.record is null on schedule and workflow_run, and GitHub compares null and false as 0 == 0, so
+    # inputs.record is null on a schedule, and GitHub compares null and false as 0 == 0, so
     # `inputs.record != false` would skip every automatic run's record
     if: always() && needs.pick.outputs.count != '0' && (github.event_name != 'workflow_dispatch' || inputs.record) && !inputs.scenarios
     runs-on: ubuntu-24.04

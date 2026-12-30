@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: BSD-2-Clause
 # Cloud software coverage of every merged binCFI PR (bce's `cloud` group: 17 programs, 98 scenarios, each run as the
 # original and protected, compared). Hourly: the 2 oldest merged PRs not tested yet, 2 jobs at once. The
-# functionality workflow (func.yml) runs after this one, never beside it (shared concurrency group). Results:
+# weekly functionality workflow (func.yml) never runs beside it (shared concurrency group). Results:
 # results/cloud.md, results/reports/<PR>-cloud.md, and each run's summary page. RUNBOOK section 13.
 name: cloud
 on:
@@ -56,7 +56,7 @@ jobs:
 
   record:
     needs: [pick, cloud]
-    # inputs.record is null on schedule and workflow_run, and GitHub compares null and false as 0 == 0, so
+    # inputs.record is null on a schedule, and GitHub compares null and false as 0 == 0, so
     # `inputs.record != false` would skip every automatic run's record
     if: always() && needs.pick.outputs.count != '0' && (github.event_name != 'workflow_dispatch' || inputs.record)
     runs-on: ubuntu-24.04

@@ -424,7 +424,8 @@ runners give no stable numbers.
 | `cloud` (`cloud.yml`) | the `cloud` group (17 programs, 98 scenarios), `bce func --groups cloud --repro none` | the 2 oldest merged PRs not in `results/cloud.tsv` | one per PR, 2 at once, swap 8 GB |
 | `functionality` (`func.yml`) | `bce func` over `paper`, `light`, `heavy` (+ the 10 default repros) | the newest merged PR not in `results/functionality.tsv`; older untested ones are recorded as superseded | one per group, 2 at once; swap paper 24 GB (libLLVM), light and heavy 8 GB |
 
-- **Order.** `cloud` runs hourly (`7 * * * *`); `functionality` starts when a `cloud` run completes. Both share the
+- **Order.** `cloud` runs hourly (`7 * * * *`); `functionality` weekly, Saturday 10:00 UTC (`0 10 * * 6`; about 3 h,
+  so not after every PR: a regression it finds lies in that week's PRs, which the button can bisect). Both share the
   concurrency group `bincfi-eval`, so they never run beside each other, and the eval never holds more than 2 of
   the organization's 20 job slots (binCFI's own CI uses the rest). A tick with no new PR ends in under a minute.
   With no row yet, a workflow tests only the newest merged PR (no backfill); an older PR can be run with the
