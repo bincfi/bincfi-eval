@@ -5,8 +5,8 @@
 # results/cloud.md, results/reports/<PR>-cloud.md, and each run's summary page. RUNBOOK section 13.
 name: cloud
 on:
-  # (on after the probe) schedule:
-  #   - cron: "7 * * * *"
+  schedule:
+    - cron: "7 * * * *"
   workflow_dispatch:
     inputs:
       pr:  {description: "a merged binCFI PR number (empty: the next untested ones)", default: ""}
@@ -56,7 +56,9 @@ jobs:
 
   record:
     needs: [pick, cloud]
-    if: always() && needs.pick.outputs.count != '0' && inputs.record != false
+    # inputs.record is null on schedule and workflow_run, and GitHub compares null and false as 0 == 0, so
+    # `inputs.record != false` would skip every automatic run's record
+    if: always() && needs.pick.outputs.count != '0' && (github.event_name != 'workflow_dispatch' || inputs.record)
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:

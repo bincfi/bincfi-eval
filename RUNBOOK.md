@@ -427,6 +427,9 @@ runners give no stable numbers.
 - **Order.** `cloud` runs hourly (`7 * * * *`); `functionality` starts when a `cloud` run completes. Both share the
   concurrency group `bincfi-eval`, so they never run beside each other, and the eval never holds more than 2 of
   the organization's 20 job slots (binCFI's own CI uses the rest). A tick with no new PR ends in under a minute.
+  With no row yet, a workflow tests only the newest merged PR (no backfill); an older PR can be run with the
+  button (`pr` input). GitHub turns off a public repository's schedules after 60 days without a commit: if
+  binCFI merges nothing for that long (so nothing is recorded), turn `cloud` back on in the Actions tab.
 - **The job** (`eval-job.yml`, reused by both):
   1. `lib/ci/runner-setup.sh pre`: optional disk clean-up (unused toolchains), swap (`lib/ci/swap.sh`: the
      filesystem with the most room, never leaving less than 10 GB; it says so in the summary when it has to

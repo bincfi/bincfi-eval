@@ -2,11 +2,11 @@
 
 > The project's decisions and current state. Read it at the start of a session; update it with every commit that changes a decision or a result. Newest state first; decisions are dated and kept.
 
-_Last updated: 2026-12-29._
+_Last updated: 2026-12-30._
 
-## Current state (2026-12-29)
+## Current state (2026-12-30)
 
-- **Per-PR evaluation on GitHub Actions** (plan approved 2026-12-28; RUNBOOK section 13). Workflows `cloud` and `functionality` are in the repo; their automatic triggers stay off until the user has seen the probe numbers. Probes at PR #33 (`d5d3b9d`), `record: false`:
+- **Per-PR evaluation on GitHub Actions** (plan approved 2026-12-28; RUNBOOK section 13). Workflows `cloud` and `functionality` are in the repo; automatic triggers on from 2026-12-30 (the user saw the probe numbers): `cloud` hourly, `functionality` after each `cloud` run. The record jobs' condition was `inputs.record != false`, which skips on schedule and workflow_run (null and false compare as 0); it now records every automatic run. With no row yet, `cloud` starts at the newest merged PR (#40 on 2026-12-30), and `functionality` records #37 and #39 as superseded by #40. Probes at PR #33 (`d5d3b9d`), `record: false`:
   - Probe 1: `bce add` refused, because `variants/fd5d3b9.conf` is committed. The job now drops it in its throwaway checkout. `aa-complain` stopped on the image's conflicting firefox profiles; the job now uses `apparmor_parser -r -C` per profile.
   - Probe 2 (88 min; 4 cores, 15.6 GB RAM, 85 GB free on `/`; peak 14.7 GB used and 3.2 GB swap): 81/98 PASS. 16 JIT/VIOLATION verdicts came from `bincfi jit enable --store S PROG` being refused ("unrecognized arguments") on Python 3.12.0-3.12.6 and 3.13.0 (bisected with uv; fixed in 3.12.7 and 3.13.1). Ubuntu 24.04's own Python is 3.12.3, which uv uses on the runner; here uv picks its managed 3.12.16. Measured on fd5d3b9's CLI with `/usr/bin/python3.12`: `jit status --store S PROG` fails, `jit status PROG --store S` works. bincfi's docs show only `jit enable PROG`; binCFI's CI uses setup-python's latest 3.12, so it never sees this. `lib/cover.sh` now puts `--store` last. Filed as binCFI #38 (2026-12-29).
   - The 17th, `apache/static_mods` BROKEN: `h ... | head -8` raced into "echo: write error: Broken pipe". The Actions runner and Claude Code both start children with SIGPIPE ignored (`SigIgn` bit 0x1000), which bash cannot undo. `bce` now re-runs itself under `env --default-signal=PIPE`, as from a terminal; this machine had been winning the race.
