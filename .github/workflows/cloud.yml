@@ -1,12 +1,12 @@
 # SPDX-License-Identifier: BSD-2-Clause
 # Cloud software coverage of every merged binCFI PR (bce's `cloud` group: 17 programs, 98 scenarios, each run as the
 # original and protected, compared). Hourly: the 2 oldest merged PRs not tested yet, 2 jobs at once. The
-# functionality workflow (func.yml) runs after this one, never beside it (shared concurrency group). Results:
+# weekly functionality workflow (func.yml) never runs beside it (shared concurrency group). Results:
 # results/cloud.md, results/reports/<PR>-cloud.md, and each run's summary page. RUNBOOK section 13.
 name: cloud
 on:
-  # (on after the probe) schedule:
-  #   - cron: "7 * * * *"
+  schedule:
+    - cron: "7 * * * *"
   workflow_dispatch:
     inputs:
       pr:  {description: "a merged binCFI PR number (empty: the next untested ones)", default: ""}
@@ -56,7 +56,9 @@ jobs:
 
   record:
     needs: [pick, cloud]
-    if: always() && needs.pick.outputs.count != '0' && inputs.record != false
+    # inputs.record is null on a schedule, and GitHub compares null and false as 0 == 0, so
+    # `inputs.record != false` would skip every automatic run's record
+    if: always() && needs.pick.outputs.count != '0' && (github.event_name != 'workflow_dispatch' || inputs.record)
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:

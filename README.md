@@ -60,7 +60,8 @@ GitHub Actions evaluates each merged binCFI PR (its merge commit) on Ubuntu 24.0
 - **[results/cloud.md](results/cloud.md):** the `cloud` group, 17 programs and 98 scenarios. It runs hourly, on
   the next untested PRs.
 - **[results/functionality.md](results/functionality.md):** `bce func` over the `light`, `heavy` and `paper`
-  groups, plus the catalog repros. It runs after `cloud`, on the newest untested PR.
+  groups, plus the catalog repros. It runs weekly (about 3 hours), on the newest
+  untested PR.
 
 Each row links its full report (`results/reports/<PR>-cloud.md`, `<PR>-func.md`) and the run, whose logs are
 kept 90 days. RUNBOOK section 13 explains the workflows. Performance is measured only locally (`bce perf`).
