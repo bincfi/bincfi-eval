@@ -7,6 +7,7 @@
 #   cv_wait_port P    wait until something listens on 127.0.0.1:P;  cv_skip REASON: the scenario cannot run here
 #   xpty PROG ARGS    on a pseudo-terminal (CV_PTY_IN: keystrokes); xq PROG: the command line for sh -c; o PROG: original
 #   cv_wait_file F    wait until F exists and is not empty
+#   cv_broken WHY     a step the scenario depends on failed: on the original run the verdict is BROKEN, not two equal failures
 # Everything else a scenario runs (cat, sort, a client talking to a protected server, ...) is the original.
 set +e
 if [ "$CV_SIDE" = setup ]; then cd "$CV_SETUP_DIR" || exit 99; H=$CV_W/home.setup; mkdir -p "$H" "$CV_W/tmp.setup"
@@ -67,6 +68,7 @@ cv_skip() { echo "$*" > "$CV_W/skip"; exit 77; }
 cv_wait_port() { local i; for i in $(seq 1 ${2:-300}); do ss -Hltn "sport = :$1" 2> /dev/null | grep -q . && return 0; sleep 0.1; done
                  echo "cv_wait_port: $1 not listening" >&2; return 1; }
 cv_wait_file() { local i; for i in $(seq 1 ${2:-300}); do { [ -s "$1" ] || [ -S "$1" ]; } && return 0; sleep 0.1; done; echo "cv_wait_file: no $1" >&2; return 1; }
+cv_broken() { echo "cv_broken: $*" >&2; }
 cv_port() { echo "$CV_PORT"; }   # one free port per scenario, the same in both runs (also CV_PORT2)
 cv_stop() { local p; for p in "$@"; do kill "$p" 2> /dev/null; done; for p in "$@"; do wait "$p" 2> /dev/null; done; return 0; }
 step() { printf -- '--- %s\n' "$*"; }
