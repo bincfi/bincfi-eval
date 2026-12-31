@@ -17,7 +17,7 @@
 #   WARN       same behaviour, but binCFI warned that something ran without CFI (exec not followed, ...)
 #   PASS       same behaviour, no binCFI message
 #   BROKEN     the scenario itself failed in bash on the original run (cover/<app>.sh: line N: ..., a server
-#              that never listened): it tests nothing until fixed; the protected run is not made
+#              that never listened, cv_broken): it tests nothing until fixed; the protected run is not made
 #   SKIP       the scenario says it cannot run here (cv_skip)
 # A module or child program missing from the store (binCFI's "denied: not instrumented: P", or "exec not
 # followed ... (not in the store)") is prewarmed and the scenario re-run, while runs reveal new ones (up to 12); listed
@@ -163,7 +163,7 @@ cv_scenario() {  # app scenario -> prints one verdict line, appends to results
   if [ -f "$D/orig/skip" ]; then st=SKIP; note=$(cat "$D/orig/skip"); fi
   # a scenario that fails in bash itself (a typo, a missing helper, a server that never listened) tests nothing,
   # however the protected run compares: BROKEN, judged on the original run alone
-  local brk; brk=$(cat "$D/orig"/{out,err,srv.err} 2>/dev/null | grep -a -m1 -E "(cover/[a-z0-9_]+|cover-rt)\.sh: line [0-9]+: |^cv_(wait_port|wait_file|win|nowin|gui|exit): ")
+  local brk; brk=$(cat "$D/orig"/{out,err,srv.err} 2>/dev/null | grep -a -m1 -E "(cover/[a-z0-9_]+|cover-rt)\.sh: line [0-9]+: |^cv_(wait_port|wait_file|win|nowin|gui|exit|broken): ")
   [ -z "$st" ] && [ -n "$brk" ] && { st=BROKEN; note="scenario bug: ${brk#$EV/}"; }
   while [ -z "$st" ]; do
     # validating (orig against orig): start the second run in a later second, so that anything stamped with the
