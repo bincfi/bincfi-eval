@@ -1,0 +1,2 @@
+# date	pr	merged_at	sha	title	verdict	passed	scenarios	new	groups	run	report
+2026-12-31 06:57	42	2026-12-31T04:55:28Z	f6069cbe5d6dccb8254d63fb456073610d34cd73	Fix false shadow stack violations in retpolines (Clang, GCC and lld)	cloud: NEW FAILURES 1	97	98	squid/connect_mgr	cloud NEW FAILURES 1 97/98	https://github.com/bincfi/bincfi-eval/actions/runs/52912860112	results/reports/42-cloud.md
