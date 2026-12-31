@@ -63,7 +63,7 @@ The details are in RUNBOOK section 11. In short:
   - `cv_skip` skips a scenario.
 - Servers listen on `$CV_PORT`/`$CV_PORT2`, or on a port from a scenario's own `freeport` helper.
 - **Compared:** exit status, stdout, stderr (minus binCFI lines), the work tree's file hashes and the rclog. Normalize anything run-dependent: times, pids, ports, random ids, unordered output. A scenario must PASS on `bce cover orig <app>` (orig vs orig2) repeatedly before it counts.
-- **Groups** are listed in `lib/cover.sh`. The `cloud` group holds only software that runs under binCFI on the latest main; an app that doesn't run stays in no group, with an issue filed.
+- **Groups** are listed in `lib/cover.sh`. The `cloud` group holds only software that runs under binCFI on the latest main; an app that doesn't run stays in no group, with an issue filed. Protected runs use deny mode; an app that makes native code files at run time (varnish) sets `CV_WAIT` and runs prewarmed plus wait mode (RUNBOOK section 11).
 
 ## Filing a binCFI issue
 

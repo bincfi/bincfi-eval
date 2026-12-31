@@ -1,16 +1,21 @@
 # SPDX-License-Identifier: BSD-2-Clause
 # cover/varnish.sh -- Varnish Cache 7.1 (Ubuntu's varnish) in front of the shared test server (CV_NEEDS http):
 # VCL compiled to C (varnishd -C), then the real thing: varnishd compiles each VCL with the system cc into vgc.so
-# and dlopen()s it in the manager and the cache child. That .so is native code made at run time with a new name
-# each time, so it is never in the store: under binCFI this is the known gap C14 (repros/C14-varnish-vcl-dlopen),
-# and auto-prewarm is told not to chase it (CV_NOPREWARM). Scenarios: caching (hits, misses, TTLs, grace,
+# and dlopen()s it in the manager and the cache child. That .so is native code made at run time, new each time, so no
+# prewarm can have it (repros/C14-varnish-vcl-dlopen, binCFI #34): the app is prewarmed as any other (varnishd, its
+# tools, the vmods, the compiler) and then runs in wait mode, where bincfid rewrites each vgc.so as it is loaded
+# (CV_WAIT: checked in the service's log). Scenarios: caching (hits, misses, TTLs, grace,
 # synthetic responses, vmods std/directors/cookie), bans and purges, varnishadm (vcl.load/use, param.set),
 # varnishstat, varnishlog and varnishncsa over the shared log. varnishd, varnishadm and the log tools run protected.
 CV_PROGS=(/usr/sbin/varnishd /usr/bin/varnishadm /usr/bin/varnishstat /usr/bin/varnishlog /usr/bin/varnishncsa)
 CV_PREWARM=(/usr/bin/dash /usr/bin/x86_64-linux-gnu-gcc-13 /usr/libexec/gcc/x86_64-linux-gnu/13/cc1 /usr/libexec/gcc/x86_64-linux-gnu/13/collect2
+            /usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper /usr/libexec/gcc/x86_64-linux-gnu/13/lto1 /usr/bin/make /usr/bin/rm /usr/bin/mv /usr/bin/touch   # Ubuntu builds VCL with -flto
             /usr/bin/x86_64-linux-gnu-as /usr/bin/x86_64-linux-gnu-ld.bfd)
+CV_PREWARM_EXCLUDE=('*LLVM*')   # binutils' plugin directory may hold LLVMgold.so (libLLVM: 18 GB to rewrite); never loaded here
 CV_MANIFESTS=("/usr/lib/x86_64-linux-gnu/varnish/vmods/*.so" "/usr/libexec/gcc/x86_64-linux-gnu/13/liblto_plugin.so")
-CV_NOPREWARM=('*vgc.so')
+CV_NOPREWARM=('*vgc.so')   # never prewarmed behind wait mode's back
+CV_WAIT=('*vgc.so')
+CV_JIT=("/usr/sbin/varnishd:pcre2" "/usr/bin/varnishlog:pcre2")   # their regexes (VCL, -q queries), as deployed
 CV_NEEDS=(http)
 CV_TIMEOUT=600
 

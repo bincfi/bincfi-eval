@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: BSD-2-Clause
-# Cloud software coverage of every merged binCFI PR (bce's `cloud` group: 17 programs, 98 scenarios, each run as the
+# Cloud software coverage of every merged binCFI PR (bce's `cloud` group: 18 programs, 101 scenarios, each run as the
 # original and protected, compared). Hourly: the 2 oldest merged PRs not tested yet, 2 jobs at once. The
 # weekly functionality workflow (func.yml) never runs beside it (shared concurrency group). Results:
 # results/cloud.md, results/reports/<PR>-cloud.md, and each run's summary page. RUNBOOK section 13.
