@@ -25,6 +25,10 @@
 # A scenario's own filter can drop binCFI's lines (grep -v, 2>/dev/null): when a protected run misbehaves and shows
 # no miss, it is run once more with BINCFI_LOG=<file> (the loader's messages go to the file instead), and misses
 # found there are prewarmed the same way (note: "misses hidden by the scenario's output filter").
+# An app that sets CV_WAIT runs protected in wait mode instead of deny, after the same prewarm: bincfid, serving the
+# variant's store, rewrites what no prewarm can know (varnish's vgc.so, compiled at run time). CV_WAIT holds the name
+# patterns it must have rewritten in every protected run, read from its log: a run without them is BROKEN, not PASS.
+# Anything else it rewrote is a gap of the prewarm: in the note and in auto-prewarm.tsv.
 CV_DIR=$EV/cover
 CV_APPS_LIGHT="lynx curl wget git openssl ssh sqlite3 perl python3 bash vim gawk sed grep diffutils archive file iconv binutils gdb poppler groff icu apt sgdisk make rsync"
 CV_APPS_HEAVY="tshark gcc"
@@ -34,10 +38,10 @@ CV_APPS_HEAVY="tshark gcc"
 CV_APPS_PAPER="gedit evince okular gimp lyx mplayer wireshark sshclang"
 # cloud software (tier 1 and 2 of the deployment targets, 2026-12-28) that runs under binCFI: every scenario PASSes
 # protected on the latest main. An app that does not run is in no group (CV_APPS_UNGROUPED) until it does.
-CV_APPS_CLOUD="valkey redis memcached nginx haproxy apache postgresql mysql mariadb wordpress node bind9 unbound squid imagemagick pyapp ssh"
-# in no group, so not in 'all' or bce func: run by name (bce cover <v> varnish). Each has an open binCFI issue.
-CV_APPS_UNGROUPED="varnish ffmpeg"
-CV_UNGROUPED_WHY="varnish: #34 (VCL compiled and dlopen'd at run time); ffmpeg: #35 (dav1d false violation; x264/x265 silent diffs)"
+CV_APPS_CLOUD="valkey redis memcached nginx haproxy apache postgresql mysql mariadb wordpress node bind9 unbound squid varnish imagemagick pyapp ssh"
+# in no group, so not in 'all' or bce func: run by name (bce cover <v> ffmpeg). Each has an open binCFI issue.
+CV_APPS_UNGROUPED="ffmpeg"
+CV_UNGROUPED_WHY="ffmpeg: #35 (dav1d false violation; x264/x265 silent diffs)"
 CV_TIMEOUT=${CV_TIMEOUT:-300}
 CV_T=/tmp/bce-cover-$BCV              # scratch; the scenario runs in $CV_T/w (work/ home/ tmp/)
 CV_OUT=$RUNS/cover
@@ -101,6 +105,25 @@ cv_httpd_start() {   # the shared server: plain HTTP and HTTPS (original python,
 }
 cv_httpd_stop() { [ -n "$CV_HTTPD_PID" ] && kill -- -"$CV_HTTPD_PID" 2>/dev/null; CV_HTTPD_PID=; }
 
+# ---------- wait mode (CV_WAIT): bincfid for the variant's store, on a socket of the harness's own ----------
+CV_SOCK=$CV_T/svc/bincfid.sock
+cv_daemon_start() {
+  mkdir -p "$CV_T/svc"; chmod 700 "$CV_T/svc"; CV_DAEMON=1
+  "$B" daemon start --store "$BINCFI_STORE" --socket "$CV_SOCK" --loader "$LDR" >> "$CV_OUT/cover.log" 2>&1
+}
+cv_daemon_stop() { [ -n "$CV_DAEMON" ] && "$B" daemon stop --store "$BINCFI_STORE" --socket "$CV_SOCK" >> "$CV_OUT/cover.log" 2>&1; CV_DAEMON=; }
+cv_service_ends() {   # log offset -> "done NAME" or "fail NAME: reason", one per rewrite the service ended since then
+  python3 -I - "$BINCFI_STORE/bincfid.log" "$1" <<'PY'
+import json, sys
+with open(sys.argv[1], "rb") as f:
+    f.seek(int(sys.argv[2]))
+    for line in f:
+        e = json.loads(line)
+        if e.get("event") == "end":
+            print(e["result"], e["name"] + (": " + str(e.get("reason")) if e["result"] != "done" else ""))
+PY
+}
+
 # ---------- one run of one scenario ----------
 cv_exec() {  # side (orig|cfi|orig2) -> leaves $CV_W/{out,err,srv.err,rclog,exit,files,time}
   local side=$1 W=$CV_T/w
@@ -114,8 +137,10 @@ cv_exec() {  # side (orig|cfi|orig2) -> leaves $CV_W/{out,err,srv.err,rclog,exit
   local sl= slp=; if [ "$side" = cfi ]; then sl=$CV_T/syslog.sock
     python3 -I "$EV/lib/syslogd.py" "$sl" "$W/syslog" & slp=$!
     local i; for i in $(seq 100); do [ -e "$W/syslog.ready" ] && break; sleep 0.05; done; fi
+  local mode=$BINCFI_UNINSTRUMENTED off=0
+  [ "$side" = cfi ] && [ -n "$CV_DAEMON" ] && { mode=wait; off=$(stat -c %s "$BINCFI_STORE/bincfid.log"); }
   local t0; t0=$(date +%s%N)
-  CV_SIDE=$side CV_W=$W CV_LDDEBUG=$ldd CV_RCLOG=$W/rclog CV_SRVERR=$W/srv.err CV_LDR=$LDR CV_STORE=$BINCFI_STORE \
+  BINCFI_UNINSTRUMENTED=$mode BINCFI_SOCKET=$CV_SOCK CV_SIDE=$side CV_W=$W CV_LDDEBUG=$ldd CV_RCLOG=$W/rclog CV_SRVERR=$W/srv.err CV_LDR=$LDR CV_STORE=$BINCFI_STORE \
     CV_ROOT=$EV CV_APP=$CV_APP CV_BLOG=${CV_BLOG:-} CV_SYSLOG=$sl \
     setsid timeout -k 5 "$CV_TIMEOUT" bash "$EV/lib/cover-rt.sh" "$CV_DIR/$CV_APP.sh" "sc_$CV_SCN" \
     > "$W/out" 2> "$W/err" < /dev/null &
@@ -124,6 +149,7 @@ cv_exec() {  # side (orig|cfi|orig2) -> leaves $CV_W/{out,err,srv.err,rclog,exit
   [ -n "$slp" ] && { sleep 0.2; kill "$slp" 2>/dev/null; wait "$slp" 2>/dev/null; rm -f "$W/syslog.ready"; }
   echo $(( ($(date +%s%N) - t0) / 1000000 )) > "$W/time"
   echo "$rc" > "$W/exit"
+  [ "$mode" = wait ] && cv_service_ends "$off" > "$W/service"
   local ign=() g; for g in "${CV_IGNORE[@]}"; do ign+=(! -path "./$g"); done     # app's volatile files (git's index: inodes)
   ( cd "$W/work" && find . -mindepth 1 "${ign[@]}" \( \( -type d -printf 'd %P\n' \) -o \( -type l -printf 'l %P -> %l\n' \) \
       -o \( -type f -printf 'f %P %m %s\n' \) \) | LC_ALL=C sort > "$W/tree"
@@ -222,11 +248,21 @@ cv_scenario() {  # app scenario -> prints one verdict line, appends to results
     elif [ -n "$bc" ]; then st=WARN; note="${note:+$note; }$(echo "$bc" | sed 's/^ *[0-9]* //' | grep -m1 WARNING)"
     else st=PASS; fi
   done
+  # wait mode: was it what made the run work? (the service's log, not the environment we set)
+  if [ -f "$D/prot/service" ]; then
+    local pat kind name hit extra=
+    for pat in "${CV_WAIT[@]}"; do hit=
+      while read -r kind name; do [[ $kind = done && $name == $pat ]] && hit=1; done < "$D/prot/service"
+      [ -z "$hit" ] && [[ $st = PASS || $st = WARN ]] && { st=BROKEN; note="${note:+$note; }wait mode not exercised: bincfid rewrote no $pat"; }; done
+    while read -r kind name; do hit=; for pat in "${CV_WAIT[@]}"; do [[ $name == $pat ]] && hit=1; done
+      [ -z "$hit" ] && { extra+=" ${name##*/}"; printf '%s\t%s/%s\t%s\n' "$(date -Is)" "$1" "$2" "$name" >> "$CV_OUT/auto-prewarm.tsv"; }; done < "$D/prot/service"
+    [ -n "$extra" ] && note="${note:+$note; }not prewarmed, left to bincfid:$extra"
+  fi
   # triage data for a violation or a crash: one more protected run with LD_DEBUG=files (module bases) and the kernel
   # log lines it caused (segfault ... in <module>[base+size]); lib/triage.py reads them (bce triage, bce func)
   case $st in VIOLATION|CRASH) [ "$BCV" != orig ] && [ -z "$CV_NOTRIAGE" ] && cv_triage_run "$D" "$R";; esac
   local s; for s in orig prot; do [ -d "$D/$s" ] || continue; mkdir -p "$R/$s"
-    cp "$D/$s"/{out,err,srv.err,syslog,syslog.procs,rclog,exit,files,time} "$R/$s/" 2>/dev/null; done
+    cp "$D/$s"/{out,err,srv.err,syslog,syslog.procs,service,rclog,exit,files,time} "$R/$s/" 2>/dev/null; done
   [ -d "$D/prot" ] && cv_bc_lines "$D/prot" > "$R/binCFI-lines"
   [ -s "$R/diff" ] || rm -f "$R/diff"
   case $st in PASS|SKIP) rm -rf "$D";; esac      # keep the work trees of the others for inspection
@@ -258,11 +294,13 @@ cover_app() {  # app [scenario-glob]
   [ -f "$f" ] || { echo "cover: no such app $app (have: $(cv_expand all) $CV_APPS_UNGROUPED)"; return; }
   local t0=$SECONDS
   # what the app file declares, read in a subshell so apps cannot leak functions into each other
-  local decl; decl=$(source "$f"; declare -p CV_PROGS CV_PREWARM CV_MANIFESTS CV_NEEDS CV_IGNORE CV_NOPREWARM CV_PREWARM_EXCLUDE CV_JIT CV_TIMEOUT CV_FILTER CV_NOCENSUS 2>/dev/null;
+  local decl; decl=$(source "$f"; declare -p CV_PROGS CV_PREWARM CV_MANIFESTS CV_NEEDS CV_IGNORE CV_NOPREWARM CV_PREWARM_EXCLUDE CV_JIT CV_WAIT CV_TIMEOUT CV_FILTER CV_NOCENSUS 2>/dev/null;
                      echo "CV_SCENS='$(declare -F | awk '{print $3}' | sed -n 's/^sc_//p' | tr '\n' ' ')'")
-  local CV_PROGS=() CV_PREWARM=() CV_MANIFESTS=() CV_NEEDS=() CV_IGNORE=() CV_NOPREWARM=() CV_PREWARM_EXCLUDE=() CV_JIT=() CV_SCENS CV_TIMEOUT=$CV_TIMEOUT CV_FILTER= CV_NOCENSUS=; eval "$decl"
+  local CV_PROGS=() CV_PREWARM=() CV_MANIFESTS=() CV_NEEDS=() CV_IGNORE=() CV_NOPREWARM=() CV_PREWARM_EXCLUDE=() CV_JIT=() CV_WAIT=() CV_SCENS CV_TIMEOUT=$CV_TIMEOUT CV_FILTER= CV_NOCENSUS=; eval "$decl"
   local p miss=; for p in "${CV_PROGS[@]}"; do [ -e "$p" ] || miss="$miss $p"; done
   if [ -n "$miss" ]; then printf '%-10s SKIP not installed:%s\n' "$app" "$miss"; return; fi
+  if [ "$BCV" != orig ] && [ ${#CV_WAIT[@]} -gt 0 ] && ! "$B" daemon --help > /dev/null 2>&1; then
+    printf '%-10s SKIP needs wait mode (binCFI 0.4.0): this variant has no bincfid\n' "$app"; return; fi
   [[ " ${CV_NEEDS[*]} " == *" http "* ]] && cv_httpd_start
   if [ "$BCV" != orig ]; then
     # a built-in manifest by name; paths and globs go into a manifest file of their own (one pattern per line)
@@ -300,9 +338,12 @@ cover_app() {  # app [scenario-glob]
   CV_SIDE=setup CV_W=$CV_T/in CV_SETUP_DIR=$CV_IN CV_ROOT=$EV CV_APP=$app CV_RCLOG=/dev/null CV_SRVERR=/dev/null \
     bash "$EV/lib/cover-rt.sh" "$f" cv_setup > "$CV_T/in/$app.setup.log" 2>&1 \
     || { echo "$app: cv_setup failed (log: $CV_T/in/$app.setup.log)"; tail -5 "$CV_T/in/$app.setup.log"; return; }
+  if [ "$BCV" != orig ] && [ ${#CV_WAIT[@]} -gt 0 ]; then   # after the prewarm: only what it cannot know is left
+    cv_daemon_start || { echo "$app: bincfid did not start (runs/$BCV/cover/cover.log)"; CV_DAEMON=; return; }; fi
   declare -A CV_COUNT=()
   local s n=0; for s in $CV_SCENS; do
     [[ $s == $pat ]] || continue; n=$((n + 1)); cv_scenario "$app" "$s"; done
+  cv_daemon_stop
   cv_modules "$app"
   local summ="" k; for k in PASS WARN DIFF NONDET CRASH TIMEOUT MISS JIT VIOLATION BROKEN SKIP; do
     [ -n "${CV_COUNT[$k]}" ] && summ="$summ $k=${CV_COUNT[$k]}"; done
@@ -318,7 +359,7 @@ cover_main() {
   list=$(cv_expand $list)
   unset LD_LIBRARY_PATH          # variant.sh points it at the bce root; the scenarios use the system's programs
   cv_fixtures || return 1
-  trap cv_httpd_stop EXIT
+  trap 'cv_httpd_stop; cv_daemon_stop' EXIT
   echo "# bce cover $BCV (${COMMIT:-orig}) $(date -Is): $list" >> "$CV_OUT/cover.log"
   local a; for a in $list; do
     if [[ $a == */* ]]; then cover_app "${a%%/*}" "${a#*/}"; else cover_app "$a"; fi

@@ -16,7 +16,7 @@ P_cloud="valkey-server valkey-tools redis-server redis-tools memcached
   haproxy apache2 apache2-utils libapache2-mod-php8.3 php8.3-fpm php8.3-cli php8.3-curl php8.3-gd php8.3-imagick php8.3-intl
   php8.3-mbstring php8.3-mysql php8.3-opcache php8.3-readline php8.3-xml php8.3-zip
   postgresql-16 postgresql-contrib mysql-server-8.0 mysql-client-8.0 wordpress wordpress-theme-twentytwentyfour nodejs
-  bind9 bind9-utils bind9-dnsutils bind9-host unbound squid imagemagick ghostscript openssh-server openssh-client
+  bind9 bind9-utils bind9-dnsutils bind9-host unbound squid varnish gcc imagemagick ghostscript openssh-server openssh-client
   netcat-openbsd socat liburing2 libsasl2-modules ssl-cert python3-venv curl openssl"
 P_light="lynx curl wget git openssl openssh-server openssh-client sqlite3 perl python3 bash vim gawk sed grep diffutils ed
   tar gzip bzip2 xz-utils file libc-bin binutils gdb poppler-utils groff-base man-db icu-devtools apt apt-utils gdisk
@@ -41,7 +41,7 @@ if [ ${#missing[@]} -gt 0 ]; then
   sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -q -o Dpkg::Options::=--force-confold "${missing[@]}" > /tmp/bce-apt.log 2>&1 \
     || { tail -30 /tmp/bce-apt.log; exit 1; }
   # the scenarios start their own instances: no package's service runs (policy-rc.d kept them from starting in CI)
-  for s in nginx apache2 php8.3-fpm postgresql mysql redis-server valkey-server memcached haproxy named bind9 unbound squid ssh; do
+  for s in nginx apache2 php8.3-fpm postgresql mysql redis-server valkey-server memcached haproxy named bind9 unbound squid varnish varnishncsa ssh; do
     systemctl list-unit-files "$s.service" > /dev/null 2>&1 && sudo systemctl disable --now "$s" > /dev/null 2>&1 || true; done
 else echo "== bootstrap: all ${#want[@]} packages present"; fi
 

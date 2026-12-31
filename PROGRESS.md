@@ -30,8 +30,8 @@ _Last updated: 2026-12-30._
   - Process names under the loader: filed as binCFI issue #36 (2026-12-28). Measured on d5d3b9d: under `bincfi run` and for followed children, `/proc/PID/comm` and `/proc/PID/exe` (read by another process) name the loader, so `pgrep -x`, `pidof`, `ps -C`, `killall` and `start-stop-daemon --name/--exec` miss protected processes. Ubuntu's `/etc/init.d/nginx rotate|reload|status` fail (logrotate's `invoke-rc.d nginx rotate` runs that script even under systemd), and the redis/memcached-style `stop --oknodo --exec` exits 0 without stopping. nginx's master title is lost from `ps` (only the loader path shows); php-fpm's master title is cut after its re-exec; PostgreSQL's titles keep, with the loader path in front. AppArmor profiles attached by path (mysqld, named, squid, unbound) would not attach: reasoned, not measured (AppArmor is off in WSL2). The process's own `readlink /proc/self/exe` is right (M5). The cover scenarios pass because they signal by pid.
   - pyapp (3 scenarios): FastAPI on uvicorn with 2 workers (uvloop, httptools, websockets) on python3.12, its own app `cover/srv/pyapp.py` (the functional suite's `work/py` is untouched). Its venv `work/pyapp/venv` is made by `cover/srv/mkpyvenv.sh` from exact versions (no numpy: C15); without it the app is SKIP. The spawned workers run under the loader with only store objects.
   - PostgreSQL's `/usr/bin` clients are Debian's Perl `pg_wrapper`: the scenario calls the real ones in `/usr/lib/postgresql/16/bin`, or it would protect Perl instead.
-- **In no group** (they don't run under binCFI; run by name: `bce cover <v> varnish`):
-  - varnish never starts (C14, issue #34);
+- **varnish** (3 scenarios) joined `cloud` on 2026-12-30, on main f6069cb: prewarmed, then wait mode (`CV_WAIT`, RUNBOOK section 11), since each VCL is a new `vgc.so` (C14, issue #34). PCRE2's JIT opted in for varnishd and varnishlog. Manager and cache child run with only store objects, both `vgc.so` copies included, also after `vcl.load`. Not covered: the unix jail of Ubuntu's service, which still fails in wait mode (another user cannot reach root's `bincfid`).
+- **In no group** (it doesn't run under binCFI; run by name: `bce cover <v> ffmpeg`):
   - ffmpeg: a false violation in dav1d's AV1 decoder, and libx264 and libx265 silently encode different output (issue #35).
   - Their lines in `expected/cover.known` stay, so a by-name run shows them as known.
 - **Originals' baseline:** `cover-cloud` 98 of 98 scenarios PASS (2026-12-28), adopted: `baseline/cover-cloud.fails` is empty. The run before showed `mysql/tools` failing on the original: the clients used mysqld's Unix socket before it existed (the scenario waited only for the TCP port); mysql.sh and mariadb.sh now wait for the socket too (3 of 3 PASS after).
@@ -66,7 +66,7 @@ _Last updated: 2026-12-30._
   - every scenario PASSes protected on the latest main;
   - software that doesn't run is in no group, its script kept and runnable by name, with an issue filed;
   - other groups are unchanged.
-- **Varnish and FFmpeg** are filed as #34 and #35 and taken out of `cloud`.
+- **Varnish and FFmpeg** are filed as #34 and #35 and taken out of `cloud`. (Varnish is back since 2026-12-30, prewarmed and in wait mode: user.)
 - **Cloud scenarios use the distribution's packages** (`apt-get`, services disabled). They are deployment-shaped integration tests. Release-grade evidence stays with the upstream test suites (the functional suites).
 - **Release-test alignment, planned for CI:**
   - every hardened-image build: Docker's official-image tests and our cover scenarios;

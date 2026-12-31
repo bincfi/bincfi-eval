@@ -508,6 +508,7 @@ Each case below gives the symptom, the repro, the observed results, the root cau
 ### C14: Varnish
 
 - **Repro:** `C14-varnish-vcl-dlopen/repro.sh`.
+- **Since binCFI 0.4.0:** runs in wait mode when varnishd has one user (`bce cover <v> varnish`, 2026-12-30). Deny and warn still fail as below, by design. Wait mode still fails with the unix jail of Ubuntu's service (root + `vcache`): the VCL test-load runs as another user, which cannot reach root's `bincfid`.
 - **Observed (both builds):**
   - deny: `binCFI: denied: not instrumented: vcl_boot…/vgc.so`, then "Running dlopen failed, exited with 127" and "VCL compilation failed". varnishd exits with 255.
   - warn: the dlopen test process gets SIGSEGV.

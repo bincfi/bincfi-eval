@@ -100,7 +100,7 @@ w("| | |")
 w("|---|---|")
 w("| binCFI | `%s` |" % esc(subject))
 w("| variant | `%s` (store `v/%s/store`, loader `~/bce-%s`) |" % (V, V, V))
-w("| scenarios | `bce test %s %s`: %d scenarios of %d programs, original vs protected (whole process, deny mode) |"
+w("| scenarios | `bce test %s %s`: %d scenarios of %d programs, original vs protected (whole process, deny mode; wait mode for apps with CV_WAIT) |"
   % (V, SUITE, len(scope), len({k.split('/')[0] for k in scope})))
 w("| written | %s |" % now)
 w("| machine | %s; %s; glibc %s |" % (sh("lscpu | sed -n 's/^Model name: *//p'") or "?", sh("uname -r"),
@@ -280,7 +280,7 @@ if ap:
     w("## Modules prewarming missed")
     w("")
     w("`bincfi prewarm` of each program (with its manifests) did not predict these; the harness found them when "
-      "the protected run was refused them (deny mode) and prewarmed them. A user would have to prewarm them by hand.")
+      "the protected run was refused them (deny mode; it then prewarmed them) or bincfid rewrote them (wait mode). In deny mode a user would have to prewarm them by hand.")
     w("")
     for m, k in seen.items():
         w("- `%s` (first needed by `%s`)" % (m, k))

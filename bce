@@ -65,7 +65,8 @@ cmd_add() {
   fi
   echo "== $name: $desc"
   local UV; UV=$(command -v uv || echo "$HOME/.local/bin/uv")
-  ( cd "$V/src" && "$UV" sync -q ) || die "uv sync failed"
+  # Ubuntu's Python, as on the runner: uv may pick its own 3.13.1, which has no os.pidfd_open, and bincfid needs it
+  ( cd "$V/src" && "$UV" sync -q --python /usr/bin/python3.12 ) || die "uv sync failed"
   mkdir -p "$V/loader" "$V/store" "$V/cfi"
   "$V/src/.venv/bin/bincfi" install-loader --dest "$V/loader/ld-bincfi.so" 2>&1 | tail -2 || die "install-loader failed"
   ln -sfn "$V/loader/ld-bincfi.so" "$L"

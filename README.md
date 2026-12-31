@@ -57,7 +57,7 @@ cd ~/bincfi-eval
 
 GitHub Actions evaluates each merged binCFI PR (its merge commit) on Ubuntu 24.04 runners:
 
-- **[results/cloud.md](results/cloud.md):** the `cloud` group, 17 programs and 98 scenarios. It runs hourly, on
+- **[results/cloud.md](results/cloud.md):** the `cloud` group, 18 programs and 101 scenarios. It runs hourly, on
   the next untested PRs.
 - **[results/functionality.md](results/functionality.md):** `bce func` over the `light`, `heavy` and `paper`
   groups, plus the catalog repros. It runs weekly (about 3 hours), on the newest
