@@ -4,6 +4,8 @@ One row per merged binCFI pull request, tested on GitHub's ubuntu-24.04 runners 
 
 | merged | PR | title | commit | verdict | PASS | report | run |
 |---|---|---|---|---|---|---|---|
+| 2027-01-01 03:28 | [#53](https://github.com/bincfi/binCFI/pull/53) | Node 18 and 20: allow V8's pkey_mprotect calls (WebAssembly on CPUs with protection keys) | `9bf77c5` | PASS | 98/98 | [report](reports/53-cloud.md) | [run](https://github.com/bincfi/bincfi-eval/actions/runs/53128443640) |
+| 2027-01-01 03:25 | [#54](https://github.com/bincfi/binCFI/pull/54) | System-wide bincfid: one service for every user (packaged Varnish, #34) | `30a5a20` | cloud: NEW FAILURES 2 | 96/98 | [report](reports/54-cloud.md) | [run](https://github.com/bincfi/bincfi-eval/actions/runs/53128443640) |
 | 2026-12-31 23:24 | [#55](https://github.com/bincfi/binCFI/pull/55) | Retpolines: a `ret` that something else reaches is a return there (RW-11) | `785ff39` | PASS | 98/98 | [report](reports/55-cloud.md) | [run](https://github.com/bincfi/bincfi-eval/actions/runs/53077145759) |
 | 2026-12-31 07:01 | [#52](https://github.com/bincfi/binCFI/pull/52) | PostgreSQL's LLVM JIT | `c7e4624` | cloud: NEW FAILURES 2 | 96/98 | [report](reports/52-cloud.md) | [run](https://github.com/bincfi/bincfi-eval/actions/runs/52980749985) |
 | 2026-12-31 06:05 | [#51](https://github.com/bincfi/binCFI/pull/51) | Test retpolines at scale: corpus configurations and inline thunks | `f3e9e49` | PASS | 98/98 | [report](reports/51-cloud.md) | [run](https://github.com/bincfi/bincfi-eval/actions/runs/52980749985) |
