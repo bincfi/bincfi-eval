@@ -4,6 +4,8 @@ One row per merged binCFI pull request, tested on GitHub's ubuntu-24.04 runners 
 
 | merged | PR | title | commit | verdict | PASS | report | run |
 |---|---|---|---|---|---|---|---|
+| 2027-01-01 06:46 | [#58](https://github.com/bincfi/binCFI/pull/58) | Make bincfid work on a Python without os.pidfd_open | `74ab741` | PASS | 98/98 | [report](reports/58-cloud.md) | [run](https://github.com/bincfi/bincfi-eval/actions/runs/53183256537) |
+| 2027-01-01 04:19 | [#57](https://github.com/bincfi/binCFI/pull/57) | Options may stand anywhere in jit, store and override commands (#38) | `968e061` | PASS | 98/98 | [report](reports/57-cloud.md) | [run](https://github.com/bincfi/bincfi-eval/actions/runs/53183256537) |
 | 2027-01-01 03:28 | [#53](https://github.com/bincfi/binCFI/pull/53) | Node 18 and 20: allow V8's pkey_mprotect calls (WebAssembly on CPUs with protection keys) | `9bf77c5` | PASS | 98/98 | [report](reports/53-cloud.md) | [run](https://github.com/bincfi/bincfi-eval/actions/runs/53128443640) |
 | 2027-01-01 03:25 | [#54](https://github.com/bincfi/binCFI/pull/54) | System-wide bincfid: one service for every user (packaged Varnish, #34) | `30a5a20` | cloud: NEW FAILURES 2 | 96/98 | [report](reports/54-cloud.md) | [run](https://github.com/bincfi/bincfi-eval/actions/runs/53128443640) |
 | 2026-12-31 23:24 | [#55](https://github.com/bincfi/binCFI/pull/55) | Retpolines: a `ret` that something else reaches is a return there (RW-11) | `785ff39` | PASS | 98/98 | [report](reports/55-cloud.md) | [run](https://github.com/bincfi/bincfi-eval/actions/runs/53077145759) |
