@@ -4,6 +4,8 @@ One row per merged binCFI pull request, tested on GitHub's ubuntu-24.04 runners 
 
 | merged | PR | title | commit | verdict | PASS | report | run |
 |---|---|---|---|---|---|---|---|
+| 2027-01-01 07:03 | [#56](https://github.com/bincfi/binCFI/pull/56) | Prepare binCFI v0.5.0 and run Docker image checks only for releases | `961f514` | PASS | 98/98 | [report](reports/56-cloud.md) | [run](https://github.com/bincfi/bincfi-eval/actions/runs/53224030390) |
+| 2027-01-01 06:52 | [#59](https://github.com/bincfi/binCFI/pull/59) | Docs: when to use the per-user and the system bincfid | `8569be8` | PASS | 98/98 | [report](reports/59-cloud.md) | [run](https://github.com/bincfi/bincfi-eval/actions/runs/53224030390) |
 | 2027-01-01 06:46 | [#58](https://github.com/bincfi/binCFI/pull/58) | Make bincfid work on a Python without os.pidfd_open | `74ab741` | PASS | 98/98 | [report](reports/58-cloud.md) | [run](https://github.com/bincfi/bincfi-eval/actions/runs/53183256537) |
 | 2027-01-01 04:19 | [#57](https://github.com/bincfi/binCFI/pull/57) | Options may stand anywhere in jit, store and override commands (#38) | `968e061` | PASS | 98/98 | [report](reports/57-cloud.md) | [run](https://github.com/bincfi/bincfi-eval/actions/runs/53183256537) |
 | 2027-01-01 03:28 | [#53](https://github.com/bincfi/binCFI/pull/53) | Node 18 and 20: allow V8's pkey_mprotect calls (WebAssembly on CPUs with protection keys) | `9bf77c5` | PASS | 98/98 | [report](reports/53-cloud.md) | [run](https://github.com/bincfi/bincfi-eval/actions/runs/53128443640) |
