@@ -4,6 +4,8 @@ One row per merged binCFI pull request, tested on GitHub's ubuntu-24.04 runners 
 
 | merged | PR | title | commit | verdict | PASS | report | run |
 |---|---|---|---|---|---|---|---|
+| 2027-01-01 20:45 | [#63](https://github.com/bincfi/binCFI/pull/63) | Docs: how 0.5.0 was tested (evaluation page) | `b062fb6` | PASS | 98/98 | [report](reports/63-cloud.md) | [run](https://github.com/bincfi/bincfi-eval/actions/runs/53316172876) |
+| 2027-01-01 20:30 | [#62](https://github.com/bincfi/binCFI/pull/62) | Remove the GHCR image publisher; bincfi-images publishes the images | `7df6b84` | PASS | 98/98 | [report](reports/62-cloud.md) | [run](https://github.com/bincfi/bincfi-eval/actions/runs/53316172876) |
 | 2027-01-01 19:34 | [#61](https://github.com/bincfi/binCFI/pull/61) | Docs: list the four public images in the catalog | `50a64bb` | PASS | 98/98 | [report](reports/61-cloud.md) | [run](https://github.com/bincfi/bincfi-eval/actions/runs/53267485953) |
 | 2027-01-01 19:30 | [#60](https://github.com/bincfi/binCFI/pull/60) | Docs: returns no longer fall back to the RET table (M5d) | `1a27e0d` | PASS | 98/98 | [report](reports/60-cloud.md) | [run](https://github.com/bincfi/bincfi-eval/actions/runs/53267485953) |
 | 2027-01-01 07:03 | [#56](https://github.com/bincfi/binCFI/pull/56) | Prepare binCFI v0.5.0 and run Docker image checks only for releases | `961f514` | PASS | 98/98 | [report](reports/56-cloud.md) | [run](https://github.com/bincfi/bincfi-eval/actions/runs/53224030390) |
